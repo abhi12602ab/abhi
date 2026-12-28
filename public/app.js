@@ -216,7 +216,18 @@ async function syncState() {
     serverClockOffset = serverTimeMs - Date.now();
 
     // Set phone link
-    document.getElementById('phoneLinkUrl').textContent = `http://${data.local_ip}:3000/?role=p2`;
+    const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname) || /^192\.168\./.test(window.location.hostname);
+    const mobileJoinUrl = isLocalHost ? `http://${data.local_ip}:3000/?role=p2` : `${window.location.origin}/?role=p2`;
+    const linkEl = document.getElementById('phoneLinkUrl');
+    if (linkEl) linkEl.textContent = mobileJoinUrl;
+    const qrEl = document.getElementById('phoneQrImg');
+    if (qrEl) {
+      const targetSrc = 'https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=' + encodeURIComponent(mobileJoinUrl);
+      if (qrEl.getAttribute('data-url') !== mobileJoinUrl) {
+        qrEl.src = targetSrc;
+        qrEl.setAttribute('data-url', mobileJoinUrl);
+      }
+    }
 
     applyState(data.state);
   } catch (err) {
@@ -544,7 +555,7 @@ async function submitConsentOath() {
 
 function copyPhoneLink() {
   const codeEl = document.getElementById('phoneLinkUrl');
-  const url = (codeEl ? codeEl.textContent.trim() : '') || 'http://192.168.31.122:3000/?role=p2';
+  const url = (codeEl ? codeEl.textContent.trim() : '') || `${window.location.origin}/?role=p2`;
   const copyBtn = document.getElementById('copyMobileBtn');
 
   const onCopied = () => {

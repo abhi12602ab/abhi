@@ -130,13 +130,13 @@
       <!-- Phone Connection QR & Link Banner -->
       <div class="phone-link-card">
         <div class="phone-qr-box">
-          <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=http://192.168.31.122:3000/?role=p2" alt="Scan with Phone Camera" width="120" height="120" class="qr-image" style="border-radius: 12px; background: #ffffff; padding: 6px; border: 1.5px solid var(--border-card); box-shadow: var(--shadow-sm);">
+          <img id="phoneQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=https://abhi-6f6d.onrender.com/?role=p2" alt="Scan with Phone Camera" width="120" height="120" class="qr-image" style="border-radius: 12px; background: #ffffff; padding: 6px; border: 1.5px solid var(--border-card); box-shadow: var(--shadow-sm);">
         </div>
         <div class="phone-link-info">
           <strong>📱 Scan with Phone Camera or Open on Mobile:</strong>
-          <code id="phoneLinkUrl">http://192.168.31.122:3000/?role=p2</code>
+          <code id="phoneLinkUrl">https://abhi-6f6d.onrender.com/?role=p2</code>
           <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 5px;">
-            💡 <em>WhatsApp disables clicking local IP links directly. Point phone camera at this QR code, or copy & paste into Chrome.</em>
+            💡 <em>Works on Wi-Fi, 4G & 5G — scan QR or copy & send on WhatsApp (PC band ho tab bhi LIVE!).</em>
           </div>
         </div>
         <button class="btn-copy" id="copyMobileBtn" onclick="copyPhoneLink()">📋 Copy Mobile Link</button>
@@ -766,6 +766,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>
