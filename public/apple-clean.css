@@ -1,0 +1,332 @@
+/* =====================================================================
+   DAILY DUEL — CLEAN EDITORIAL MINIMAL UI (Apple Store Inspired)
+   Crisp #f5f5f7 canvas, soft sunlit #fafce8 top wash, pastel rounded
+   showcase cards, tight SF typography, clean vector icons (no emoji clutter).
+   ===================================================================== */
+
+:root {
+  --bg-page: #f5f5f7;
+  --bg-hero: linear-gradient(180deg, #fafce8 0%, #f5f5f7 100%);
+  --ink-primary: #1d1d1f;
+  --ink-accent: #6e1b35;
+  --ink-muted: #6e6e73;
+  --surface-card: #ffffff;
+  --surface-soft: #f5f5f7;
+  --pastel-pink: #f4ced8;
+  --pastel-blue: #c6dced;
+  --pastel-lavender: #cdc0e3;
+  --pastel-sage: #b9dec6;
+  --pastel-butter: #fbe69d;
+  --pastel-pearl: #ececf1;
+  --radius-card: 22px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.045);
+  --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.085);
+}
+
+html, body {
+  background: var(--bg-page) !important;
+  background-image: linear-gradient(180deg, #fafce8 0px, #f5f5f7 320px, #f5f5f7 100%) !important;
+  background-attachment: scroll !important;
+  color: var(--ink-primary) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+}
+
+.bg-pattern {
+  display: none !important;
+}
+
+.app-container {
+  max-width: 1180px !important;
+  margin: 0 auto !important;
+  padding: 18px 22px 56px !important;
+}
+
+/* Clean Top Bar */
+.top-header {
+  background: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--shadow-card) !important;
+  padding: 14px 20px !important;
+  margin-bottom: 20px !important;
+}
+
+.brand-main {
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  background-clip: unset !important;
+  color: var(--ink-accent) !important;
+  font-weight: 800 !important;
+  font-size: 1.45rem !important;
+  letter-spacing: -0.025em !important;
+}
+
+.brand-sub {
+  color: var(--ink-muted) !important;
+  font-weight: 500 !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.04em !important;
+}
+
+.shield-badge {
+  background: #eaf7ee !important;
+  border: 1px solid #b7e4c7 !important;
+  color: #166534 !important;
+  font-weight: 600 !important;
+  font-size: 0.74rem !important;
+}
+
+.shield-dot {
+  background: #22c55e !important;
+  box-shadow: none !important;
+}
+
+.live-clock-badge {
+  background: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  color: var(--ink-primary) !important;
+  font-weight: 600 !important;
+  font-size: 0.78rem !important;
+}
+
+/* Primary Panels — Flat Clean Surfaces */
+.view-panel {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  backdrop-filter: none !important;
+}
+
+.audit-card,
+.qr-card,
+.phone-link-card,
+.punishments-preview-card,
+.solutions-card,
+.standings-card,
+.arena-card,
+.question-card,
+.modal-card {
+  background: var(--surface-card) !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: var(--shadow-card) !important;
+  backdrop-filter: none !important;
+}
+
+/* Hero Banner — Crisp Apple-Style Editorial Header */
+.vault-box {
+  background: var(--surface-card) !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  border-radius: 26px !important;
+  box-shadow: var(--shadow-card) !important;
+  color: var(--ink-primary) !important;
+  padding: 26px 28px !important;
+  margin-bottom: 18px !important;
+}
+
+.vault-box,
+.vault-box h1,
+.vault-box h2,
+.vault-box p,
+.vault-box div,
+.vault-box span,
+.vault-state,
+.vault-status,
+.vault-note,
+.countdown-text,
+#vaultStateText,
+#vaultStatusTitle,
+#vaultSubNote {
+  color: var(--ink-primary) !important;
+  text-shadow: none !important;
+}
+
+.vault-header-tag {
+  background: #f5f5f7 !important;
+  color: var(--ink-accent) !important;
+  border: 1px solid rgba(110, 27, 53, 0.16) !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  padding: 5px 12px !important;
+}
+
+.vault-title {
+  color: var(--ink-muted) !important;
+  font-weight: 500 !important;
+  font-size: 1rem !important;
+  margin-top: 6px !important;
+}
+
+/* Minimal Icon Quick-Nav Strip */
+.apple-icon-strip {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 8px 4px 18px;
+  margin-bottom: 8px;
+  scrollbar-width: none;
+}
+.apple-icon-strip::-webkit-scrollbar { display: none; }
+
+.apple-icon-tile {
+  flex: 0 0 auto;
+  width: 96px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--ink-primary);
+  transition: transform 0.18s ease;
+  cursor: pointer;
+}
+.apple-icon-tile:hover { transform: translateY(-3px); }
+.apple-icon-box {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 8px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+.apple-icon-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  letter-spacing: -0.01em;
+}
+
+/* Pastel Showcase Player Cards */
+.players-grid {
+  gap: 16px !important;
+}
+.player-card {
+  border-radius: var(--radius-card) !important;
+  border: 1.5px solid transparent !important;
+  box-shadow: var(--shadow-card) !important;
+  padding: 22px !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+.player-card:nth-child(1) {
+  background: var(--pastel-pink) !important;
+}
+.player-card:nth-child(2) {
+  background: var(--pastel-blue) !important;
+}
+.player-card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: var(--shadow-hover) !important;
+}
+.player-card.selected,
+.player-card.active {
+  border: 2px solid var(--ink-primary) !important;
+  box-shadow: var(--shadow-hover) !important;
+}
+
+/* Meta Status Bar — Subtle Pastel Trio */
+#duelMetaStatusBar > div {
+  border-radius: 18px !important;
+  border: none !important;
+  box-shadow: var(--shadow-card) !important;
+  padding: 14px 16px !important;
+}
+#duelMetaStatusBar > div:nth-child(1) { background: var(--pastel-lavender) !important; }
+#duelMetaStatusBar > div:nth-child(2) { background: var(--pastel-sage) !important; }
+#duelMetaStatusBar > div:nth-child(3) { background: var(--pastel-butter) !important; }
+#duelMetaStatusBar > div > div:first-child { color: rgba(29,29,31,0.72) !important; }
+
+/* Punishments Grid — Soft Clean Tiles */
+.punishments-preview-card {
+  padding: 22px !important;
+}
+.punishments-card-title {
+  color: var(--ink-accent) !important;
+  font-size: 1rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+}
+.punishment-item {
+  background: var(--surface-soft) !important;
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
+  border-radius: 14px !important;
+  color: var(--ink-primary) !important;
+  font-weight: 600 !important;
+  font-size: 0.85rem !important;
+  padding: 12px 14px !important;
+}
+.punishments-grid .punishment-item:last-child:nth-child(odd) {
+  grid-column: 1 / -1 !important;
+  text-align: center !important;
+}
+
+/* Buttons — Crisp Apple Blue / Primary Ink */
+.btn-action.primary {
+  background: #1d1d1f !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: var(--radius-pill) !important;
+  font-weight: 600 !important;
+  padding: 12px 26px !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14) !important;
+  transition: transform 0.16s ease, background 0.16s ease !important;
+}
+.btn-action.primary:hover {
+  background: #000000 !important;
+  transform: translateY(-1px) !important;
+}
+
+.btn-admin,
+.btn-copy,
+.btn-secondary-sm,
+.vault-box button {
+  background: #f5f5f7 !important;
+  border: 1px solid rgba(0, 0, 0, 0.09) !important;
+  color: var(--ink-primary) !important;
+  border-radius: var(--radius-pill) !important;
+  font-weight: 600 !important;
+  font-size: 0.82rem !important;
+  padding: 8px 16px !important;
+}
+.btn-admin:hover,
+.btn-copy:hover,
+.btn-secondary-sm:hover {
+  background: #e8e8ed !important;
+}
+
+/* Quiz Options */
+.option-btn,
+.quiz-option {
+  background: #ffffff !important;
+  border: 1.5px solid rgba(0, 0, 0, 0.10) !important;
+  border-radius: 14px !important;
+  color: var(--ink-primary) !important;
+  font-weight: 500 !important;
+}
+.option-btn:hover,
+.quiz-option:hover {
+  background: #f5f5f7 !important;
+  border-color: #1d1d1f !important;
+}
+.option-btn.selected,
+.quiz-option.selected {
+  background: #e8f1fb !important;
+  border: 2px solid #0071e3 !important;
+  color: #1d1d1f !important;
+  font-weight: 600 !important;
+}
+
+/* Floating Sound & Palette Buttons */
+#globalSoundToggleBtn,
+#smartPaletteToggleBtn {
+  background: #1d1d1f !important;
+  border: none !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18) !important;
+}
