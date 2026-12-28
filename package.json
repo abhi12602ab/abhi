@@ -1,0 +1,12 @@
+{
+  "name": "daily-sibling-duel",
+  "version": "2.0.0",
+  "description": "Daily Sibling Duel — Emerald Arena (Abhishek vs Anjali)",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

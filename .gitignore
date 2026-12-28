@@ -1,0 +1,6 @@
+node_modules/
+backups/
+*.sqlite-shm
+*.sqlite-wal
+.env
+__pycache__/

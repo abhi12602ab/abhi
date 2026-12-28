@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0b2e1f">
+  <title>DAILY DUEL: EMERALD ARENA 🌿⚔️</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="forest-theme.css?v=4">
+</head>
+<body>
+  <div class="bg-pattern"></div>
+
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand-title">
+        <span class="brand-emoji">🌿</span>
+        <div>
+          <div class="brand-main">DAILY DUEL</div>
+          <div class="brand-sub">SIBLING ACADEMIC SHOWDOWN</div>
+        </div>
+      </div>
+
+      <div class="header-badges">
+        <div class="shield-badge" id="shieldBadge">
+          <span class="shield-dot"></span>
+          <span id="shieldText">ANTI-CHEAT ACTIVE</span>
+        </div>
+
+        <div class="live-clock-badge" id="serverClockBadge">
+          ⏰ <span id="serverClockText">--:--:--</span>
+        </div>
+      </div>
+
+      <div id="activeTimerBadge" class="timer-badge" style="display: none;">
+        ⏱️ <span id="activeTimerText">30:00</span>
+      </div>
+    </header>
+
+    <!-- ======================================================== -->
+    <!-- VIEW 1: LOBBY & VAULT COUNTDOWN -->
+    <!-- ======================================================== -->
+    <main class="view-panel" id="lobbyView">
+      <!-- Flexible Vault & Ready-Check Box -->
+      <div class="vault-box">
+        <div class="vault-header-tag" id="vaultHeaderTag">⚔️ SIBLING DUEL ARENA • FLEXIBLE START</div>
+        <div class="vault-title" id="vaultTitle">START WHENEVER BOTH READY • NO STRICT CUTOFF</div>
+        <div class="vault-timer" id="vaultRemainingDisplay">LOBBY OPEN</div>
+        <div class="vault-subtext" id="vaultSubtext">Both siblings sign oath to unlock the 30-minute arena</div>
+
+        <!-- Flex Controls & Sibling Nudge Bar -->
+        <div class="flex-toolbar" id="flexToolbar">
+          <button class="btn-flex" onclick="nudgeSibling()" id="nudgeSiblingBtn" title="Send a sound & visual chime to your sibling's device">
+            🔔 Nudge Sibling
+          </button>
+          <button class="btn-flex" onclick="addFlexTime(15)" title="Push start time by 15 mins for dinner or study">
+            ⏰ +15m Flex
+          </button>
+          <button class="btn-flex" onclick="addFlexTime(30)" title="Push start time by 30 mins">
+            ⏰ +30m Flex
+          </button>
+          <button class="btn-flex" onclick="setMutualReadyMode()" title="Duel unlocks as soon as both siblings sign their oaths">
+            ⚡ Ready When Both Ready
+          </button>
+        </div>
+      </div>
+
+      <!-- Pre-Flight Audit Status Card -->
+      <div class="audit-card" id="auditStatusCard">
+        <div class="audit-card-header">
+          <span class="audit-title" id="auditTitle">🔍 PRE-FLIGHT AUDIT & VERIFICATION ENGINE</span>
+          <span class="audit-badge" id="auditBadgeStatus">CHECKING...</span>
+        </div>
+        <div class="audit-hash-row">
+          <span class="hash-label">SHA-256 CONFIG HASH:</span>
+          <span class="hash-val" id="configHashDisplay">Calculating...</span>
+        </div>
+        <div class="audit-grid" id="auditChecklistGrid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+
+      <!-- Matchup Selector -->
+      <div class="matchup-container">
+        <!-- Player 1 Card (Abhishek) -->
+        <div class="player-card" id="cardP1" onclick="selectRole('p1')">
+          <div class="player-card-badge">PLAYER 1 • DESKTOP (PC) 💻</div>
+          <div class="player-card-name">Abhishek 👦</div>
+          <div class="player-card-subject" id="p1SubjectText">
+            <strong>Class 10 Social Science (History)</strong> 📜<br>
+            <em>Print Culture and the Modern World</em> 📖
+          </div>
+          <div class="player-card-meta">
+            <span>60 Questions</span> • <span>Latest NCERT Aligned</span> • <span>CBSE & Olympiad Benchmark</span>
+          </div>
+          <div class="player-card-status">
+            <span class="status-indicator" id="p1StatusText">👉 Click to Select as You</span>
+            <div style="display: flex; gap: 6px; align-items: center;">
+              <span class="online-pill" id="p1OnlinePill">Offline</span>
+              <span class="ready-badge" id="p1ReadyBadge">⏳ Oath Pending</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Player 2 Card (Anjali) -->
+        <div class="player-card" id="cardP2" onclick="selectRole('p2')">
+          <div class="player-card-badge">PLAYER 2 • MOBILE (PHONE) 📱</div>
+          <div class="player-card-name">Anjali 👧</div>
+          <div class="player-card-subject" id="p2SubjectText">
+            <strong>Class 12 Biology</strong> 🌿<br>
+            <em>Biodiversity and Conservation (Non-Numerical)</em> 🌍
+          </div>
+          <div class="player-card-meta">
+            <span>60 Questions</span> • <span>Latest NCERT Rationalized</span> • <span>NEET & NSEB Benchmark</span>
+          </div>
+          <div class="player-card-status">
+            <span class="status-indicator" id="p2StatusText">👉 Click to Select as You</span>
+            <div style="display: flex; gap: 6px; align-items: center;">
+              <span class="online-pill" id="p2OnlinePill">Offline</span>
+              <span class="ready-badge" id="p2ReadyBadge">⏳ Oath Pending</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phone Connection QR & Link Banner -->
+      <div class="phone-link-card">
+        <div class="phone-qr-box">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=http://192.168.31.122:3000/?role=p2" alt="Scan with Phone Camera" width="120" height="120" class="qr-image" style="border-radius: 12px; background: #ffffff; padding: 6px; border: 1.5px solid var(--border-card); box-shadow: var(--shadow-sm);">
+        </div>
+        <div class="phone-link-info">
+          <strong>📱 Scan with Phone Camera or Open on Mobile:</strong>
+          <code id="phoneLinkUrl">http://192.168.31.122:3000/?role=p2</code>
+          <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 5px;">
+            💡 <em>WhatsApp disables clicking local IP links directly. Point phone camera at this QR code, or copy & paste into Chrome.</em>
+          </div>
+        </div>
+        <button class="btn-copy" id="copyMobileBtn" onclick="copyPhoneLink()">📋 Copy Mobile Link</button>
+      </div>
+
+            <!-- 9:30 PM IST Scheduler + Blind 60-Q Vault + Firebase Cloud Sync Bar -->
+      <div id="duelMetaStatusBar" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin:12px 0;">
+        <div style="padding:10px 14px; border-radius:12px; background:#eff6ff; border:1.5px solid #93c5fd;">
+          <div style="font-size:0.7rem; font-weight:800; color:#1d4ed8; letter-spacing:0.06em;">🕘 9:30 PM IST UNLOCK • OPTION B</div>
+          <div id="scheduleStatusText" style="font-size:0.84rem; font-weight:800; color:#0f172a; margin-top:2px;">Loading schedule...</div>
+        </div>
+        <div style="padding:10px 14px; border-radius:12px; background:#f0fdf4; border:1.5px solid #86efac;">
+          <div style="font-size:0.7rem; font-weight:800; color:#15803d; letter-spacing:0.06em;">🔒 BLIND 60-Q CBSE PYQ VAULT</div>
+          <div id="vaultMetaText" style="font-size:0.84rem; font-weight:800; color:#0f172a; margin-top:2px;">60 MCQs/player • Mixed • Hidden</div>
+        </div>
+        <div style="padding:10px 14px; border-radius:12px; background:#fff7ed; border:1.5px solid #fdba74;">
+          <div style="font-size:0.7rem; font-weight:800; color:#c2410c; letter-spacing:0.06em;">☁️ FIREBASE (studybloom-os)</div>
+          <div id="firebaseStatusText" style="font-size:0.84rem; font-weight:800; color:#0f172a; margin-top:2px;">Checking sync...</div>
+        </div>
+      </div>
+
+      <!-- Active Modifiers / Curses Live Bar -->
+      <div id="activeModifiersBar" style="display:none; margin:14px 0; padding:12px 16px; border-radius:14px; background:linear-gradient(135deg,#fef2f2,#fff7ed); border:2px solid #ef4444; box-shadow:0 4px 12px rgba(239,68,68,0.12);">
+        <div style="font-size:0.75rem; font-weight:900; color:#b91c1c; letter-spacing:0.08em; margin-bottom:6px;">🔥 ACTIVE NEXT-DUEL CURSES & MODIFIERS</div>
+        <div id="activeModifiersList" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+      </div>
+
+      <!-- 7 Final Extreme Sibling Duel Punishments Stakes List -->
+      <div class="punishments-preview-card">
+        <div class="punishments-card-title">🎡 TONIGHT'S 7 FINAL PUNISHMENTS (RANDOM SPIN • UPGRADED)</div>
+        <div class="punishments-grid">
+          <div class="punishment-item">⏰ 1. Wake up at 3:00 AM for 1hr study <small style="opacity:0.75;">(5m check-in)</small></div>
+          <div class="punishment-item" style="border:1.5px solid #dc2626; background:#fef2f2;">📚 2. 3 hours study that night — <strong>Iron Cage</strong> <small style="color:#b91c1c; font-weight:800;">MAX EXTREME • Random Ping 5m / 3×</small></div>
+          <div class="punishment-item" style="border:1.5px solid #ea580c; background:#fff7ed;">⏳ 3. Ghost Schedule — <strong>Full Dictator 24H</strong> <small style="color:#c2410c; font-weight:800;">MAX EXTREME • Proof / -1 Skip</small></div>
+          <div class="punishment-item">🎭 4. Blind Draft: Weakest chapter (-5m)</div>
+          <div class="punishment-item">🎲 5. Double-or-Nothing Curse: Stack 2x + Undo Card</div>
+          <div class="punishment-item">🕰️ 6. Borrowed Clock: Winner steals 5m (35m vs 25m)</div>
+          <div class="punishment-item">🚫 7. Silent Veto: No Previous/Review/Clear next duel</div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-footer">
+        <button class="btn-action primary" id="lobbyEnterBtn" onclick="handleLobbyEnter()">
+          ✍️ Sign Sibling Oath & Enter Arena
+        </button>
+        <div class="admin-quick-row">
+          <a href="/punishments.html" class="btn-admin" style="text-decoration:none;">🎡 Punishment Center</a>
+          <button class="btn-admin" onclick="triggerPrecheck()">🔍 Re-Run Audit</button>
+          <button class="btn-admin" onclick="triggerResetDuel()" style="border-color: #f59e0b; color: #b45309;">🔄 Reset Duel</button>
+          <button class="btn-admin bypass" onclick="enterWaitingRoom()">⏳ Ready & Wait Together</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ======================================================== -->
+    <!-- VIEW 2: DIGITAL SIBLING CONSENT OATH MODAL -->
+    <!-- ======================================================== -->
+    <div class="modal-backdrop" id="consentModal" style="display: none;">
+      <div class="modal-card">
+        <div class="modal-emoji">📜</div>
+        <div class="modal-title">OFFICIAL SIBLING ACADEMIC OATH</div>
+        <div class="modal-subtitle">Legally Binding Household Duel Agreement</div>
+
+        <div class="oath-box">
+          <p>
+            "I, the undersigned sibling, hereby solemnly pledge on my honor that I shall compete fairly in tonight's 30-minute duel without AI aids, secondary devices, or external assistance.
+          </p>
+          <p style="margin-top: 10px;">
+            I acknowledge that <strong>FULLSCREEN_EXIT</strong> or <strong>PAGE_HIDDEN</strong> will trigger instant disqualification.
+          </p>
+          <p style="margin-top: 10px;">
+            <strong>NON-DENIAL CLAUSE:</strong> I irrevocably agree never to dispute, deny, or contest the final score, nor refuse to fulfill the random household punishment chosen by the Wheel of Misfortune."
+          </p>
+        </div>
+
+        <div class="signature-group">
+          <label class="sig-label">ENTER YOUR FULL SIBLING SIGNATURE:</label>
+          <input type="text" id="signatureInput" class="sig-input" placeholder="e.g. Abhishek / Anjali">
+        </div>
+
+        <div class="modal-btn-row">
+          <button class="btn-action secondary" onclick="closeConsentModal()">Cancel</button>
+          <button class="btn-action primary" onclick="submitConsentOath()">✍️ Sign Oath & Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- VIEW 3: ACTIVE BATTLE ARENA (1 QUESTION AT A TIME) -->
+    <!-- ======================================================== -->
+    <main class="view-panel" id="arenaView" style="display: none;">
+      <!-- === LIVE DUAL METER (INSTANT SSE <50ms • ZERO ANSWER LEAK) === -->
+      <div id="liveDualMeter" style="margin-bottom:14px; padding:12px 16px; border-radius:16px; background:rgba(255,255,255,0.92); border:1.5px solid #4ade80; box-shadow:0 8px 20px rgba(6,40,24,0.12);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:0.74rem; font-weight:900; color:#064e3b; letter-spacing:0.06em;">
+          <span>⚔️ LIVE DUAL METER (ANSWERS HIDDEN)</span>
+          <div style="display:flex;align-items:center;gap:8px;"><span style="color:#16a34a;">● REAL-TIME SYNC</span><button class="btn-secondary-sm" style="padding:3px 9px;font-size:0.7rem;" onclick="requestMutualPause()">⏸ Pause (1×)</button></div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:800; color:#0f291c; margin-bottom:4px;">
+              <span>👦 Abhishek (Class 10)</span>
+              <span id="dualMeterP1Text">0 / 60 Q</span>
+            </div>
+            <div style="height:10px; border-radius:999px; background:#e2e8f0; overflow:hidden;">
+              <div id="dualMeterP1Bar" style="height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,#15803d,#22c55e); transition:width 0.25s ease;"></div>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:800; color:#0f291c; margin-bottom:4px;">
+              <span>👧 Anjali (Class 12)</span>
+              <span id="dualMeterP2Text">0 / 60 Q</span>
+            </div>
+            <div style="height:10px; border-radius:999px; background:#e2e8f0; overflow:hidden;">
+              <div id="dualMeterP2Bar" style="height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,#0284c7,#38bdf8); transition:width 0.25s ease;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Real-Time Tug-of-War Progress Bar -->
+      <div class="tug-container">
+        <div class="tug-meta-row">
+          <div class="tug-player-info p1-info">
+            <span class="tug-avatar">👦</span>
+            <span>ABHISHEK: <strong id="tugP1Score">0</strong>/40</span>
+          </div>
+          <div class="tug-center-tag">⚡ LIVE TUG-OF-WAR ARENA ⚡</div>
+          <div class="tug-player-info p2-info">
+            <span>ANJALI: <strong id="tugP2Score">0</strong>/40</span>
+            <span class="tug-avatar">👧</span>
+          </div>
+        </div>
+
+        <div class="tug-track">
+          <div class="tug-bar-p1" id="tugBarP1" style="width: 50%;"></div>
+          <div class="tug-marker" id="tugMarker" style="left: 50%;">⚔️</div>
+          <div class="tug-bar-p2" id="tugBarP2" style="width: 50%;"></div>
+        </div>
+      </div>
+
+      <!-- LIVE EXAM STATUS & PROGRESS BAR -->
+      <div class="exam-status-card" id="examStatusBar">
+        <div class="status-chips-group">
+          <div class="status-chip chip-answered" title="Answered Questions">
+            <span class="chip-dot dot-green"></span>
+            <span class="chip-text">Answered: <strong id="statusCountAnswered">0</strong></span>
+          </div>
+          <div class="status-chip chip-left" title="Questions Left to Answer">
+            <span class="chip-dot dot-grey"></span>
+            <span class="chip-text">Left: <strong id="statusCountLeft">40</strong></span>
+          </div>
+          <div class="status-chip chip-review" title="Marked for Review">
+            <span class="chip-dot dot-purple"></span>
+            <span class="chip-text">Marked for Review: <strong id="statusCountReview">0</strong></span>
+          </div>
+        </div>
+        <button class="btn-palette-toggle" id="togglePaletteBtn" onclick="toggleQuestionPalette()">
+          📑 Question Palette (1-40) <span id="paletteToggleArrow">▼</span>
+        </button>
+      </div>
+
+      <!-- INTERACTIVE 1-40 QUESTION PALETTE DRAWER -->
+      <div class="palette-drawer" id="questionPaletteDrawer" style="display: none;">
+        <div class="palette-header">
+          <span class="palette-title">📋 40-Question Jump Board:</span>
+          <div class="palette-legend">
+            <span class="leg-item"><span class="leg-dot dot-green"></span> Answered</span>
+            <span class="leg-item"><span class="leg-dot dot-purple"></span> Marked for Review</span>
+            <span class="leg-item"><span class="leg-dot dot-purple-green"></span> Answered & Review</span>
+            <span class="leg-item"><span class="leg-dot dot-grey"></span> Unanswered</span>
+            <span class="leg-item"><span class="leg-ring"></span> Current</span>
+          </div>
+        </div>
+        <div class="palette-grid" id="paletteGrid">
+          <!-- Populated dynamically with 40 interactive buttons -->
+        </div>
+      </div>
+
+      <!-- Question Card Container -->
+      <div class="q-card" id="qCard">
+        <div class="q-card-header">
+          <div class="q-index-pill" id="qIndexPill">QUESTION 1 OF 40</div>
+          <div class="q-badge-row">
+            <span class="badge diff" id="qDiffBadge">MEDIUM</span>
+            <span class="badge oly" id="qOlyBadge" style="display: none;">🌟 OLYMPIAD BENCHMARK</span>
+          </div>
+        </div>
+
+        <!-- Big Readable Question Text -->
+        <div class="q-text" id="qText">
+          Loading question text...
+        </div>
+
+        <!-- Options Grid (Big A, B, C, D) -->
+        <div class="options-container" id="optionsGrid">
+          <!-- Populated instantly by app.js -->
+        </div>
+
+        <!-- Exam Navigation Toolbar (Previous, Mark for Review, Clear, Next) -->
+        <div class="exam-nav-toolbar">
+          <button class="btn-exam secondary" id="prevQBtn" onclick="goToPrevQuestion()">
+            ⬅️ Previous
+          </button>
+          <button class="btn-exam review" id="markReviewBtn" onclick="toggleMarkForReview()">
+            🔖 Mark for Review
+          </button>
+          <button class="btn-exam clear" id="clearOptionBtn" onclick="clearCurrentResponse()">
+            🧹 Clear
+          </button>
+          <button class="btn-exam primary" id="nextQBtn" onclick="goToNextQuestion()">
+            Next ➡️
+          </button>
+        </div>
+
+        <!-- Submit Strip -->
+        <div class="exam-submit-strip">
+          <span class="nav-q-indicator" id="navIndicator">Q 1 of 40</span>
+          <button class="btn-exam submit" id="finishDuelBtn" onclick="submitBattlePaper()">
+            🏁 Finish & Submit Paper
+          </button>
+        </div>
+
+
+        <!-- Bottom Controls & Accidental Surrender Protection -->
+        <div class="arena-footer">
+          <!-- 2-Second Hold White Flag Button -->
+          <div class="surrender-hold-wrapper">
+            <button class="btn-surrender" id="surrenderBtn">
+              <span class="surrender-ring-svg">
+                <svg width="40" height="40" viewBox="0 0 40 40">
+                  <circle cx="20" cy="20" r="16" class="ring-bg"></circle>
+                  <circle cx="20" cy="20" r="16" class="ring-fill" id="holdRingCircle"></circle>
+                </svg>
+              </span>
+              <span class="surrender-label">🏳️ Raise White Flag (Hold 2s)</span>
+            </button>
+            <span class="surrender-tip">Halves household punishment</span>
+          </div>
+
+          <div class="arena-status-info">
+            <span>🔒 Locked to your session</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ======================================================== -->
+        <!-- === FEATURE #5: SMART 1-60 QUESTION PALETTE DRAWER === -->
+    <button id="smartPaletteToggleBtn" onclick="toggleSmartPaletteDrawer()" style="display:none; position:fixed; right:18px; bottom:22px; z-index:9990; padding:12px 18px; border-radius:999px; background:linear-gradient(135deg,#065f46,#16a34a); color:#fff; border:2px solid rgba(187,247,208,0.8); font-weight:900; font-size:0.86rem; box-shadow:0 12px 28px rgba(6,40,24,0.35); cursor:pointer;">
+      ⚡ Q-Palette (1–60)
+    </button>
+    <div id="smartPaletteDrawer" style="display:none; position:fixed; right:16px; bottom:78px; z-index:9991; width:min(360px, calc(100vw - 32px)); max-height:68vh; overflow-y:auto; background:rgba(250,253,249,0.96); backdrop-filter:blur(18px); border:2px solid #16a34a; border-radius:20px; padding:16px; box-shadow:0 20px 50px rgba(6,40,24,0.35);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div style="font-weight:900; color:#064e3b; font-size:0.9rem;">⚡ Smart Question Palette (1–60)</div>
+        <button onclick="toggleSmartPaletteDrawer()" class="btn-secondary-sm">✕</button>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; font-size:0.72rem; font-weight:800; margin-bottom:10px; color:#14532d;">
+        <span>🟢 Answered</span><span>🟡 Review</span><span>⚪ Unseen</span>
+      </div>
+      <div id="smartPaletteGrid" style="display:grid; grid-template-columns:repeat(6,1fr); gap:6px;"></div>
+      <div id="smartPaletteVetoNote" style="display:none; margin-top:8px; font-size:0.75rem; font-weight:800; color:#b91c1c;">🚫 Silent Veto active: Jumping backward is locked!</div>
+    </div>
+
+    <!-- VIEW 4: ANTI-CHEAT DISQUALIFICATION MODAL -->
+    <!-- ======================================================== -->
+    <div class="modal-backdrop red-alert" id="disqualifiedModal" style="display: none;">
+      <div class="modal-card alert-card">
+        <div class="modal-emoji">🚨</div>
+        <div class="modal-title alert-text">TEST DISQUALIFIED</div>
+        <div class="modal-subtitle" id="disqualifyReasonText">Anti-cheat violation detected: PAGE_HIDDEN</div>
+
+        <div class="alert-details-box">
+          <p>The system detected an unauthorized window exit or app minimize during the live battle.</p>
+          <div class="auto-win-banner" id="disqualifyWinnerBanner">
+            🏆 Opponent Wins by Default!
+          </div>
+        </div>
+
+        <button class="btn-action primary alert-btn" onclick="goToResults()">
+          View Results & Wheel of Misfortune 🎡
+        </button>
+      </div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- VIEW 5: RESULTS & WHEEL OF MISFORTUNE -->
+    <!-- ======================================================== -->
+    <main class="view-panel" id="resultView" style="display: none;">
+      <!-- Winner Celebration Banner -->
+      <div class="results-banner" id="resultsBanner">
+        <div class="trophy-emoji" id="resultsTrophy">🏆</div>
+        <div class="results-title" id="resultsTitle">DUEL CHAMPION CROWNED</div>
+        <div class="results-sub" id="resultsSub">Calculating final results...</div>
+      </div>
+
+      <!-- Scoreboard Cards -->
+      <div class="scores-grid">
+        <div class="score-card" id="p1ScoreCard">
+          <div class="score-role">👦 ABHISHEK (CLASS 10)</div>
+          <div class="score-num" id="p1FinalScore">0/40</div>
+          <div class="score-percent" id="p1FinalPercent">0% Accuracy</div>
+        </div>
+
+        <div class="score-card" id="p2ScoreCard">
+          <div class="score-role">👧 ANJALI (CLASS 12)</div>
+          <div class="score-num" id="p2FinalScore">0/40</div>
+          <div class="score-percent" id="p2FinalPercent">0% Accuracy</div>
+        </div>
+      </div>
+
+      <!-- Wheel of Misfortune Ceremony -->
+      <div class="wheel-box" id="wheelBox">
+        <div class="wheel-title">🎡 THE WHEEL OF MISFORTUNE</div>
+        <div class="wheel-subtitle" id="wheelSubtitle">
+          The loser must spin to determine tonight's punishment!
+        </div>
+
+        <div class="canvas-wheel-wrapper">
+          <div class="wheel-pointer">▼</div>
+          <canvas id="wheelCanvas" width="380" height="380"></canvas>
+        </div>
+
+        <button class="btn-action spin" id="spinWheelBtn" onclick="requestWheelSpin()">
+          🎲 Spin the Punishment Wheel
+        </button>
+
+        <div class="punishment-outcome-box" id="punishmentOutcomeBox" style="display: none;">
+          <div class="outcome-label">SEALED HOUSEHOLD PUNISHMENT:</div>
+          <div class="outcome-text" id="punishmentOutcomeText">--</div>
+          <button class="btn-action fulfill" id="fulfillBtn" onclick="markPunishmentDone()">
+            ✅ Mark Punishment as Served
+          </button>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- INTELLIGENT PERFORMANCE DIAGNOSTICS & NCERT REVIEW CARD -->
+      <!-- ======================================================== -->
+      <div class="diagnostics-card" id="diagnosticsCard">
+        <div class="diag-header-row">
+          <div class="diag-title-group">
+            <span class="diag-icon">🎯</span>
+            <div>
+              <div class="diag-main-title">PERFORMANCE DIAGNOSTICS & WEAK-AREA ANALYSIS</div>
+              <div class="diag-sub-title">Automated NCERT source citations, mistake review, and revision directives</div>
+            </div>
+          </div>
+          <div class="diag-action-buttons">
+            <button class="btn-diag-action" id="downloadReportBtn" onclick="downloadMarkdownReport()" title="Download complete markdown report">
+              📥 Download Report (.md)
+            </button>
+            <button class="btn-diag-action secondary" id="copyReportBtn" onclick="copyMarkdownReport()" title="Copy report to clipboard">
+              📋 Copy Summary
+            </button>
+          </div>
+        </div>
+
+        <!-- Sibling Paper Selector Tabs -->
+        <div class="diag-player-tabs">
+          <button class="diag-tab active" id="tabReviewP1" onclick="switchReviewPlayer('p1')">
+            👦 Abhishek (Class 10) • <span id="p1ScoreBadgeReview">--/40</span>
+          </button>
+          <button class="diag-tab" id="tabReviewP2" onclick="switchReviewPlayer('p2')">
+            👧 Anjali (Class 12) • <span id="p2ScoreBadgeReview">--/40</span>
+          </button>
+        </div>
+
+        <!-- KPI Metrics Ribbon -->
+        <div class="diag-metrics-grid" id="diagMetricsGrid">
+          <div class="metric-box box-score">
+            <div class="metric-label">FINAL SCORE</div>
+            <div class="metric-val" id="metricScoreVal">--</div>
+            <div class="metric-sub" id="metricAccuracyVal">--% Accuracy</div>
+          </div>
+          <div class="metric-box box-wrong">
+            <div class="metric-label">INCORRECT ANSWERS</div>
+            <div class="metric-val" id="metricWrongVal">0</div>
+            <div class="metric-sub" id="metricWrongSub">Need Revision</div>
+          </div>
+          <div class="metric-box box-time">
+            <div class="metric-label">AVG PACING</div>
+            <div class="metric-val" id="metricAvgTimeVal">--s</div>
+            <div class="metric-sub" id="metricTotalTimeVal">Total: --m</div>
+          </div>
+          <div class="metric-box box-pacing">
+            <div class="metric-label">PACING TRAPS</div>
+            <div class="metric-val" id="metricRushedVal">0</div>
+            <div class="metric-sub" id="metricRushedSub">Rushed errors (&lt;10s)</div>
+          </div>
+        </div>
+
+        <!-- NEW: Difficulty Breakdown Bars + Speed Callouts -->
+        <div class="diag-extra-row" style="display:flex; gap:14px; margin-top:14px; flex-wrap:wrap;">
+          <div class="diag-mini-card" style="flex:1; min-width:180px; background:var(--bg-card-subtle,#f8fafc); border:1.5px solid var(--border-card,#e2e8f0); border-radius:14px; padding:14px 16px;">
+            <div style="font-size:0.72rem; font-weight:800; letter-spacing:0.08em; color:var(--text-muted,#64748b); margin-bottom:10px;">📊 DIFFICULTY BREAKDOWN</div>
+            <div id="diffBreakdownBars">
+              <div style="color:var(--text-faint,#94a3b8); font-size:0.82rem;">Loading...</div>
+            </div>
+          </div>
+          <div class="diag-mini-card" style="flex:1; min-width:160px; background:var(--bg-card-subtle,#f8fafc); border:1.5px solid var(--border-card,#e2e8f0); border-radius:14px; padding:14px 16px;">
+            <div style="font-size:0.72rem; font-weight:800; letter-spacing:0.08em; color:var(--text-muted,#64748b); margin-bottom:10px;">⏱️ SPEED HIGHLIGHTS</div>
+            <div id="bestTimeCallout" style="font-size:0.83rem; color:var(--text-main,#1e293b); margin-bottom:8px;">—</div>
+            <div id="slowestTimeCallout" style="font-size:0.83rem; color:var(--text-main,#1e293b);">—</div>
+          </div>
+        </div>
+
+        <!-- WHERE TO IMPROVE: Targeted NCERT Study Directives -->
+        <div class="improve-action-box" id="whereToImproveBox">
+          <div class="improve-header">
+            <span class="improve-icon">💡</span>
+            <div class="improve-title">TARGETED REVISION ACTION PLAN (WHERE TO IMPROVE)</div>
+          </div>
+          <div class="improve-list" id="improveDirectivesList">
+            <!-- Populated dynamically with specific NCERT reading directives -->
+          </div>
+        </div>
+
+        <!-- Question Filter Controls -->
+        <div class="diag-filter-bar">
+          <span class="filter-label">Filter Questions:</span>
+          <div class="filter-pills-group">
+            <button class="filter-pill active" id="filterMistakesBtn" onclick="setQuestionsFilter('mistakes')">
+              ❌ Mistakes Only (<span id="filterMistakesCount">0</span>)
+            </button>
+            <button class="filter-pill" id="filterAllBtn" onclick="setQuestionsFilter('all')">
+              📋 All Questions (<span id="filterAllCount">60</span>)
+            </button>
+            <button class="filter-pill" id="filterOlympiadBtn" onclick="setQuestionsFilter('olympiad')">
+              🌟 Olympiad & HOTS
+            </button>
+          </div>
+        </div>
+
+        <!-- Detailed Question Review Container -->
+        <div class="diag-questions-list" id="diagQuestionsList">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+
+      <!-- === ULTRA UPGRADE: INTERACTIVE PUNISHMENT ENFORCEMENT DECK === -->
+      <div id="punishmentUpgradePanel" style="display:none; margin:18px 0; padding:18px; border-radius:16px; background:#ffffff; border:2px solid #e2e8f0; box-shadow:0 8px 24px rgba(15,23,42,0.06);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <div style="font-weight:900; font-size:0.95rem; color:#0f172a;">⚡ ACTIVE PUNISHMENT ENGINE</div>
+          <span id="punishmentEngineBadge" style="font-size:0.72rem; font-weight:800; padding:4px 10px; border-radius:999px; background:#e0e7ff; color:#3730a3;">ACTIVE</span>
+        </div>
+
+        <!-- #1 3:00 AM Check-in -->
+        <div id="panelWake3AM" style="display:none;">
+          <p style="font-size:0.86rem; color:#334155; margin-bottom:10px;">Check-in window: <strong>3:00 AM – 3:05 AM</strong>. Miss kiya toh debt <strong>2×</strong> flag ho jayega!</p>
+          <button class="btn-action primary" onclick="submitWake3AMCheckIn()">✅ Verify 3:00 AM Check-In</button>
+        </div>
+
+        <!-- #2 3-Hour Iron Cage (MAX EXTREME) -->
+        <div id="panelIronCage" style="display:none;">
+          <div style="font-size:2rem; font-weight:900; color:#b91c1c; letter-spacing:0.04em; margin:6px 0;" id="ironCageTimerText">03:00:00</div>
+          <div style="font-size:0.8rem; color:#475569; margin-bottom:12px;">Focus-only timer: tab band kiya toh freeze! Random <strong>"Still Awake?"</strong> ping kabhi bhi aayega — <strong>5 min</strong> mein click nahi kiya toh next day <strong>3× TRIPLE PUNISHMENT</strong>!</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn-action primary" id="ironCageToggleBtn" onclick="toggleIronCageFocus()">▶️ Start Focus Timer</button>
+            <button class="btn-secondary-sm" onclick="testForceIronCagePing()">🔔 Test Random Ping</button>
+          </div>
+        </div>
+
+        <!-- #3 Ghost Schedule (MAX EXTREME 24H Control) -->
+        <div id="panelGhostSchedule" style="display:none;">
+          <p style="font-size:0.84rem; color:#334155; margin-bottom:10px;"><strong>Full Dictator Day (24H):</strong> Winner slots assign karega, loser har slot par 1-line proof daalega. Skipped slot = <strong>-1 mark penalty next duel</strong>!</p>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr auto; gap:6px; margin-bottom:10px;">
+            <input id="gsTimeInput" type="text" placeholder="06:00-07:00" style="padding:8px; border:1px solid #cbd5e1; border-radius:8px;">
+            <input id="gsSubjectInput" type="text" placeholder="Subject" style="padding:8px; border:1px solid #cbd5e1; border-radius:8px;">
+            <input id="gsChapterInput" type="text" placeholder="Chapter" style="padding:8px; border:1px solid #cbd5e1; border-radius:8px;">
+            <input id="gsBreakInput" type="text" placeholder="Break rule" style="padding:8px; border:1px solid #cbd5e1; border-radius:8px;">
+            <button class="btn-secondary-sm" onclick="addGhostSlot()">➕ Add</button>
+          </div>
+          <div id="ghostSlotsContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+
+        <!-- #4 Blind Draft -->
+        <div id="panelBlindDraft" style="display:none;">
+          <p style="font-size:0.84rem; color:#334155; margin-bottom:8px;">Winner selects loser's weakest chapter + automatic <strong>-5m time cut (25m)</strong>:</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input id="blindDraftChapterInput" type="text" placeholder="Enter chapter name" style="flex:1; min-width:200px; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px;">
+            <button class="btn-action primary" onclick="lockBlindDraftChapter()">🎭 Lock Weakest Chapter (-5m)</button>
+          </div>
+          <div id="blindDraftSuggestions" style="margin-top:8px; font-size:0.8rem; color:#64748b;"></div>
+        </div>
+      </div>
+
+      <!-- Random "Still Awake?" 5-Min Emergency Modal -->
+      <div class="modal-backdrop red-alert" id="stillAwakeModal" style="display:none; z-index:999998;">
+        <div class="modal-card alert-card">
+          <div class="modal-emoji">🚨</div>
+          <div class="modal-title alert-text">STILL AWAKE?</div>
+          <div class="modal-subtitle alert-countdown" id="stillAwakeCountdown">05:00 left before 3× TRIPLE PUNISHMENT!</div>
+          <div class="alert-details-box">
+            <p><strong>Iron Cage Anti-AFK Ping:</strong> 5 minutes ke andar button click nahi kiya toh agla din <strong>3× TRIPLE PUNISHMENT</strong> automatically lock ho jayega!</p>
+          </div>
+          <button class="btn-action primary alert-btn" onclick="ackStillAwakePing()">✋ YES, I AM STILL AWAKE!</button>
+        </div>
+      </div>
+
+                  <!-- === FEATURE #2: POST-BATTLE SIDE-BY-SIDE COMPARISON CARD === -->
+      <div id="sideBySideCompareCard" style="margin:16px 0; padding:18px; border-radius:18px; background:rgba(255,255,255,0.92); border:2px solid #0f766e; box-shadow:0 10px 26px rgba(6,40,24,0.12);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <div style="font-weight:900; font-size:0.95rem; color:#064e3b;">📊 Side-by-Side Comparison (Abhishek vs Anjali)</div>
+          <button class="btn-secondary-sm" onclick="loadSideBySideCompare()">🔄 Refresh</button>
+        </div>
+        <div id="sideBySideCompareBody" style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:0.84rem; color:#0f291c;">
+          <div style="padding:12px;border-radius:12px;background:#f0fdf4;border:1.5px solid #86efac;">Complete battle to view comparison</div>
+          <div style="padding:12px;border-radius:12px;background:#f0f9ff;border:1.5px solid #7dd3fc;">Complete battle to view comparison</div>
+        </div>
+      </div>
+
+      <!-- === POST-BATTLE MISTAKE VAULT (WRONG ANSWERS + EXAM MEMORY TRICKS) === -->
+      <div id="mistakeVaultCard" style="margin:16px 0; padding:18px; border-radius:18px; background:rgba(255,255,255,0.92); border:2px solid #16a34a; box-shadow:0 10px 26px rgba(6,40,24,0.12);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div style="font-weight:900; font-size:0.95rem; color:#064e3b;">🧠 Mistake Vault & Exam Memory Tricks (Both Players)</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn-secondary-sm" onclick="loadMistakeVaultUI('p1')">👦 Abhishek</button>
+            <button class="btn-secondary-sm" onclick="loadMistakeVaultUI('p2')">👧 Anjali</button>
+            <button class="btn-secondary-sm" style="color:#b91c1c;" onclick="triggerManualPrune()">🧹 Keep Mistakes Only</button>
+          </div>
+        </div>
+        <div style="font-size:0.76rem; color:#475569; margin-bottom:8px;">Har raat <strong>12:00 AM IST</strong> ke baad storage bachane ke liye sahi questions ke detail delete ho jaate hain — <strong>sirf galat questions + explanation + memory trick save rehta hai!</strong></div>
+        <div id="mistakeVaultList" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+
+      <!-- Solutions Accordion -->
+      <div class="solutions-card">
+        <div class="solutions-header">
+          <span>📖 Complete NCERT Solutions & Explanations</span>
+          <button class="btn-secondary-sm" onclick="toggleSolutions()">View / Hide</button>
+        </div>
+        <div class="solutions-list" id="solutionsList" style="display: none;">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+
+      <!-- Season Standings Table -->
+      <div class="standings-card">
+        <div class="standings-title">🏆 Season 1 Lifetime Standings</div>
+        <table class="standings-table">
+          <thead>
+            <tr>
+              <th>Player</th>
+              <th>Wins</th>
+              <th>Losses</th>
+              <th>Punishments Served</th>
+            </tr>
+          </thead>
+          <tbody id="standingsTableBody">
+            <!-- Populated by app.js -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+    <!-- === MUTUAL-READY WAITING ROOM MODAL === -->
+  <div class="modal-backdrop" id="waitingRoomModal" style="display:none; z-index:99990;">
+    <div class="modal-card" style="text-align:center; padding:28px 24px; max-width:440px;">
+      <div style="font-size:2.6rem; margin-bottom:8px;">⏳</div>
+      <div style="font-size:1.3rem; font-weight:900; color:#064e3b; margin-bottom:6px;">WAITING ROOM</div>
+      <div id="waitingRoomSubtitle" style="font-size:0.9rem; font-weight:700; color:#166534; margin-bottom:14px;">
+        Waiting for your sibling to click Start...
+      </div>
+      <div style="display:flex; justify-content:center; gap:10px; margin-bottom:16px;">
+        <span id="wrP1Badge" style="padding:6px 12px; border-radius:999px; font-size:0.78rem; font-weight:800; background:#e2e8f0; color:#334155;">👦 Abhishek: Pending</span>
+        <span id="wrP2Badge" style="padding:6px 12px; border-radius:999px; font-size:0.78rem; font-weight:800; background:#e2e8f0; color:#334155;">👧 Anjali: Pending</span>
+      </div>
+      <div style="font-size:0.78rem; color:#475569; margin-bottom:14px;">
+        Jaise hi doosra sibling <strong>Start</strong> click karega, <strong>dono devices exact SAME second</strong> par battle shuru karenge!
+      </div>
+      <button class="btn-secondary-sm" onclick="cancelWaitingRoom()">✕ Cancel Waiting</button>
+    </div>
+  </div>
+
+    <!-- === FEATURE #1: MUTUAL PAUSE REQUEST & ACTIVE MODALS === -->
+  <div class="modal-backdrop" id="pauseRequestModal" style="display:none; z-index:99991;">
+    <div class="modal-card" style="text-align:center; padding:26px; max-width:420px;">
+      <div style="font-size:2.2rem;">⏸️</div>
+      <div style="font-size:1.2rem; font-weight:900; color:#064e3b; margin:6px 0;">PAUSE REQUEST</div>
+      <div id="pauseRequestText" style="font-size:0.88rem; color:#334155; margin-bottom:16px;">Your sibling requested an emergency pause (max 5m).</div>
+      <div style="display:flex; justify-content:center; gap:10px;">
+        <button class="btn-action primary" onclick="respondMutualPause(true)">✅ Approve Pause</button>
+        <button class="btn-secondary-sm" onclick="respondMutualPause(false)">✕ Reject</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="pauseActiveModal" style="display:none; z-index:99992;">
+    <div class="modal-card" style="text-align:center; padding:26px; max-width:420px;">
+      <div style="font-size:2.4rem;">⏸️</div>
+      <div style="font-size:1.25rem; font-weight:900; color:#064e3b;">DUEL PAUSED (MUTUAL)</div>
+      <div id="pauseCountdownText" style="font-size:1.8rem; font-weight:900; color:#b45309; margin:10px 0;">05:00</div>
+      <div style="font-size:0.8rem; color:#475569; margin-bottom:14px;">Both timers are frozen & will extend equally when resumed.</div>
+      <button class="btn-action primary" onclick="resumeMutualPause()">▶️ Resume Duel Together</button>
+    </div>
+  </div>
+
+  <!-- === FEATURE #5: PRE-SUBMIT SAFETY AUDIT MODAL === -->
+  <div class="modal-backdrop" id="preSubmitAuditModal" style="display:none; z-index:99993;">
+    <div class="modal-card" style="text-align:center; padding:26px; max-width:440px;">
+      <div style="font-size:2.2rem;">🛡️</div>
+      <div style="font-size:1.2rem; font-weight:900; color:#064e3b; margin:6px 0;">PRE-SUBMIT SAFETY AUDIT</div>
+      <div id="preSubmitSummaryText" style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:14px 0;"></div>
+      <div style="font-size:0.8rem; color:#475569; margin-bottom:14px;">Check your unanswered & review questions before final lock!</div>
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <button class="btn-secondary-sm" onclick="closePreSubmitAudit()">⬅ Back & Review</button>
+        <button class="btn-action primary" onclick="confirmFinalSubmit()">✅ Confirm Final Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Drop Interception Modal -->
+  <div class="modal-backdrop red-alert" id="fullscreenDropModal" style="display: none; z-index: 999999;" onclick="reEngageFullscreen(event)">
+    <div class="modal-card alert-card" onclick="event.stopPropagation(); reEngageFullscreen(event);">
+      <div class="modal-emoji">⚠️</div>
+      <div class="modal-title alert-text">FULLSCREEN DROPPED</div>
+      <div class="modal-subtitle alert-countdown" id="fullscreenCountdownText">⚠️ Re-engage fullscreen within 5s or forfeit!</div>
+
+      <div class="alert-details-box">
+        <p><strong>Anti-Cheat Active:</strong> Fullscreen is strictly enforced until your duel paper is complete. Tap anywhere on the screen now to restore fullscreen lockdown.</p>
+      </div>
+
+      <button class="btn-action primary alert-btn" onclick="reEngageFullscreen(event)">
+        🔒 TAP ANYWHERE TO RE-LOCK FULLSCREEN
+      </button>
+    </div>
+  </div>
+
+  <script src="app.js?v=11"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PREVIEW ONLY — Inside Arena UI (Dummy Sample, Zero Real Questions)</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="forest-theme.css?v=4">
+  <style>
+    .preview-ribbon {
+      background: linear-gradient(90deg, #b45309, #d97706, #b45309);
+      color: #fffbeb;
+      text-align: center;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 16px rgba(180, 83, 9, 0.28);
+    }
+    .sample-q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .pill-tag {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #4ade80;
+    }
+    .pill-timer {
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      background: #064e3b;
+      color: #fef08a;
+    }
+    .sample-q-text {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #052e16;
+      line-height: 1.48;
+      margin-bottom: 16px;
+    }
+    .sample-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .sample-opt {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.92);
+      border: 1.5px solid rgba(22,101,52,0.24);
+      font-weight: 700;
+      color: #0f291c;
+    }
+    .sample-opt.selected {
+      background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+      border: 2px solid #15803d;
+      color: #052e16;
+      font-weight: 800;
+    }
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #065f46;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .palette-demo-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+    .p-dot {
+      text-align: center;
+      padding: 6px 0;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      border: 1.5px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .p-dot.ans { background: #bbf7d0; color: #14532d; border-color: #4ade80; }
+    .p-dot.rev { background: #fef08a; color: #854d0e; border-color: #facc15; }
+    .p-dot.cur { border: 2.5px solid #064e3b; background: #dcfce7; }
+    @media (max-width: 640px) {
+      .palette-demo-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-pattern"></div>
+  <div class="app-container">
+    <div class="preview-ribbon">
+      👀 SAMPLE UI PREVIEW ONLY — 100% DUMMY QUESTION (TONIGHT'S REAL 60+60 TEST IS SEALED & HIDDEN 🔒)
+    </div>
+
+    <header class="top-header">
+      <div class="brand-title">
+        <span class="brand-emoji">🌿</span>
+        <div>
+          <div class="brand-main">DAILY DUEL</div>
+          <div class="brand-sub">EMERALD ARENA • INSIDE VIEW</div>
+        </div>
+      </div>
+      <div class="header-badges">
+        <div class="shield-badge"><span class="shield-dot"></span><span>ANTI-CHEAT LOCKED</span></div>
+        <div class="pill-timer">⏱️ 47:12 LEFT</div>
+      </div>
+    </header>
+
+    <!-- 1. ACTIVE BATTLE ARENA SAMPLE -->
+    <main class="view-panel" style="margin-bottom:18px;">
+      <div class="sample-q-meta">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="pill-tag">QUESTION 14 OF 60</span>
+          <span class="pill-tag" style="background:#fef3c7; border-color:#fbbf24; color:#92400e;">DUMMY SAMPLE • HARD</span>
+          <span class="pill-tag" style="background:#eff6ff; border-color:#93c5fd; color:#1d4ed8;">👦 Abhishek (PC)</span>
+        </div>
+        <span style="font-size:0.78rem; font-weight:800; color:#065f46;">Answered: 13/60 • Review: 2</span>
+      </div>
+
+      <div class="question-card" style="padding:20px;">
+        <div class="sample-q-text">
+          [SAMPLE ONLY] If the total resistance of two equal resistors connected in parallel is 4 Ω, what is the resistance of each individual resistor?
+        </div>
+
+        <div class="sample-options">
+          <div class="sample-opt"><span class="opt-letter">A</span><span>2 Ω because parallel halves each branch value</span></div>
+          <div class="sample-opt selected"><span class="opt-letter">B</span><span>8 Ω because equal parallel pair halves R/2</span></div>
+          <div class="sample-opt"><span class="opt-letter">C</span><span>4 Ω because branch values remain identical now</span></div>
+          <div class="sample-opt"><span class="opt-letter">D</span><span>16 Ω because parallel divides resistance by four</span></div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-secondary-sm">⬅ Previous</button>
+            <button class="btn-secondary-sm">🧹 Clear</button>
+            <button class="btn-secondary-sm" style="background:#fef9c3!important; border-color:#facc15!important;">🚩 Mark for Review</button>
+          </div>
+          <button class="btn-action primary" style="padding:10px 22px;">Save & Next ➡</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 2. SMART 1-60 QUESTION PALETTE SAMPLE -->
+    <section class="view-panel" style="margin-bottom:18px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <div style="font-weight:900; color:#064e3b; font-size:0.95rem;">⚡ Smart Question Palette Drawer (1–60 Grid)</div>
+        <div style="display:flex; gap:10px; font-size:0.75rem; font-weight:800; color:#14532d;">
+          <span>🟢 Answered</span><span>🟡 Review</span><span>⚪ Unseen</span>
+        </div>
+      </div>
+      <div class="palette-demo-grid">
+        <div class="p-dot ans">1</div><div class="p-dot ans">2</div><div class="p-dot ans">3</div><div class="p-dot rev">4</div><div class="p-dot ans">5</div>
+        <div class="p-dot ans">6</div><div class="p-dot ans">7</div><div class="p-dot ans">8</div><div class="p-dot ans">9</div><div class="p-dot ans">10</div>
+        <div class="p-dot ans">11</div><div class="p-dot rev">12</div><div class="p-dot ans">13</div><div class="p-dot cur">14</div><div class="p-dot">15</div>
+        <div class="p-dot">16</div><div class="p-dot">17</div><div class="p-dot">18</div><div class="p-dot">19</div><div class="p-dot">20</div>
+        <div class="p-dot">21</div><div class="p-dot">22</div><div class="p-dot">23</div><div class="p-dot">24</div><div class="p-dot">25</div>
+        <div class="p-dot">26</div><div class="p-dot">27</div><div class="p-dot">28</div><div class="p-dot">29</div><div class="p-dot">30</div>
+      </div>
+      <div style="font-size:0.75rem; color:#475569; margin-top:8px; font-weight:700;">Showing 1–30 of 60 (actual drawer scrolls smoothly 1–60 and locks backward jumps when Silent Veto is active).</div>
+    </section>
+
+    <!-- 3. POST-BATTLE MISTAKE VAULT + EXAM MEMORY TRICK SAMPLE -->
+    <section class="view-panel">
+      <div style="font-weight:900; color:#064e3b; font-size:0.98rem; margin-bottom:10px;">
+        🧠 Post-Battle Mistake Vault & Exam Memory Trick (After Duel Only!)
+      </div>
+      <div style="padding:14px; border-radius:14px; background:rgba(255,255,255,0.92); border:1.5px solid #86efac;">
+        <div style="font-size:0.73rem; font-weight:800; color:#0f766e;">Sample Topic: Electricity • CBSE 2023 (Dummy Example)</div>
+        <div style="font-size:0.9rem; font-weight:800; color:#052e16; margin:5px 0;">
+          If two equal resistors in parallel give 4 Ω equivalent resistance, what is each resistor?
+        </div>
+        <div style="font-size:0.82rem; color:#b91c1c; font-weight:700;">❌ Your Wrong Answer: 2 Ω</div>
+        <div style="font-size:0.82rem; color:#15803d; font-weight:800;">✅ Correct Answer: 8 Ω</div>
+        <div style="font-size:0.82rem; color:#334155; margin-top:6px;">
+          📖 <strong>Why:</strong> For two equal resistors in parallel, R<sub>eq</sub> = R / 2. So R = 2 × 4 Ω = 8 Ω.
+        </div>
+        <div style="font-size:0.82rem; color:#92400e; background:#fef3c7; border:1px solid #fcd34d; padding:8px 10px; border-radius:10px; margin-top:8px;">
+          💡 <strong>Exam Memory Trick:</strong> "Parallel mein equal resistors = seedha aadha (R/n)! Reverse nikalne ke liye bas × n kar do!"
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

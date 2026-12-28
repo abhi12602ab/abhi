@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DAILY DUEL — Punishment Center 🎡🌿</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="forest-theme.css?v=4">
+  <style>
+    .p-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .p-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid rgba(22, 101, 52, 0.24);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 10px 24px rgba(6, 40, 24, 0.12);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .p-card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(6, 40, 24, 0.18); }
+    .p-grid .p-card:last-child { grid-column: 1 / -1; text-align: center; }
+    .p-card.extreme-red { border: 2px solid #dc2626; background: linear-gradient(180deg, #fff5f5, #ffffff); }
+    .p-card.extreme-amber { border: 2px solid #ea580c; background: linear-gradient(180deg, #fff7ed, #ffffff); }
+    .p-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #4ade80;
+    }
+    .p-badge.red { background: #fee2e2; color: #b91c1c; border-color: #f87171; }
+    .p-badge.amber { background: #ffedd5; color: #c2410c; border-color: #fb923c; }
+    .p-title { font-size: 1rem; font-weight: 900; color: #052e16; margin: 8px 0 4px; }
+    .p-desc { font-size: 0.83rem; color: #334155; line-height: 1.45; }
+    .p-meta { font-size: 0.75rem; font-weight: 800; color: #0f766e; margin-top: 8px; }
+    .wheel-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+    }
+    .wheel-pointer {
+      width: 0; height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 24px solid #b91c1c;
+      margin-bottom: -14px;
+      z-index: 2;
+      filter: drop-shadow(0 3px 4px rgba(0,0,0,0.25));
+    }
+    canvas#previewWheel {
+      max-width: 100%;
+      border-radius: 50%;
+      box-shadow: 0 18px 40px rgba(6, 40, 24, 0.30);
+      border: 6px solid rgba(255, 255, 255, 0.92);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-pattern"></div>
+  <div class="app-container">
+    <header class="top-header">
+      <div class="brand-title">
+        <span class="brand-emoji">🎡</span>
+        <div>
+          <div class="brand-main">PUNISHMENT CENTER</div>
+          <div class="brand-sub">7 FINAL UPGRADED RULES • EMERALD ARENA</div>
+        </div>
+      </div>
+      <div class="header-badges">
+        <a href="/" class="btn-secondary-sm" style="text-decoration:none;">⬅ Back to Arena Lobby</a>
+      </div>
+    </header>
+
+    <!-- Live Active Modifiers & Curse Ledger -->
+    <section class="view-panel" style="margin-bottom:16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div style="font-weight:900; color:#064e3b; font-size:0.95rem;">🔥 LIVE ACTIVE MODIFIERS & CURSE LEDGER</div>
+        <button class="btn-secondary-sm" onclick="loadLiveStatus()">🔄 Refresh Live State</button>
+      </div>
+      <div id="liveModifiersBox" style="font-size:0.84rem; color:#14532d; font-weight:700;">Checking live modifiers...</div>
+    </section>
+
+    <!-- Interactive 7-Slice Emerald Wheel -->
+    <section class="view-panel" style="margin-bottom:16px;">
+      <div class="wheel-wrap">
+        <div style="font-weight:900; color:#064e3b; font-size:1.05rem;">🎲 ULTRA-RANDOM 7-SLICE CSPRNG WHEEL (PREVIEW)</div>
+        <div style="position:relative; display:inline-flex; flex-direction:column; align-items:center;">
+          <div class="wheel-pointer" style="position:absolute; top:-10px; left:50%; transform:translateX(-50%); margin:0;"></div>
+          <canvas id="previewWheel" width="320" height="320"></canvas>
+        </div>
+        <div id="wheelResultBanner" style="font-size:0.92rem; font-weight:900; color:#052e16; min-height:24px; text-align:center;"></div>
+        <button class="btn-action primary" id="demoSpinBtn" onclick="spinDemoWheel()">🎡 Test Spin Wheel</button>
+      </div>
+    </section>
+
+    <!-- All 7 Final Punishments Cards -->
+    <section class="view-panel">
+      <div style="font-weight:900; color:#064e3b; font-size:1.05rem;">📜 ALL 7 FINAL PUNISHMENTS & MECHANICS</div>
+      <div class="p-grid">
+        <div class="p-card">
+          <span class="p-badge">INTERACTIVE • 3:00–3:15 AM GRACE</span>
+          <div class="p-title">⏰ 1. Wake up at 3:00 AM (1hr Timer)</div>
+          <div class="p-desc"><strong>3:00–3:15 AM</strong> extendable start window. Jis exact minute shuru karega, usse <strong>poora 1:00:00 timer</strong> chalega (e.g. 3:09 → 4:09 AM) + focus-only anti-cheat & <strong>ultra-random "Still Awake?" ping</strong>!</div>
+          <div class="p-meta">3:15 AM miss ya ping miss → CANCEL + 3× TRIPLE GUARANTEED</div>
+        </div>
+
+        <div class="p-card extreme-red">
+          <span class="p-badge red">🔥 MAX EXTREME • 3× PENALTY</span>
+          <div class="p-title">📚 2. 3-Hour Iron Cage (That Night)</div>
+          <div class="p-desc">Usi raat pure <strong>3:00:00 focus-only study</strong> (tab band = freeze). Poore 3 ghante mein kabhi bhi <strong>random "Still Awake?" ping</strong> — <strong>5:00 min</strong> mein click nahi kiya toh seedha <strong>next day 3× TRIPLE PUNISHMENT</strong>!</div>
+          <div class="p-meta">Enforced in SQLite + instant SSE alert</div>
+        </div>
+
+        <div class="p-card extreme-amber">
+          <span class="p-badge amber">🔥 MAX EXTREME • 24H CONTROL</span>
+          <div class="p-title">⏳ 3. Ghost Schedule (Full Dictator Day)</div>
+          <div class="p-desc">Agle poore din ka <strong>24-hour timetable winner</strong> banayega (Time + Subject + Chapter + Break rule). Loser ko har slot par <strong>1-line proof note</strong> daalna hoga!</div>
+          <div class="p-meta">Skipped slot → -1 mark penalty next duel</div>
+        </div>
+
+        <div class="p-card">
+          <span class="p-badge">INTERACTIVE • -5 MIN</span>
+          <div class="p-title">🎭 4. The Blind Draft</div>
+          <div class="p-desc">SQLite history se loser ka <strong>lowest-accuracy weakest chapter</strong> auto-highlight hoga. Winner 1 click mein next duel ke liye lock karega + <strong>-5m time cut</strong>!</div>
+          <div class="p-meta">Auto-locks next battle config</div>
+        </div>
+
+        <div class="p-card">
+          <span class="p-badge">INTERACTIVE • 2× STACK</span>
+          <div class="p-title">🎲 5. Double-or-Nothing Curse</div>
+          <div class="p-desc">Abhi ka punishment freeze, par agar loser <strong>agla duel phir haara</strong> toh dono match ke punishments <strong>2× stack</strong> honge + winner ko <strong>1 Undo/Skip Card</strong> milega!</div>
+          <div class="p-meta">Tracked in SQLite curse_ledger</div>
+        </div>
+
+        <div class="p-card">
+          <span class="p-badge">INTERACTIVE • ±5 MIN</span>
+          <div class="p-title">🕰️ 6. The Borrowed Clock</div>
+          <div class="p-desc">Winner agle duel mein loser se <strong>5 minutes chura lega</strong> — independent server timers: Winner gets <strong>+5m</strong>, Loser gets <strong>-5m</strong>!</div>
+          <div class="p-meta">Server auto-submits when loser hits 0</div>
+        </div>
+
+        <div class="p-card">
+          <span class="p-badge">INTERACTIVE • API LOCK</span>
+          <div class="p-title">🚫 7. Silent Veto (One-Shot Mode)</div>
+          <div class="p-desc">Agle duel mein loser ke liye <strong>Previous, Mark for Review, Clear aur Smart Palette backward jump</strong> band — UI + <strong>server API 403 locked</strong>!</div>
+          <div class="p-meta">Pure sniper accuracy mode</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const ITEMS = [
+      { label: '3AM 1hr', color: '#ddd6fe', full: '⏰ Wake up at 3:00 AM (1hr timer + random ping until 4 AM)' },
+      { label: 'Iron Cage', color: '#fecaca', full: '📚 3-Hour Iron Cage (MAX EXTREME • 5m ping / 3×)' },
+      { label: 'Ghost 24H', color: '#fed7aa', full: '⏳ Ghost Schedule: Full Dictator Day (24H Control)' },
+      { label: 'Blind Draft', color: '#a7f3d0', full: '🎭 Blind Draft: Weakest chapter (-5m)' },
+      { label: '2× Curse', color: '#fef08a', full: '🎲 Double-or-Nothing Curse (Stack 2× + Undo Card)' },
+      { label: 'Clock ±5m', color: '#bae6fd', full: '🕰️ Borrowed Clock: Winner steals 5m' },
+      { label: 'Silent Veto', color: '#fbcfe8', full: '🚫 Silent Veto: No Previous / Review / Clear' }
+    ];
+
+    const canvas = document.getElementById('previewWheel');
+    const ctx = canvas.getContext('2d');
+    let currentAngle = 0;
+    let spinning = false;
+
+    function drawWheel(angle) {
+      const cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 8;
+      const slice = (Math.PI * 2) / ITEMS.length;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ITEMS.forEach((it, i) => {
+        const start = angle + i * slice;
+        const end = start + slice;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, end);
+        ctx.closePath();
+        ctx.fillStyle = it.color;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#064e3b';
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + slice / 2);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#052e16';
+        ctx.font = 'bold 13px system-ui, sans-serif';
+        ctx.fillText(it.label, r - 14, 5);
+        ctx.restore();
+      });
+      ctx.beginPath();
+      ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+      ctx.fillStyle = '#064e3b';
+      ctx.fill();
+      ctx.fillStyle = '#fef08a';
+      ctx.font = 'bold 14px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillText('🌿', cx, cy + 5);
+    }
+
+    function spinDemoWheel() {
+      if (spinning) return;
+      spinning = true;
+      const btn = document.getElementById('demoSpinBtn');
+      const res = document.getElementById('wheelResultBanner');
+      btn.disabled = true;
+      res.textContent = 'Spinning...';
+      const arr = new Uint32Array(1);
+      crypto.getRandomValues(arr);
+      const winIdx = arr[0] % ITEMS.length;
+      const slice = (Math.PI * 2) / ITEMS.length;
+      const targetPointer = -Math.PI / 2;
+      const desired = targetPointer - (winIdx * slice + slice / 2);
+      const extraSpins = (6 + (arr[0] % 4)) * Math.PI * 2;
+      const startAngle = currentAngle;
+      const totalDelta = extraSpins + ((desired - startAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      const duration = 3600;
+      const t0 = performance.now();
+
+      function frame(now) {
+        const p = Math.min(1, (now - t0) / duration);
+        const eased = 1 - Math.pow(1 - p, 3.5);
+        currentAngle = startAngle + totalDelta * eased;
+        drawWheel(currentAngle);
+        if (p < 1) requestAnimationFrame(frame);
+        else {
+          spinning = false;
+          btn.disabled = false;
+          res.textContent = '🎯 Preview Result: ' + ITEMS[winIdx].full;
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    async function loadLiveStatus() {
+      const box = document.getElementById('liveModifiersBox');
+      try {
+        const r = await fetch('/api/punishments/status');
+        const d = await r.json();
+        const mods = d.active_modifiers || [];
+        const p1c = (d.curse_ledgers && d.curse_ledgers.p1) || { curse_multiplier: 1, undo_cards: 0 };
+        const p2c = (d.curse_ledgers && d.curse_ledgers.p2) || { curse_multiplier: 1, undo_cards: 0 };
+        const modText = mods.length
+          ? mods.map(m => '• ' + (m.player_id === 'p1' ? 'Abhishek' : 'Anjali') + ': ' + m.modifier_type).join(' | ')
+          : 'No active curses or modifiers armed right now ✨';
+        box.textContent = modText + '  —  Curse Ledger: Abhishek (' + p1c.curse_multiplier + '× / ' + p1c.undo_cards + ' Undo) • Anjali (' + p2c.curse_multiplier + '× / ' + p2c.undo_cards + ' Undo)';
+      } catch (e) {
+        box.textContent = 'Live status unavailable.';
+      }
+    }
+
+    drawWheel(0);
+    loadLiveStatus();
+  </script>
+</body>
+</html>

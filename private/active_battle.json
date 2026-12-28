@@ -1,0 +1,2079 @@
+{
+  "battle_id": "DUEL-20261228-60Q",
+  "date": "2026-12-28",
+  "scheduled_start_ist": "21:30",
+  "late_join_mode": "OPTION_B_FULL_60",
+  "duration_minutes": 60,
+  "questions_per_player": 60,
+  "unlock_mode": "SCHEDULED_FLEX_60",
+  "players": {
+    "p1": {
+      "id": "p1",
+      "name": "Abhishek",
+      "grade": "Class 10",
+      "subject": "Physics (CBSE PYQ Hard)",
+      "chapter": "Light – Reflection & Refraction + Human Eye",
+      "chapters": [
+        "Light – Reflection and Refraction",
+        "The Human Eye and the Colourful World"
+      ],
+      "active_questions": [
+        {
+          "id": "p1_l_07",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2024 • Set 2",
+          "source_reference": "CBSE Board 2024",
+          "question": "If the absolute refractive index of diamond is 2.42 and the speed of light in vacuum is 3 × 10⁸ m/s, what is the speed of light inside diamond?",
+          "options": [
+            "1.24 × 10⁸ m/s due to strong optical density",
+            "1.50 × 10⁸ m/s due to crystalline symmetry",
+            "2.00 × 10⁸ m/s due to weak optical density",
+            "7.26 × 10⁸ m/s due to internal reflections"
+          ],
+          "correct": 0,
+          "explanation": "v = c/n = (3 × 10⁸) / 2.42 ≈ 1.24 × 10⁸ m/s."
+        },
+        {
+          "id": "p1_l_30",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "CBSE SQP 2024-25",
+          "source_reference": "CBSE Official SQP",
+          "question": "A ray enters air-to-water at sin i = 0.60 and water has refractive index 4/3. What is sin r inside water?",
+          "options": [
+            "0.80 calculated using inverse index product",
+            "0.30 calculated using half-angle refraction",
+            "0.75 calculated using average angle division",
+            "0.45 calculated using Snell's law ratio rule"
+          ],
+          "correct": 3,
+          "explanation": "By Snell's law, sin r = sin i / n = 0.60 / (4/3) = 0.60 × 3/4 = 0.45."
+        },
+        {
+          "id": "p1_l_26",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "CBSE 2024 • Set 3",
+          "source_reference": "CBSE Board 2024",
+          "question": "Two thin lenses of focal lengths +20 cm and -50 cm are placed in contact. What is the focal length of the combination?",
+          "options": [
+            "-30.0 cm acting as a net diverging lens unit",
+            "+33.3 cm acting as a net converging lens unit",
+            "+14.3 cm acting as a net converging lens unit",
+            "-33.3 cm acting as a net diverging lens unit"
+          ],
+          "correct": 1,
+          "explanation": "P = 1/0.20 + 1/(-0.50) = +5 - 2 = +3 D => f = +1/3 m = +33.3 cm (converging)."
+        },
+        {
+          "id": "p1_l_11",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2024 • Set 3",
+          "source_reference": "CBSE Board 2024",
+          "question": "A concave mirror forms a real image three times the size of an object placed 10 cm in front of it. Where is the image formed?",
+          "options": [
+            "30 cm in front of the mirror on the same side",
+            "15 cm in front of the mirror on the same side",
+            "20 cm behind the mirror on the opposite side",
+            "30 cm behind the mirror on the opposite side"
+          ],
+          "correct": 0,
+          "explanation": "Real image => m = -3 = -v/u. With u = -10 cm, v = -30 cm (30 cm in front of the mirror)."
+        },
+        {
+          "id": "p1_h_05",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2020 • Set 1",
+          "source_reference": "CBSE Board 2020",
+          "question": "Why does the clear daytime sky appear blue when viewed from Earth, yet pitch black to an astronaut in outer space?",
+          "options": [
+            "Stars overpower blue light scattering in orbit",
+            "No atmosphere exists in space to scatter light",
+            "Glass visors absorb all short visible waves",
+            "Sunlight loses blue colour beyond ozone layer"
+          ],
+          "correct": 1,
+          "explanation": "Tiny air molecules scatter shorter blue wavelengths toward us; without an atmosphere in space, no scattering occurs."
+        },
+        {
+          "id": "p1_h_30",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "CBSE 2022 • Term 1",
+          "source_reference": "CBSE Board 2022",
+          "question": "Which statement correctly links refractive index of glass prism to the colour of light inside it?",
+          "options": [
+            "Higher for red light than for violet light ray",
+            "Identical for violet, green and red wavelengths",
+            "Highest for yellow light at middle of spectrum",
+            "Higher for violet light than for red light ray"
+          ],
+          "correct": 3,
+          "explanation": "In glass, shorter wavelengths (violet) experience a higher refractive index and bend more than red."
+        },
+        {
+          "id": "p1_h_01",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2024 • Set 1",
+          "source_reference": "CBSE Board 2024",
+          "question": "A myopic person cannot see objects clearly beyond 80 cm from the eye. What is the power of the corrective lens required?",
+          "options": [
+            "-1.25 D concave lens bringing far point to ∞",
+            "+0.80 D convex lens reducing eyeball curvature",
+            "+1.25 D convex lens bringing near point closer",
+            "-0.80 D concave lens shifting image to cornea"
+          ],
+          "correct": 0,
+          "explanation": "For myopia, f = -(far point) = -80 cm = -0.8 m => P = 1/(-0.8) = -1.25 D (concave)."
+        },
+        {
+          "id": "p1_l_20",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "CBSE SQP 2025-26",
+          "source_reference": "CBSE Official SQP",
+          "question": "A convex lens forms a real, inverted image of the exact same size as a burning candle kept 50 cm from it. What is the lens power?",
+          "options": [
+            "+2.0 D since its focal length equals +50 cm",
+            "-4.0 D since its focal length equals -25 cm",
+            "+5.0 D since its focal length equals +20 cm",
+            "+4.0 D since its focal length equals +25 cm"
+          ],
+          "correct": 3,
+          "explanation": "Same-size real image occurs at 2f = 50 cm => f = +25 cm = +0.25 m => P = 1/0.25 = +4.0 D."
+        },
+        {
+          "id": "p1_h_25",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "CBSE SQP 2023-24",
+          "source_reference": "CBSE Official SQP",
+          "question": "In a glass prism, why do white light rays bend toward the base rather than away from it?",
+          "options": [
+            "Dispersion forces red light upward into apex",
+            "Prism base attracts heavier photons strongly",
+            "Glass density is higher near bottom surface",
+            "Non-parallel faces tilt normals toward vertex"
+          ],
+          "correct": 3,
+          "explanation": "The two refracting surfaces are inclined to each other, causing both refractions to bend rays toward the thicker base."
+        },
+        {
+          "id": "p1_h_16",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 2",
+          "source_reference": "CBSE Board 2023",
+          "question": "A person wearing bifocal lenses uses the upper part for distant traffic and the lower part for reading. Which lens combination is this?",
+          "options": [
+            "Plane glass on top and concave on lower part",
+            "Concave lens on top and plane on lower part",
+            "Concave lens on top and convex on lower part",
+            "Convex lens on top and concave on lower part"
+          ],
+          "correct": 2,
+          "explanation": "Upper concave portion corrects distant vision (myopia), while lower convex portion corrects near reading (hypermetropia)."
+        },
+        {
+          "id": "p1_h_21",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 1",
+          "source_reference": "CBSE Board 2023",
+          "question": "Where is the rainbow always formed relative to the position of the Sun?",
+          "options": [
+            "Always along the same side as the rising Sun",
+            "Always directly above the midday Sun disk",
+            "Always in the direction opposite to the Sun",
+            "Always perpendicular to sunlight overhead now"
+          ],
+          "correct": 2,
+          "explanation": "Internal reflection inside raindrops sends dispersed rays back toward the observer, opposite the Sun."
+        },
+        {
+          "id": "p1_h_28",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2024 • Set 1",
+          "source_reference": "CBSE Board 2024",
+          "question": "Assertion (A): A prism cannot create new colours out of white light. Reason (R): It separates wavelengths already present by different speeds.",
+          "options": [
+            "A is false statement while R is true statement",
+            "A is true statement while R is false statement",
+            "Both A and R are true and R explains A clearly",
+            "Both A and R are true but R fails to explain A"
+          ],
+          "correct": 2,
+          "explanation": "Glass has slightly different refractive indices for different wavelengths, separating them rather than creating colours."
+        },
+        {
+          "id": "p1_l_02",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 2",
+          "source_reference": "CBSE Board 2023",
+          "question": "A convex mirror used as a rear-view mirror has a radius of curvature of 3.0 m. If a bus stands 5.0 m from the mirror, where is its image located?",
+          "options": [
+            "1.87 m behind the mirror, virtual and erect",
+            "2.30 m behind the mirror, virtual and enlarged",
+            "1.15 m behind the mirror, virtual and erect",
+            "1.15 m in front of the mirror, real and inverted"
+          ],
+          "correct": 2,
+          "explanation": "f = +R/2 = +1.5 m, u = -5.0 m. 1/v = 1/1.5 - (-1/5) = 2/3 + 1/5 = 13/15 => v = +15/13 ≈ +1.15 m (behind mirror, virtual & erect)."
+        },
+        {
+          "id": "p1_l_15",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "CBSE 2019 • Set 3",
+          "source_reference": "CBSE Board 2019",
+          "question": "Assertion (A): A ray incident normally on a glass slab undergoes zero refraction angle. Reason (R): Normal incidence means angle of incidence is 0°.",
+          "options": [
+            "A is true statement while R is false statement",
+            "Both A and R are true and R explains A clearly",
+            "Both A and R are true but R fails to explain A",
+            "A is false statement while R is true statement"
+          ],
+          "correct": 1,
+          "explanation": "At normal incidence i = 0°, so sin r = (sin 0°)/n = 0 => r = 0° (no bending)."
+        },
+        {
+          "id": "p1_l_22",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2021 • Comp",
+          "source_reference": "CBSE Compartment 2021",
+          "question": "If a ray passes from a rarer medium to a denser medium obliquely, which relation holds true between angles i and r?",
+          "options": [
+            "Angle i < angle r so ray bends away from line",
+            "Angle i > angle r so ray bends toward normal",
+            "Angle i = angle r so ray travels straight on",
+            "Angle r = 90° so ray reflects inside medium"
+          ],
+          "correct": 1,
+          "explanation": "Entering an optically denser medium slows light down and bends it toward the normal (r < i)."
+        },
+        {
+          "id": "p1_h_27",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 3",
+          "source_reference": "CBSE Board 2023",
+          "question": "By roughly how many minutes is the apparent length of a day increased due to atmospheric refraction?",
+          "options": [
+            "About 8 minutes combining sunrise and sunset",
+            "About 1 minute combining sunrise and sunset",
+            "About 2 minutes combining sunrise and sunset",
+            "About 4 minutes combining sunrise and sunset"
+          ],
+          "correct": 3,
+          "explanation": "Advance sunrise (~2 min) + delayed sunset (~2 min) lengthens the apparent day by about 4 minutes."
+        },
+        {
+          "id": "p1_l_24",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "cbse_year": "CBSE 2019 • Set 2",
+          "source_reference": "CBSE Board 2019",
+          "question": "Where should a bulb filament be placed inside a parabolic/concave car headlight reflector to cast a strong parallel beam?",
+          "options": [
+            "At the center of curvature of concave mirror",
+            "Beyond center of curvature of concave mirror",
+            "At the principal focus of the concave mirror",
+            "Between pole and focus of the concave mirror"
+          ],
+          "correct": 2,
+          "explanation": "Rays originating from the principal focus of a concave mirror reflect parallel to the principal axis."
+        },
+        {
+          "id": "p1_h_13",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2020 • Set 2",
+          "source_reference": "CBSE Board 2020",
+          "question": "Which two anatomical causes lead to myopia (near-sightedness)?",
+          "options": [
+            "High lens curvature or elongated eyeball size",
+            "Stiff pupil margin or clouded corneal fluid",
+            "Low lens curvature or shortened eyeball size",
+            "Damaged optic nerve or detached retinal zone"
+          ],
+          "correct": 0,
+          "explanation": "Excessive curvature of the eye lens or elongation of the eyeball focuses distant light in front of the retina."
+        },
+        {
+          "id": "p1_h_24",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "cbse_year": "CBSE 2022 • Term 1",
+          "source_reference": "CBSE Board 2022",
+          "question": "What medical condition occurs when the crystalline eye lens becomes milky and cloudy in old age?",
+          "options": [
+            "Myopia causing blurred sight of distant trees",
+            "Cataract causing partial or full vision loss",
+            "Hypermetropia causing blurry reading of print",
+            "Presbyopia causing stiffness of near focusing"
+          ],
+          "correct": 1,
+          "explanation": "Cataract clouds the crystalline lens; surgical removal and lens replacement restores vision."
+        },
+        {
+          "id": "p1_h_07",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 1",
+          "source_reference": "CBSE Board 2023",
+          "question": "Why do stars twinkle at night while planets appear to shine with a steady brightness?",
+          "options": [
+            "Stars rotate faster causing periodic dimming",
+            "Planets are extended sources averaging shifts",
+            "Planets emit constant light unlike cold stars",
+            "Stars lie closer to Earth's turbulent clouds"
+          ],
+          "correct": 1,
+          "explanation": "Planets act as collections of many point sources; random atmospheric shifts average out to zero twinkle."
+        },
+        {
+          "id": "p1_l_29",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 2",
+          "source_reference": "CBSE Board 2023",
+          "question": "Why does the bottom of a swimming pool appear raised when viewed obliquely from outside the water?",
+          "options": [
+            "Refraction bends upward rays away from normal",
+            "Dispersion splits sunlight into seven colours",
+            "Reflection from bottom mirrors the sky surface",
+            "Diffraction curves light around the pool wall"
+          ],
+          "correct": 0,
+          "explanation": "Rays travelling from denser water to rarer air bend away from the normal, creating a shallower apparent depth."
+        },
+        {
+          "id": "p1_h_12",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "CBSE 2023 • Set 3",
+          "source_reference": "CBSE Board 2023",
+          "question": "When an identical inverted glass prism is placed right next to an upright prism dispersing white light, what emerges?",
+          "options": [
+            "Two separate red and blue rays diverging out",
+            "Only pure violet light deflected downward",
+            "A wider rainbow band showing doubled spread",
+            "A beam of white light due to recombination"
+          ],
+          "correct": 3,
+          "explanation": "Newton's inverted prism experiment recombines the seven dispersed spectral colours back into white light."
+        },
+        {
+          "id": "p1_h_08",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2024 • Set 3",
+          "source_reference": "CBSE Board 2024",
+          "question": "Which optical effect causes the Sun to remain visible for about 2 minutes after actual sunset?",
+          "options": [
+            "Total internal reflection inside water vapour",
+            "Atmospheric refraction bending rays downward",
+            "Tyndall scattering by upper stratosphere dust",
+            "Dispersion separating red light toward horizon"
+          ],
+          "correct": 1,
+          "explanation": "Atmospheric refraction bends sunlight toward the denser lower layers, making the Sun appear slightly above the horizon."
+        },
+        {
+          "id": "p1_h_17",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "CBSE SQP 2025-26",
+          "source_reference": "CBSE Official SQP",
+          "question": "In a glass prism, the angle of deviation D is the angle between which pair of rays?",
+          "options": [
+            "Incident ray and refracted ray inside glass",
+            "Extended incident ray and final emergent ray",
+            "Refracted ray and base edge of glass prism",
+            "Normal to first face and refracted ray path"
+          ],
+          "correct": 1,
+          "explanation": "Angle of deviation measures how much the emergent ray has bent relative to the original incident ray direction."
+        },
+        {
+          "id": "p1_l_13",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2022 • Term 1",
+          "source_reference": "CBSE Board 2022",
+          "question": "A ray of light passes undeviated through a thin spherical lens. Through which point of the lens did it pass?",
+          "options": [
+            "Through the aperture edge tangential to surface",
+            "Through the optical centre along any direction",
+            "Through the principal focus parallel to the axis",
+            "Through the center of curvature at right angle"
+          ],
+          "correct": 1,
+          "explanation": "Any ray passing through the optical centre of a thin lens emerges without deviation."
+        },
+        {
+          "id": "p1_l_14",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2020 • Set 2",
+          "source_reference": "CBSE Board 2020",
+          "question": "An object is placed 40 cm from a convex lens of focal length 20 cm. What happens to the image if the object moves 5 cm toward the lens?",
+          "options": [
+            "Image shifts closer in and becomes diminished",
+            "Image remains fixed at 40 cm without resizing",
+            "Image shifts farther away and becomes magnified",
+            "Image turns virtual and appears behind object"
+          ],
+          "correct": 2,
+          "explanation": "Moving from 2F (40 cm) to 35 cm (between F and 2F) shifts the real image beyond 2F and magnifies it."
+        },
+        {
+          "id": "p1_l_21",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 3",
+          "source_reference": "CBSE Board 2023",
+          "question": "In a glass slab experiment, how does increasing the slab thickness affect lateral displacement of the emergent ray?",
+          "options": [
+            "Lateral displacement increases proportionally",
+            "Lateral displacement reverses bend direction",
+            "Lateral displacement decreases toward zero value",
+            "Lateral displacement stays strictly unchanged"
+          ],
+          "correct": 0,
+          "explanation": "Lateral displacement d increases with slab thickness t, angle of incidence i, and refractive index n."
+        },
+        {
+          "id": "p1_h_19",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2024 • Set 2",
+          "source_reference": "CBSE Board 2024",
+          "question": "During sunrise and sunset, why does the Sun look reddish compared to noon?",
+          "options": [
+            "Long path scatters blue away leaving red light",
+            "Sun cools down slightly near the horizon line",
+            "Cool horizon air absorbs red and emits yellow",
+            "Dust particles refract only blue into ground"
+          ],
+          "correct": 0,
+          "explanation": "Sunlight traverses a much thicker atmosphere near the horizon, scattering away shorter blue waves so red dominates."
+        },
+        {
+          "id": "p1_l_27",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "cbse_year": "CBSE 2020 • Set 1",
+          "source_reference": "CBSE Board 2020",
+          "question": "Which mirror gives the widest field of view for observing traffic behind a vehicle on a busy highway?",
+          "options": [
+            "Concave mirror curved inward from traffic",
+            "Convex mirror curved outward toward traffic",
+            "Plane mirror providing equal-size reflection",
+            "Cylindrical mirror aligned along side door"
+          ],
+          "correct": 1,
+          "explanation": "Outwardly curved convex mirrors always form erect, diminished images and cover a much wider field of view."
+        },
+        {
+          "id": "p1_h_18",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "cbse_year": "CBSE 2019 • Set 3",
+          "source_reference": "CBSE Board 2019",
+          "question": "Which part of the human eye acts as a dark muscular diaphragm controlling the size of the pupil?",
+          "options": [
+            "Optic nerve bundle exiting back of the eye",
+            "Transparent bulging cornea at the front wall",
+            "Flexible jelly-like eye lens behind the iris",
+            "Coloured ring-like muscular iris behind cornea"
+          ],
+          "correct": 3,
+          "explanation": "The iris regulates pupil diameter to control the amount of light entering the eye."
+        },
+        {
+          "id": "p1_l_08",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "CBSE 2019 • Set 1",
+          "source_reference": "CBSE Board 2019",
+          "question": "A concave lens of focal length 15 cm forms an image at 10 cm from the lens. How far from the lens is the object placed?",
+          "options": [
+            "30 cm on the same side as the virtual image",
+            "15 cm on the same side as the virtual image",
+            "25 cm on the opposite side of the virtual image",
+            "6 cm on the opposite side of the virtual image"
+          ],
+          "correct": 0,
+          "explanation": "f = -15 cm, v = -10 cm. 1/u = 1/v - 1/f = (-1/10) - (-1/15) = -1/30 => u = -30 cm."
+        },
+        {
+          "id": "p1_h_14",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "cbse_year": "CBSE 2024 • Set 1",
+          "source_reference": "CBSE Board 2024",
+          "question": "What is the normal range of vision for a young adult with healthy eyes?",
+          "options": [
+            "From 25 cm near point right up to 25 metres",
+            "From 10 cm near point right up to 50 metres",
+            "From 25 cm near point right up to infinity",
+            "From 50 cm near point right up to infinity"
+          ],
+          "correct": 2,
+          "explanation": "A normal healthy human eye sees clearly from 25 cm (least distance of distinct vision) to infinity."
+        },
+        {
+          "id": "p1_l_28",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2022 • Term 1",
+          "source_reference": "CBSE Board 2022",
+          "question": "If the magnification produced by a spherical lens is +2.0, where is the object located?",
+          "options": [
+            "Between optical centre O and principal focus F1",
+            "Strictly beyond twice focal length 2F1 on left",
+            "Between principal focus F1 and twice focus 2F1",
+            "At twice focal length 2F1 on the left side"
+          ],
+          "correct": 0,
+          "explanation": "Virtual, erect, magnified image (m > +1) by a convex lens occurs only when the object is between O and F1."
+        },
+        {
+          "id": "p1_h_26",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2019 • Set 2",
+          "source_reference": "CBSE Board 2019",
+          "question": "If the scattering particles inside a medium are very large (like coarse cloud droplets), what colour does scattered light appear?",
+          "options": [
+            "White because all wavelengths scatter equally",
+            "Dark blue because green rays get absorbed all",
+            "Deep violet because short waves scatter more",
+            "Bright red because long waves penetrate best"
+          ],
+          "correct": 0,
+          "explanation": "Large particles scatter all visible wavelengths almost equally, making clouds appear white."
+        },
+        {
+          "id": "p1_l_10",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 1",
+          "source_reference": "CBSE Board 2023",
+          "question": "A ray enters a rectangular glass slab at 45° incidence and emerges parallel to its original path. What is the angle of emergence?",
+          "options": [
+            "45° because opposite faces of slab are parallel",
+            "28° because refraction permanently bends the ray",
+            "60° because lateral shift increases exit angle",
+            "90° because the ray grazes along the lower face"
+          ],
+          "correct": 0,
+          "explanation": "For a rectangular slab with parallel opposite faces, angle of emergence e equals angle of incidence i (45°)."
+        },
+        {
+          "id": "p1_h_03",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "cbse_year": "CBSE 2022 • Term 1",
+          "source_reference": "CBSE Board 2022",
+          "question": "When white light passes through a glass prism, which colour deviates the most and why?",
+          "options": [
+            "Yellow deviates most due to peak sensitivity",
+            "Red deviates most due to longest wavelength",
+            "Violet deviates most due to shortest wavelength",
+            "Green deviates most due to average frequency"
+          ],
+          "correct": 2,
+          "explanation": "Violet light has the shortest wavelength, moves slowest inside glass, and suffers the maximum deviation."
+        },
+        {
+          "id": "p1_l_12",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "CBSE SQP 2023-24",
+          "source_reference": "CBSE Official SQP",
+          "question": "A lens has a power of -2.5 D. Which option correctly identifies its focal length and nature?",
+          "options": [
+            "Focal length +25 cm, converging convex lens",
+            "Focal length +40 cm, converging convex lens",
+            "Focal length -25 cm, diverging concave lens",
+            "Focal length -40 cm, diverging concave lens"
+          ],
+          "correct": 3,
+          "explanation": "f = 1/P = 1/(-2.5) = -0.4 m = -40 cm; negative power indicates a concave (diverging) lens."
+        },
+        {
+          "id": "p1_h_20",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2020 • Set 3",
+          "source_reference": "CBSE Board 2020",
+          "question": "What type of image does the crystalline eye lens form on the retina?",
+          "options": [
+            "Real and erect image inverted by optic nerve",
+            "Virtual and inverted image kept on the iris",
+            "Virtual and erect image decoded by the brain",
+            "Real and inverted image decoded by the brain"
+          ],
+          "correct": 3,
+          "explanation": "The eye lens forms a real, inverted image on the retina; the brain interprets it upright."
+        },
+        {
+          "id": "p1_l_25",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 1",
+          "source_reference": "CBSE Board 2023",
+          "question": "What is the radius of curvature of a concave mirror whose sharp focus of the Sun forms 18 cm from its pole?",
+          "options": [
+            "18 cm because R equals the focal length here",
+            "72 cm because R equals four times focus here",
+            "9 cm because R equals half the focal length",
+            "36 cm because R equals twice the focal length"
+          ],
+          "correct": 3,
+          "explanation": "Parallel sunlight converges at focus f = 18 cm, so R = 2f = 36 cm."
+        },
+        {
+          "id": "p1_l_23",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "CBSE 2024 • Set 2",
+          "source_reference": "CBSE Board 2024",
+          "question": "Half of a convex lens is covered with black opaque paper. How does the image of a distant tree change on a screen?",
+          "options": [
+            "Full tree image forms with reduced brightness",
+            "No image appears because rays get blocked",
+            "Inverted image turns erect and doubles size",
+            "Only half of the tree image appears sharply"
+          ],
+          "correct": 0,
+          "explanation": "The uncovered half still refracts rays from every point of the tree, forming a complete but dimmer image."
+        },
+        {
+          "id": "p1_l_17",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2024 • Set 1",
+          "source_reference": "CBSE Board 2024",
+          "question": "The refractive index of glass with respect to air is 3/2 and that of water with respect to air is 4/3. What is refractive index of glass relative to water?",
+          "options": [
+            "1/6 obtained by subtracting 4/3 from 3/2 now",
+            "2/1 obtained by multiplying 3/2 with 4/3 now",
+            "9/8 obtained by dividing 3/2 by 4/3 directly",
+            "8/9 obtained by dividing 4/3 by 3/2 directly"
+          ],
+          "correct": 2,
+          "explanation": "n_gw = n_g / n_w = (3/2) / (4/3) = 9/8 = 1.125."
+        },
+        {
+          "id": "p1_h_06",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "CBSE SQP 2024-25",
+          "source_reference": "CBSE Official SQP",
+          "question": "In the formation of a primary rainbow in the sky, which sequence of optical phenomena occurs inside a raindrop?",
+          "options": [
+            "Reflection, scattering, refraction, absorption",
+            "Dispersion, diffraction, scattering, reflection",
+            "Refraction, dispersion, internal reflection, exit",
+            "Scattering, polarization, reflection, emission"
+          ],
+          "correct": 2,
+          "explanation": "Sunlight refracts and disperses on entry, undergoes internal reflection at the back, and refracts again on exiting."
+        },
+        {
+          "id": "p1_l_04",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2022 • Term 1",
+          "source_reference": "CBSE Board 2022",
+          "question": "A 4 cm tall object is placed perpendicular to the principal axis of a convex lens of focal length 20 cm at a distance of 15 cm. What is the image height?",
+          "options": [
+            "+16 cm virtual and erect on the same side",
+            "-12 cm real and inverted on the opposite side",
+            "+12 cm virtual and erect on the same side",
+            "-16 cm real and inverted on the opposite side"
+          ],
+          "correct": 0,
+          "explanation": "1/v = 1/f + 1/u = 1/20 - 1/15 = -1/60 => v = -60 cm. Magnification m = v/u = (-60)/(-15) = +4. Image height = 4 × 4 = +16 cm."
+        },
+        {
+          "id": "p1_h_10",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2021 • Comp",
+          "source_reference": "CBSE Compartment 2021",
+          "question": "Assertion (A): Danger signals are always painted red. Reason (R): Red light has the longest wavelength and scatters the least in fog.",
+          "options": [
+            "Both A and R are true but R fails to explain A",
+            "Both A and R are true and R explains A clearly",
+            "A is false statement while R is true statement",
+            "A is true statement while R is false statement"
+          ],
+          "correct": 1,
+          "explanation": "Because red has the longest visible wavelength, it suffers minimal scattering by fog or smoke and stays visible from afar."
+        },
+        {
+          "id": "p1_h_15",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2022 • Term 1",
+          "source_reference": "CBSE Board 2022",
+          "question": "The Tyndall effect becomes clearly visible when sunlight enters a smoke-filled room through a small hole. What causes it?",
+          "options": [
+            "Refraction of beam light through warm air only",
+            "Scattering of beam light by colloidal particles",
+            "Dispersion of beam light into prism spectrum",
+            "Total reflection of beam light by dust walls"
+          ],
+          "correct": 1,
+          "explanation": "Fine smoke/dust particles form a colloid that scatters sunlight, making the light path visible (Tyndall effect)."
+        },
+        {
+          "id": "p1_h_09",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2022 • Term 1",
+          "source_reference": "CBSE Board 2022",
+          "question": "What is the cause of presbyopia in elderly individuals, and what lens corrects both near and far vision?",
+          "options": [
+            "Opaque cornea needing only cylindrical lenses",
+            "Shortened eyeball needing single convex lens",
+            "Elongated eyeball needing single concave lens",
+            "Weak ciliary muscles needing bifocal lenses"
+          ],
+          "correct": 3,
+          "explanation": "Weakening ciliary muscles and reduced lens flexibility cause presbyopia; bifocal lenses (concave top, convex bottom) correct it."
+        },
+        {
+          "id": "p1_h_02",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 2",
+          "source_reference": "CBSE Board 2023",
+          "question": "The near point of a hypermetropic eye is 1.0 m. What lens power is needed to read a book comfortably at 25 cm?",
+          "options": [
+            "+4.0 D convex lens forcing image on retina",
+            "+2.0 D convex lens adjusting pupil aperture",
+            "-3.0 D concave lens pushing image back to 1m",
+            "+3.0 D convex lens creating virtual image at 1m"
+          ],
+          "correct": 3,
+          "explanation": "u = -25 cm, v = -100 cm. 1/f = 1/(-100) - 1/(-25) = +3/100 => f = +1/3 m => P = +3.0 D."
+        },
+        {
+          "id": "p1_h_11",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "cbse_year": "CBSE 2019 • Set 1",
+          "source_reference": "CBSE Board 2019",
+          "question": "Where does maximum refraction of light rays entering the human eye actually take place?",
+          "options": [
+            "Posterior surface of the soft crystalline lens",
+            "Dark central opening formed inside the iris",
+            "Light-sensitive nerve layer called the retina",
+            "Outer curved surface of the transparent cornea"
+          ],
+          "correct": 3,
+          "explanation": "Most refraction occurs at the air-cornea interface due to the large refractive index jump."
+        },
+        {
+          "id": "p1_l_09",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "cbse_year": "CBSE 2021 • Comp",
+          "source_reference": "CBSE Compartment 2021",
+          "question": "What does a magnification of m = -0.5 produced by a spherical mirror indicate?",
+          "options": [
+            "Real, inverted image twice the size of the object",
+            "Real, inverted image half the size of the object",
+            "Virtual, erect image half the size of the object",
+            "Virtual, erect image twice the size of the object"
+          ],
+          "correct": 1,
+          "explanation": "Negative sign denotes a real, inverted image; |m| = 0.5 < 1 denotes a diminished (half-size) image."
+        },
+        {
+          "id": "p1_l_01",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2024 • Set 1",
+          "source_reference": "CBSE Board 2024",
+          "question": "An object is placed 30 cm in front of a concave mirror of focal length 15 cm. Which description accurately states the image position and nature?",
+          "options": [
+            "Virtual, erect, diminished formed 10 cm behind",
+            "Real, inverted, diminished formed 15 cm in front",
+            "Virtual, erect, enlarged formed 30 cm behind",
+            "Real, inverted, same size formed 30 cm in front"
+          ],
+          "correct": 3,
+          "explanation": "Since u = -30 cm = 2f (center of curvature C), the concave mirror forms a real, inverted, same-size image at C (v = -30 cm)."
+        },
+        {
+          "id": "p1_l_18",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2022 • Term 1",
+          "source_reference": "CBSE Board 2022",
+          "question": "Which optical device does a dentist use to inspect a magnified, erect view of a patient's tooth cavity?",
+          "options": [
+            "Convex lens held strictly beyond twice focus",
+            "Convex mirror held farther than focal length",
+            "Concave lens held closer than focal length",
+            "Concave mirror held closer than focal length"
+          ],
+          "correct": 3,
+          "explanation": "When an object lies between P and F of a concave mirror, it forms a virtual, erect, and magnified image."
+        },
+        {
+          "id": "p1_h_04",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2024 • Set 2",
+          "source_reference": "CBSE Board 2024",
+          "question": "Which structural change happens inside the human eye when shifting gaze from a distant tree to a page held at 25 cm?",
+          "options": [
+            "Iris contracts widely reducing lens power",
+            "Ciliary muscles relax so lens grows thinner",
+            "Ciliary muscles contract so lens grows thicker",
+            "Retina shifts backward increasing eye length"
+          ],
+          "correct": 2,
+          "explanation": "To focus nearby objects, ciliary muscles contract, increasing lens curvature and decreasing focal length."
+        },
+        {
+          "id": "p1_h_22",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "CBSE 2024 • Set 3",
+          "source_reference": "CBSE Board 2024",
+          "question": "If the far point of a student is 2 m, which focal length corrects his defect completely?",
+          "options": [
+            "+2.0 m convex lens giving +0.5 D power value",
+            "-0.5 m concave lens giving -2.0 D power value",
+            "+0.5 m convex lens giving +2.0 D power value",
+            "-2.0 m concave lens giving -0.5 D power value"
+          ],
+          "correct": 3,
+          "explanation": "For myopia, f = -2.0 m => P = 1/(-2.0) = -0.5 D (concave lens)."
+        },
+        {
+          "id": "p1_l_06",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 3",
+          "source_reference": "CBSE Board 2023",
+          "question": "A student wants to obtain a magnified image of a distant object on a screen using a single spherical mirror. Which mirror and object range must be used?",
+          "options": [
+            "Concave mirror with object placed between F and C",
+            "Concave mirror with object placed between P and F",
+            "Convex mirror with object placed between F and P",
+            "Concave mirror with object placed strictly beyond C"
+          ],
+          "correct": 0,
+          "explanation": "A real, magnified image that can be caught on a screen is formed by a concave mirror when the object lies between F and C."
+        },
+        {
+          "id": "p1_l_16",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 2",
+          "source_reference": "CBSE Board 2023",
+          "question": "A spherical mirror produces an erect, diminished image for every finite position of the object in front of it. Which mirror is it?",
+          "options": [
+            "Concave mirror always giving virtual big image",
+            "Plane mirror always giving equal upright image",
+            "Convex mirror always giving virtual small image",
+            "Concave mirror kept inside its focal distance"
+          ],
+          "correct": 2,
+          "explanation": "Only a convex mirror yields a virtual, erect, and diminished image for all real object positions."
+        },
+        {
+          "id": "p1_l_19",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2020 • Set 3",
+          "source_reference": "CBSE Board 2020",
+          "question": "According to the New Cartesian Sign Convention for spherical mirrors, which distances are always taken as negative?",
+          "options": [
+            "Object distance u and focal length of concave",
+            "Radius of convex mirror and virtual height",
+            "Image distance v and focal length of convex",
+            "Focal length of convex and height above axis"
+          ],
+          "correct": 0,
+          "explanation": "Object is placed on the left (u < 0), and concave mirror's focus lies on the left (f < 0)."
+        },
+        {
+          "id": "p1_l_03",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "CBSE SQP 2024-25",
+          "source_reference": "CBSE Official SQP",
+          "question": "A light ray travels from medium A (n = 1.50) to medium B (n = 1.33) and then to medium C (n = 1.60). Which statement about its speed is correct?",
+          "options": [
+            "Equal in mediums A and C but faster in B",
+            "Fastest in medium A and slowest in medium C",
+            "Fastest in medium B and slowest in medium C",
+            "Fastest in medium C and slowest in medium B"
+          ],
+          "correct": 2,
+          "explanation": "Speed v = c/n. Lower refractive index means higher speed: v_B (n=1.33) > v_A (n=1.50) > v_C (n=1.60)."
+        },
+        {
+          "id": "p1_l_05",
+          "chapter": "Light – Reflection and Refraction",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "cbse_year": "CBSE 2020 • Set 1",
+          "source_reference": "CBSE Board 2020",
+          "question": "Which combination of two lenses in close contact gives a net optical power of +1.5 D?",
+          "options": [
+            "A +1.0 D convex lens with a +1.5 D convex lens",
+            "A +4.0 D convex lens with a -1.5 D concave lens",
+            "A +3.5 D convex lens with a -2.0 D concave lens",
+            "A +2.5 D convex lens with a -2.0 D concave lens"
+          ],
+          "correct": 2,
+          "explanation": "Net power P = P1 + P2 = (+3.5) + (-2.0) = +1.5 D."
+        },
+        {
+          "id": "p1_h_29",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "cbse_year": "CBSE 2020 • Set 1",
+          "source_reference": "CBSE Board 2020",
+          "question": "What is meant by the 'power of accommodation' of the human eye?",
+          "options": [
+            "Ability to distinguish red from green colours",
+            "Ability to rotate eyeballs sideways in socket",
+            "Ability to adjust focal length for clear sight",
+            "Ability to expand pupil width in total gloom"
+          ],
+          "correct": 2,
+          "explanation": "Accommodation is the eye lens's ability to adjust its focal length via ciliary muscles."
+        },
+        {
+          "id": "p1_h_23",
+          "chapter": "The Human Eye and the Colourful World",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2021 • Comp",
+          "source_reference": "CBSE Compartment 2021",
+          "question": "What happens to the image formed in a hypermetropic eye when looking at a nearby object at 25 cm without glasses?",
+          "options": [
+            "Light rays converge at a point before retina",
+            "Light rays stay parallel and miss the retina",
+            "Light rays reflect back out through the iris",
+            "Light rays converge at a point behind retina"
+          ],
+          "correct": 3,
+          "explanation": "Insufficient converging power or a shortened eyeball focuses nearby rays behind the retina."
+        }
+      ],
+      "backup_questions": []
+    },
+    "p2": {
+      "id": "p2",
+      "name": "Anjali",
+      "grade": "Class 12",
+      "subject": "Biology (CBSE/NEET PYQ Hard)",
+      "chapter": "Microbes in Human Welfare + Reproductive Health",
+      "chapters": [
+        "Microbes in Human Welfare",
+        "Reproductive Health"
+      ],
+      "active_questions": [
+        {
+          "id": "p2_r_10",
+          "chapter": "Reproductive Health",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2024 • Set 3",
+          "source_reference": "CBSE Board 2024",
+          "question": "In the natural contraceptive method called 'periodic abstinence', couples avoid coitus on which days of a 28-day menstrual cycle?",
+          "options": [
+            "Days 6 to 9 immediately after bleeding stops",
+            "Days 1 to 5 during active menstrual bleeding",
+            "Days 10 to 17 when ovulation is most expected",
+            "Days 21 to 28 during late luteal regression"
+          ],
+          "correct": 2,
+          "explanation": "Days 10–17 constitute the fertile period because ovulation is expected around day 14."
+        },
+        {
+          "id": "p2_r_25",
+          "chapter": "Reproductive Health",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "cbse_year": "CBSE 2020 • Set 3",
+          "source_reference": "CBSE Board 2020",
+          "question": "Which non-medicated IUD promotes phagocytosis of sperms within the uterus?",
+          "options": [
+            "Progestasert steroid-releasing uterine unit",
+            "Lippes loop inert plastic intrauterine unit",
+            "LNG-20 hormone-releasing intrauterine unit",
+            "CuT copper-ion releasing intrauterine unit"
+          ],
+          "correct": 1,
+          "explanation": "Lippes loop is a non-medicated IUD that increases phagocytosis of sperms inside the uterus."
+        },
+        {
+          "id": "p2_r_08",
+          "chapter": "Reproductive Health",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "CBSE SQP 2024-25",
+          "source_reference": "CBSE Official SQP",
+          "question": "Which procedure directly injects a single sperm into the cytoplasm of an ovum inside the laboratory?",
+          "options": [
+            "IUI delivering washed semen into uterus site",
+            "GIFT moving donor ovum into fallopian tube",
+            "AI placing donor semen into cervical passage",
+            "ICSI bypassing poor sperm count or motility"
+          ],
+          "correct": 3,
+          "explanation": "ICSI (Intra Cytoplasmic Sperm Injection) directly injects a sperm into the ovum."
+        },
+        {
+          "id": "p2_r_13",
+          "chapter": "Reproductive Health",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 2",
+          "source_reference": "CBSE Board 2023",
+          "question": "Which barrier contraceptive also provides strong protection against contracting STIs and AIDS?",
+          "options": [
+            "Vaults combined with spermicidal foaming jelly",
+            "Disposable male or female condoms used once",
+            "Reusable rubber diaphragms fitting over cervix",
+            "Cervical caps placed high inside vaginal tract"
+          ],
+          "correct": 1,
+          "explanation": "Condoms prevent fluid contact and thus protect the user from STIs and AIDS."
+        },
+        {
+          "id": "p2_m_04",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 1",
+          "source_reference": "CBSE Board 2023",
+          "question": "During secondary sewage treatment, what do 'flocs' primarily consist of?",
+          "options": [
+            "Dead algal spores settling inside grit tanks",
+            "Inert sandy particles trapped in bar screens",
+            "Aerobic bacteria bound with fungal filaments",
+            "Anaerobic methanogens floating on sludge scum"
+          ],
+          "correct": 2,
+          "explanation": "Flocs are masses of aerobic bacteria associated with fungal filaments forming mesh-like structures."
+        },
+        {
+          "id": "p2_r_23",
+          "chapter": "Reproductive Health",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2021 • Comp",
+          "source_reference": "CBSE Compartment 2021",
+          "question": "Infertility cases due to very low sperm count in ejaculates are best corrected by which technique?",
+          "options": [
+            "AI or IUI introducing semen inside uterus",
+            "Tubectomy closing both egg transport ducts",
+            "Periodic abstinence skipping fertile window",
+            "Copper IUD placed inside the uterine wall"
+          ],
+          "correct": 0,
+          "explanation": "Artificial Insemination (AI) / Intra-Uterine Insemination (IUI) overcomes low sperm counts or inability to inseminate."
+        },
+        {
+          "id": "p2_m_26",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2024 • Set 1",
+          "source_reference": "CBSE Board 2024",
+          "question": "What does the term 'effluent' refer to in sewage treatment plants?",
+          "options": [
+            "Heavy gravel settled at primary tank bottom",
+            "Supernatant liquid passed to secondary tanks",
+            "Solid bacterial cake dried in sludge ovens",
+            "Compressed methane piped to nearby kitchens"
+          ],
+          "correct": 1,
+          "explanation": "After primary settling, the supernatant liquid is called effluent and flows into aeration tanks."
+        },
+        {
+          "id": "p2_m_16",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "cbse_year": "CBSE 2020 • Set 2",
+          "source_reference": "CBSE Board 2020",
+          "question": "Which pair of microbes includes an antibiotic producer and the specific antibiotic it yields?",
+          "options": [
+            "Saccharomyces cerevisiae producing statin drug",
+            "Penicillium notatum producing penicillin drug",
+            "Trichoderma polysporum producing citric acid",
+            "Clostridium butylicum producing lipase enzyme"
+          ],
+          "correct": 1,
+          "explanation": "Alexander Fleming discovered penicillin produced by the mould Penicillium notatum."
+        },
+        {
+          "id": "p2_m_24",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "NEET 2023",
+          "source_reference": "NEET 2023",
+          "question": "Assertion (A): Statins competitively inhibit the enzyme responsible for cholesterol synthesis. Reason (R): They are produced by Clostridium butylicum.",
+          "options": [
+            "Both A and R are true but R fails to explain A",
+            "A is true statement while R is false statement",
+            "Both A and R are true and R explains A clearly",
+            "A is false statement while R is true statement"
+          ],
+          "correct": 1,
+          "explanation": "A is true, but R is false because statins come from Monascus purpureus, not Clostridium butylicum."
+        },
+        {
+          "id": "p2_r_05",
+          "chapter": "Reproductive Health",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2024 • Set 2",
+          "source_reference": "CBSE Board 2024",
+          "question": "Up to which gestational age is Medical Termination of Pregnancy (MTP) considered relatively safe?",
+          "options": [
+            "Final month spanning 36 to 40 weeks growth",
+            "Third trimester spanning 28 to 36 weeks now",
+            "Second trimester spanning 16 to 24 weeks now",
+            "First trimester spanning up to 12 weeks growth"
+          ],
+          "correct": 3,
+          "explanation": "MTPs are considered relatively safe during the first trimester (up to 12 weeks of pregnancy)."
+        },
+        {
+          "id": "p2_m_18",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 1",
+          "source_reference": "CBSE Board 2023",
+          "question": "During primary sewage treatment, floating debris and grit are removed respectively by:",
+          "options": [
+            "Sequential filtration followed by sedimentation",
+            "Distillation followed by ultraviolet exposure",
+            "Chlorination followed by enzymatic digestion",
+            "Vigorous aeration followed by anaerobic growth"
+          ],
+          "correct": 0,
+          "explanation": "Primary treatment is physical: sequential filtration removes floating debris; sedimentation removes grit."
+        },
+        {
+          "id": "p2_r_15",
+          "chapter": "Reproductive Health",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2024 • Set 1",
+          "source_reference": "CBSE Board 2024",
+          "question": "Assertion (A): Oral contraceptive pills inhibit ovulation and implantation. Reason (R): They contain progestogens or progestogen-estrogen combinations.",
+          "options": [
+            "A is true statement while R is false statement",
+            "Both A and R are true but R fails to explain A",
+            "A is false statement while R is true statement",
+            "Both A and R are true and R explains A clearly"
+          ],
+          "correct": 3,
+          "explanation": "Progestogen or progestogen-estrogen pills prevent ovulation, alter cervical mucus, and inhibit implantation."
+        },
+        {
+          "id": "p2_r_17",
+          "chapter": "Reproductive Health",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2022 • Term 2",
+          "source_reference": "CBSE Board 2022",
+          "question": "Emergency contraceptives remain effective when administered within what window after unprotected intercourse?",
+          "options": [
+            "Within 2 weeks using surgical tube ligation",
+            "Within 72 hours using progestogen or IUD aid",
+            "Within 10 days using daily estrogen tablets",
+            "Within 30 days using oral antibiotic therapy"
+          ],
+          "correct": 1,
+          "explanation": "Progestogens, progestogen-estrogen combinations, or IUDs within 72 hours of coitus act as emergency contraceptives."
+        },
+        {
+          "id": "p2_m_10",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2024 • Set 3",
+          "source_reference": "CBSE Board 2024",
+          "question": "Which statement best describes Baculoviruses used as biocontrol agents in Integrated Pest Management (IPM)?",
+          "options": [
+            "Bacterial enzymes dissolving stubborn weed roots",
+            "Species-specific narrow-spectrum insect viruses",
+            "Fungal spores replacing all chemical urea use",
+            "Broad-spectrum toxins harming birds and mammals"
+          ],
+          "correct": 1,
+          "explanation": "Baculoviruses (genus Nucleopolyhedrovirus) are narrow-spectrum, species-specific, and safe for non-target organisms."
+        },
+        {
+          "id": "p2_r_06",
+          "chapter": "Reproductive Health",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "cbse_year": "CBSE 2020 • Set 1",
+          "source_reference": "CBSE Board 2020",
+          "question": "In which Assisted Reproductive Technology (ART) is an ovum from a donor transferred into a recipient's fallopian tube?",
+          "options": [
+            "GIFT providing gamete transfer into tube site",
+            "ZIFT placing early embryo inside the tube site",
+            "ICSI injecting sperm directly into cytoplasm",
+            "IUT placing larger embryo inside the uterus"
+          ],
+          "correct": 0,
+          "explanation": "GIFT (Gamete Intra Fallopian Transfer) transfers an ovum collected from a donor into the fallopian tube of another female."
+        },
+        {
+          "id": "p2_r_18",
+          "chapter": "Reproductive Health",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 1",
+          "source_reference": "CBSE Board 2023",
+          "question": "Which research institute in Lucknow developed the oral contraceptive pill 'Saheli'?",
+          "options": [
+            "Central Drug Research Institute (CDRI) Lucknow",
+            "All India Institute of Medical Sciences Delhi",
+            "National Botanical Research Institute Lucknow",
+            "Indian Agricultural Research Institute Delhi"
+          ],
+          "correct": 0,
+          "explanation": "Saheli was developed by scientists at CDRI (Central Drug Research Institute), Lucknow."
+        },
+        {
+          "id": "p2_r_29",
+          "chapter": "Reproductive Health",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "CBSE SQP 2024-25",
+          "source_reference": "CBSE Official SQP",
+          "question": "What major demographic change did rapid decline in MMR (Maternal Mortality Rate) and IMR (Infant Mortality Rate) trigger in India?",
+          "options": [
+            "Zero change in overall Indian growth pattern",
+            "Rapid population growth requiring contraception",
+            "Sharp population crash across all rural towns",
+            "Complete disappearance of all viral epidemics"
+          ],
+          "correct": 1,
+          "explanation": "Improved health facilities lowered death rate, MMR, and IMR, accelerating population growth."
+        },
+        {
+          "id": "p2_m_02",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 2",
+          "source_reference": "CBSE Board 2023",
+          "question": "Cyclosporin A, widely administered as an immunosuppressive drug in organ-transplant patients, is obtained from:",
+          "options": [
+            "Trichoderma polysporum belonging to fungi group",
+            "Acetobacter aceti aerobic vinegar bacterium",
+            "Monascus purpureus belonging to yeast subgroup",
+            "Clostridium butylicum anaerobic rod bacterium"
+          ],
+          "correct": 0,
+          "explanation": "Cyclosporin A is produced by the fungus Trichoderma polysporum."
+        },
+        {
+          "id": "p2_r_24",
+          "chapter": "Reproductive Health",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "NEET 2023",
+          "source_reference": "NEET 2023",
+          "question": "Assertion (A): RCH programmes promote awareness of sex-related aspects and contraception. Reason (R): They aim to build a reproductively healthy society.",
+          "options": [
+            "A is false statement while R is true statement",
+            "Both A and R are true and R explains A clearly",
+            "Both A and R are true but R fails to explain A",
+            "A is true statement while R is false statement"
+          ],
+          "correct": 1,
+          "explanation": "Reproductive and Child Health Care (RCH) programmes spread awareness and support to build a reproductively healthy society."
+        },
+        {
+          "id": "p2_r_11",
+          "chapter": "Reproductive Health",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "cbse_year": "CBSE 2019 • Set 1",
+          "source_reference": "CBSE Board 2019",
+          "question": "Which surgical sterilization method ties and cuts a small portion of the vas deferens in males?",
+          "options": [
+            "Tubectomy performed via small abdominal cut",
+            "Vasectomy performed via tiny scrotal incision",
+            "IUT performed via delicate uterine catheter",
+            "Amniocentesis performed via amniotic needle"
+          ],
+          "correct": 1,
+          "explanation": "Vasectomy cuts/ties a small part of the vas deferens to block sperm transport."
+        },
+        {
+          "id": "p2_r_19",
+          "chapter": "Reproductive Health",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "CBSE SQP 2025-26",
+          "source_reference": "CBSE Official SQP",
+          "question": "Which diagnostic check can detect genetic disorders like Down syndrome and haemophilia in a developing foetus?",
+          "options": [
+            "ELISA testing maternal serum viral antigens",
+            "Amniocentesis testing amniotic fluid cells",
+            "Biopsy testing benign maternal skin nodules",
+            "Widal testing bacterial agglutination titre"
+          ],
+          "correct": 1,
+          "explanation": "Amniocentesis analyses chromosomes of foetal cells in amniotic fluid to detect genetic disorders."
+        },
+        {
+          "id": "p2_m_23",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2021 • Comp",
+          "source_reference": "CBSE Compartment 2021",
+          "question": "Which two Indian institutions helped develop biogas production technology in India?",
+          "options": [
+            "ICAR and NCERT publishing farming manuals",
+            "ISRO and DRDO designing industrial boilers",
+            "AIIMS and ICMR testing microbial cultures",
+            "IARI and KVIC collaborating on rural digesters"
+          ],
+          "correct": 3,
+          "explanation": "Indian Agricultural Research Institute (IARI) and Khadi and Village Industries Commission (KVIC) pioneered biogas tech."
+        },
+        {
+          "id": "p2_r_21",
+          "chapter": "Reproductive Health",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2024 • Set 2",
+          "source_reference": "CBSE Board 2024",
+          "question": "Which age group is reported to have the highest incidence of Sexually Transmitted Infections (STIs)?",
+          "options": [
+            "Young individuals aged between 15 to 24 years",
+            "Middle adults aged between 40 to 52 years",
+            "Senior adults aged between 55 to 70 years",
+            "Young children aged between 5 to 12 years"
+          ],
+          "correct": 0,
+          "explanation": "NCERT highlights that STI incidence is very high among persons in the 15–24 years age group."
+        },
+        {
+          "id": "p2_m_05",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2024 • Set 2",
+          "source_reference": "CBSE Board 2024",
+          "question": "A sewage sample with a very high BOD (Biochemical Oxygen Demand) indicates which condition?",
+          "options": [
+            "Heavy metal toxicity killing all microorganisms",
+            "High purity water with abundant dissolved O2",
+            "Severe organic pollution and low dissolved O2",
+            "Excessive chlorination from tertiary treatment"
+          ],
+          "correct": 2,
+          "explanation": "High BOD means heavy organic matter requiring large amounts of dissolved oxygen for microbial decomposition."
+        },
+        {
+          "id": "p2_r_20",
+          "chapter": "Reproductive Health",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "cbse_year": "CBSE 2019 • Set 3",
+          "source_reference": "CBSE Board 2019",
+          "question": "Which term describes the permanent surgical procedure performed in females by cutting and tying fallopian tubes?",
+          "options": [
+            "Vasectomy blocking sperm transport in testes",
+            "Hysterectomy removing entire muscular uterus",
+            "Ovariectomy removing both primary egg glands",
+            "Tubectomy blocking ovum meeting with sperms"
+          ],
+          "correct": 3,
+          "explanation": "Tubectomy removes or ties a small part of the fallopian tube via abdomen or vagina."
+        },
+        {
+          "id": "p2_m_22",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 3",
+          "source_reference": "CBSE Board 2023",
+          "question": "Which traditional organism is used to produce Roquefort cheese giving it a distinct tangy flavour?",
+          "options": [
+            "An anaerobic bacterium forming large gas holes",
+            "A cyanobacterium fixing atmospheric nitrogen",
+            "A specific fungus grown inside ripening curds",
+            "A brewer's yeast fermenting raw barley malt"
+          ],
+          "correct": 2,
+          "explanation": "Roquefort cheese is ripened by growing a specific fungus (Penicillium roqueforti) inside it."
+        },
+        {
+          "id": "p2_r_02",
+          "chapter": "Reproductive Health",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 2",
+          "source_reference": "CBSE Board 2023",
+          "question": "How do hormone-releasing IUDs such as Progestasert and LNG-20 additionally prevent pregnancy?",
+          "options": [
+            "Make uterus unsuitable and cervix hostile now",
+            "Block urine passage around the urethral opening",
+            "Cut fallopian tubes surgically inside pelvis",
+            "Destroy mature oocytes inside ovarian cortex"
+          ],
+          "correct": 0,
+          "explanation": "Hormone-releasing IUDs make the uterus unsuitable for implantation and the cervix hostile to sperms."
+        },
+        {
+          "id": "p2_m_15",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2024 • Set 1",
+          "source_reference": "CBSE Board 2024",
+          "question": "Assertion (A): Bottled fruit juices appear much clearer than homemade juice. Reason (R): They are clarified using pectinases and proteases.",
+          "options": [
+            "Both A and R are true and R explains A clearly",
+            "Both A and R are true but R fails to explain A",
+            "A is false statement while R is true statement",
+            "A is true statement while R is false statement"
+          ],
+          "correct": 0,
+          "explanation": "Commercial bottled juices are clarified using pectinase and protease enzymes."
+        },
+        {
+          "id": "p2_r_27",
+          "chapter": "Reproductive Health",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2022 • Term 2",
+          "source_reference": "CBSE Board 2022",
+          "question": "Which contraceptive implant is placed under the skin and acts like pills with a much longer effective period?",
+          "options": [
+            "Elastic diaphragms blocking cervical canal",
+            "Non-medicated cotton threads inside pelvis",
+            "Progestogens alone or combined with estrogen",
+            "Metallic copper rods emitting acidic vapour"
+          ],
+          "correct": 2,
+          "explanation": "Subdermal implants use progestogens alone or combined with estrogen, offering long-term contraception."
+        },
+        {
+          "id": "p2_r_30",
+          "chapter": "Reproductive Health",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 2",
+          "source_reference": "CBSE Board 2023",
+          "question": "Under which condition is the 'coitus interruptus' (withdrawal) natural method known to have a high failure rate?",
+          "options": [
+            "Usage during complete post-menopause phase",
+            "Usage combined with tubectomy surgical clip",
+            "Delayed withdrawal or pre-ejaculatory sperms",
+            "Strict usage alongside latex barrier condoms"
+          ],
+          "correct": 2,
+          "explanation": "Because it relies on precise timing and ignores pre-ejaculatory fluid, withdrawal carries a high failure rate."
+        },
+        {
+          "id": "p2_m_20",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "cbse_year": "CBSE 2019 • Set 3",
+          "source_reference": "CBSE Board 2019",
+          "question": "Where are methanogenic bacteria naturally abundant outside biogas plants?",
+          "options": [
+            "Inside human salivary glands breaking starch",
+            "Inside rumen of cattle digesting cellulose fibre",
+            "Inside dry desert sand under intense sunlight",
+            "Inside boiled distilled water bottles stored"
+          ],
+          "correct": 1,
+          "explanation": "Methanogens live anaerobically in cattle rumen, helping break down cellulose and ending up in dung."
+        },
+        {
+          "id": "p2_m_14",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "NEET 2021 / CBSE 2023",
+          "source_reference": "CBSE / NEET 2021",
+          "question": "Which free-living nitrogen-fixing bacteria enrich soil fertility in non-leguminous fields?",
+          "options": [
+            "Rhizobium and Frankia inside cortical nodules",
+            "Azospirillum and Azotobacter free soil microbes",
+            "Streptococcus and Bacillus near surface litter",
+            "Methanobacterium and Vibrio inside wet ponds"
+          ],
+          "correct": 1,
+          "explanation": "Azospirillum and Azotobacter fix atmospheric nitrogen while living freely in soil."
+        },
+        {
+          "id": "p2_m_17",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2022 • Term 2",
+          "source_reference": "CBSE Board 2022",
+          "question": "In paddy fields, which group of organisms acts as an important biofertilizer by adding organic matter and fixing nitrogen?",
+          "options": [
+            "Parasitic fungi such as Puccinia rust moulds",
+            "Insect pests such as aphids and beetle grubs",
+            "Cyanobacteria such as Anabaena and Nostoc sp.",
+            "Methanogens such as Methanobacterium species"
+          ],
+          "correct": 2,
+          "explanation": "Cyanobacteria (Anabaena, Nostoc, Oscillatoria) are vital biofertilizers in paddy fields."
+        },
+        {
+          "id": "p2_m_06",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "cbse_year": "CBSE 2020 • Set 1",
+          "source_reference": "CBSE Board 2020",
+          "question": "Which bacterium is commonly used for commercial production of citric acid?",
+          "options": [
+            "Aspergillus niger (fungus) producing citric acid",
+            "Lactobacillus acidophilus making lactic acid",
+            "Clostridium butylicum making butyric acid",
+            "Acetobacter aceti producing pure acetic acid"
+          ],
+          "correct": 0,
+          "explanation": "Citric acid is commercially produced by the fungus Aspergillus niger (note the question tests exact organism recall)."
+        },
+        {
+          "id": "p2_m_13",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 2",
+          "source_reference": "CBSE Board 2023",
+          "question": "What happens to a small fraction of 'activated sludge' after settling in the settling tank?",
+          "options": [
+            "Dried immediately and packaged as animal feed",
+            "Pumped back into aeration tank as inoculum",
+            "Dumped directly into rivers before chlorination",
+            "Burned inside furnaces to remove heavy metals"
+          ],
+          "correct": 1,
+          "explanation": "A small portion of activated sludge is returned to the aeration tank as inoculum; the bulk goes to anaerobic digesters."
+        },
+        {
+          "id": "p2_m_09",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 3",
+          "source_reference": "CBSE Board 2023",
+          "question": "Why are large holes visible in Swiss cheese during maturation?",
+          "options": [
+            "O2 released by Saccharomyces cerevisiae yeast",
+            "N2 trapped by Rhizobium root nodule bacteria",
+            "CO2 produced by Propionibacterium sharmanii",
+            "H2 liberated by Lactobacillus bulgaricus milk"
+          ],
+          "correct": 2,
+          "explanation": "Large CO2 pockets are generated by the bacterium Propionibacterium sharmanii."
+        },
+        {
+          "id": "p2_r_09",
+          "chapter": "Reproductive Health",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 3",
+          "source_reference": "CBSE Board 2023",
+          "question": "Which three Sexually Transmitted Infections (STIs) are completely NOT curable if detected?",
+          "options": [
+            "Gonorrhoea, syphilis and chlamydiasis illness",
+            "Syphilis, trichomoniasis and genital warts now",
+            "Hepatitis-B, genital herpes and HIV infection",
+            "Chlamydiasis, gonorrhoea and genital herpes"
+          ],
+          "correct": 2,
+          "explanation": "Except for Hepatitis-B, genital herpes, and HIV, other common STIs are curable if detected early."
+        },
+        {
+          "id": "p2_m_21",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2024 • Set 2",
+          "source_reference": "CBSE Board 2024",
+          "question": "Which enzyme is commonly added to laundry detergent formulations to remove oily stains?",
+          "options": [
+            "Amylase converting wheat starch into maltose",
+            "Streptokinase clearing vascular fibrin clots",
+            "Lipase hydrolysing stubborn lipid grease marks",
+            "Pectinase breaking down stiff fruit cell walls"
+          ],
+          "correct": 2,
+          "explanation": "Lipases break down fats/oils and are widely used in laundry detergents."
+        },
+        {
+          "id": "p2_m_25",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "cbse_year": "CBSE 2020 • Set 3",
+          "source_reference": "CBSE Board 2020",
+          "question": "Which familiar insect predator is deployed to naturally control aphids in gardens?",
+          "options": [
+            "Silkworms feeding on fresh mulberry leaves",
+            "Ladybird beetles featuring red spotted shells",
+            "Honeybees collecting nectar from fruit trees",
+            "Dragonflies hunting inside sunlit rice beds"
+          ],
+          "correct": 1,
+          "explanation": "Ladybird beetles eliminate aphids, whereas dragonflies control mosquitoes."
+        },
+        {
+          "id": "p2_m_03",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "NEET 2022 / CBSE 2024",
+          "source_reference": "CBSE / NEET 2022",
+          "question": "Which enzyme modified by genetic engineering functions as a 'clot buster' in myocardial infarction patients?",
+          "options": [
+            "Streptokinase derived from Streptococcus cells",
+            "Pectinase derived from Aspergillus fungal mats",
+            "Protease derived from Bacillus culture broths",
+            "Lipase derived from Candida detergent strains"
+          ],
+          "correct": 0,
+          "explanation": "Streptokinase from Streptococcus dissolves blood clots inside vessels of heart-attack patients."
+        },
+        {
+          "id": "p2_m_19",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "CBSE SQP 2025-26",
+          "source_reference": "CBSE Official SQP",
+          "question": "Which insect-specific bacterial biopesticide is sprayed as dried spores on brassicas and fruit trees against butterfly caterpillars?",
+          "options": [
+            "Propionibacterium releasing carbon dioxide",
+            "Acetobacter aceti releasing strong vinegar",
+            "Bacillus thuringiensis releasing gut protoxin",
+            "Lactobacillus releasing acidic milk enzymes"
+          ],
+          "correct": 2,
+          "explanation": "Bt (Bacillus thuringiensis) spores are eaten by larvae; the toxin activates in alkaline gut and kills caterpillars."
+        },
+        {
+          "id": "p2_r_16",
+          "chapter": "Reproductive Health",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "cbse_year": "CBSE 2020 • Set 2",
+          "source_reference": "CBSE Board 2020",
+          "question": "In which year did the Government of India legalise Medical Termination of Pregnancy (MTP)?",
+          "options": [
+            "Year 1991 with economic liberalisation rules",
+            "Year 1971 with strict anti-misuse safeguards",
+            "Year 2001 with national census policy drive",
+            "Year 1951 along with first family planning"
+          ],
+          "correct": 1,
+          "explanation": "MTP was legalised in India in 1971 (and later amended in 2017/2021) with strict conditions."
+        },
+        {
+          "id": "p2_r_28",
+          "chapter": "Reproductive Health",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "cbse_year": "CBSE 2019 • Set 2",
+          "source_reference": "CBSE Board 2019",
+          "question": "Which slogan was widely promoted in India to encourage smaller families and curb population growth?",
+          "options": [
+            "Hum Do Humare Do promoted by health agencies",
+            "Green Revolution boosting hybrid grain yield",
+            "Swachh Bharat Abhiyan promoting clean cities",
+            "White Revolution expanding rural milk output"
+          ],
+          "correct": 0,
+          "explanation": "The 'Hum Do Humare Do' campaign encouraged couples to have two children."
+        },
+        {
+          "id": "p2_m_07",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2022 • Term 2",
+          "source_reference": "CBSE Board 2022",
+          "question": "Which fungus forms a beneficial mycorrhizal association helping plants absorb phosphorus from soil?",
+          "options": [
+            "Genus Trichoderma attacking soil nematodes",
+            "Genus Rhizopus growing on stale bread crust",
+            "Genus Penicillium secreting beta-lactam drug",
+            "Genus Glomus forming symbiotic root networks"
+          ],
+          "correct": 3,
+          "explanation": "Members of the genus Glomus form endomycorrhiza aiding phosphorus uptake and pathogen resistance."
+        },
+        {
+          "id": "p2_m_30",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 2",
+          "source_reference": "CBSE Board 2023",
+          "question": "Which bacterium is used commercially for producing butyric acid?",
+          "options": [
+            "Clostridium butylicum fermenting sugar media",
+            "Aspergillus niger secreting pure citric acid",
+            "Acetobacter aceti oxidizing ethyl alcohol now",
+            "Lactobacillus converting lactose into lactic"
+          ],
+          "correct": 0,
+          "explanation": "Clostridium butylicum is the industrial source of butyric acid."
+        },
+        {
+          "id": "p2_m_29",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "CBSE SQP 2024-25",
+          "source_reference": "CBSE Official SQP",
+          "question": "Why are the Ganga Action Plan and Yamuna Action Plan initiated by the Ministry of Environment?",
+          "options": [
+            "To build sewage plants preventing river dumps",
+            "To introduce chemical pesticides for fishing",
+            "To divert river water solely to power dams",
+            "To promote plastic recycling near temple ghats"
+          ],
+          "correct": 0,
+          "explanation": "These plans construct large numbers of STPs so only treated sewage is discharged into major rivers."
+        },
+        {
+          "id": "p2_m_28",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "cbse_year": "CBSE 2019 • Set 2",
+          "source_reference": "CBSE Board 2019",
+          "question": "The puffed-up appearance of fermented idli and dosa dough is primarily caused by:",
+          "options": [
+            "N2 trapped inside flour gluten while kneading",
+            "CO2 released during bacterial fermentation now",
+            "Steam produced by warm atmospheric humidity",
+            "O2 released by green algal spores inside mix"
+          ],
+          "correct": 1,
+          "explanation": "Fermentation by bacteria releases CO2 gas, creating the spongy, puffed-up texture."
+        },
+        {
+          "id": "p2_m_08",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "CBSE SQP 2024-25",
+          "source_reference": "CBSE Official SQP",
+          "question": "In anaerobic sludge digesters, which primary gases are released as biogas?",
+          "options": [
+            "Carbon monoxide, ozone and dry sulphur dioxide",
+            "Nitrogen, oxygen and compressed water vapour",
+            "Methane, hydrogen sulphide and carbon dioxide",
+            "Hydrogen, chlorine and liquid ammonia vapour"
+          ],
+          "correct": 2,
+          "explanation": "Methanogens digest activated sludge anaerobically to release CH4 (predominant), H2S, and CO2."
+        },
+        {
+          "id": "p2_r_26",
+          "chapter": "Reproductive Health",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2024 • Set 1",
+          "source_reference": "CBSE Board 2024",
+          "question": "If untreated in early stages, pelvic inflammatory diseases (PID), ectopic pregnancies, and infertility may result from:",
+          "options": [
+            "Routine placement of sterile copper devices",
+            "Balanced spacing of pregnancies over 3 years",
+            "Regular use of non-steroidal Saheli tablets",
+            "Ignored sexually transmitted infections (STIs)"
+          ],
+          "correct": 3,
+          "explanation": "Delayed detection of STIs leads to complications like PID, abortions, stillbirths, ectopic pregnancies, and infertility."
+        },
+        {
+          "id": "p2_r_04",
+          "chapter": "Reproductive Health",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 1",
+          "source_reference": "CBSE Board 2023",
+          "question": "What distinguishes 'Saheli' from conventional combined oral contraceptive pills?",
+          "options": [
+            "Copper-coated implant inserted beneath skin",
+            "Steroid emergency tablet taken after coitus",
+            "High-estrogen daily pill injected every month",
+            "Non-steroidal once-a-week pill with few effects"
+          ],
+          "correct": 3,
+          "explanation": "Saheli (developed at CDRI, Lucknow) is a non-steroidal 'once-a-week' pill with high contraceptive value and few side effects."
+        },
+        {
+          "id": "p2_m_27",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2022 • Term 2",
+          "source_reference": "CBSE Board 2022",
+          "question": "Which free-living soil fungus is widely used as an effective biocontrol agent against several plant pathogens?",
+          "options": [
+            "Penicillium species spoiling damp bread loaf",
+            "Saccharomyces species fermenting dough sugar",
+            "Trichoderma species living inside root zones",
+            "Monascus species growing on red rice grains"
+          ],
+          "correct": 2,
+          "explanation": "Trichoderma species are free-living fungi common in root ecosystems controlling many plant pathogens."
+        },
+        {
+          "id": "p2_r_03",
+          "chapter": "Reproductive Health",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "NEET 2022 / CBSE 2024",
+          "source_reference": "CBSE / NEET 2022",
+          "question": "Where is an embryo transferred in the ZIFT (Zygote Intra Fallopian Transfer) procedure?",
+          "options": [
+            "Washed donor sperms directly into the uterus",
+            "Embryo beyond 8 blastomeres straight to uterus",
+            "Unfertilized donor ovum straight into vagina",
+            "Zygote up to 8 blastomeres into fallopian tube"
+          ],
+          "correct": 3,
+          "explanation": "ZIFT transfers a zygote or early embryo up to 8 blastomeres into the fallopian tube."
+        },
+        {
+          "id": "p2_r_07",
+          "chapter": "Reproductive Health",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2022 • Term 2",
+          "source_reference": "CBSE Board 2022",
+          "question": "Why is there a statutory ban on amniocentesis in India?",
+          "options": [
+            "To prevent spread of airborne viral infections",
+            "To curb illegal female foeticide after sex check",
+            "To replace ultrasound imaging in rural clinics",
+            "To reduce excessive cost of blood group tests"
+          ],
+          "correct": 1,
+          "explanation": "Amniocentesis was legally banned to stop misuse for prenatal sex determination and female foeticide."
+        },
+        {
+          "id": "p2_r_22",
+          "chapter": "Reproductive Health",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2023 • Set 3",
+          "source_reference": "CBSE Board 2023",
+          "question": "What is the main drawback of terminal surgical contraceptive methods (vasectomy/tubectomy)?",
+          "options": [
+            "Effectiveness stays below forty percent rate",
+            "Strong hormonal mood swings occur every week",
+            "Daily oral pills must accompany the surgery",
+            "Reversibility is very poor once performed now"
+          ],
+          "correct": 3,
+          "explanation": "Surgical methods are highly effective, but their reversibility is very poor."
+        },
+        {
+          "id": "p2_r_01",
+          "chapter": "Reproductive Health",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2024 • Set 1",
+          "source_reference": "CBSE Board 2024",
+          "question": "Which copper-releasing IUD actively suppresses sperm motility and fertilizing capacity?",
+          "options": [
+            "Progestasert and LNG-20 hormone-loaded coils",
+            "CuT, Cu7 and Multiload 375 copper devices",
+            "Saheli non-steroidal weekly oral tablet pill",
+            "Lippes loop inert non-medicated plastic coil"
+          ],
+          "correct": 1,
+          "explanation": "Copper-releasing IUDs (CuT, Cu7, Multiload 375) release Cu ions suppressing sperm motility and fertilizing capacity."
+        },
+        {
+          "id": "p2_m_12",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2021 • Comp",
+          "source_reference": "CBSE Compartment 2021",
+          "question": "Which alcoholic beverages are produced WITHOUT distillation of the fermented broth?",
+          "options": [
+            "Wine and beer retaining lower alcohol content",
+            "Whisky and brandy concentrating ethanol levels",
+            "Brandy and rum boiled for vapour condensation",
+            "Rum and whisky processed through copper stills"
+          ],
+          "correct": 0,
+          "explanation": "Wine and beer are undistilled; whisky, brandy, and rum are produced via distillation."
+        },
+        {
+          "id": "p2_r_12",
+          "chapter": "Reproductive Health",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2021 • Comp",
+          "source_reference": "CBSE Compartment 2021",
+          "question": "Lactational amenorrhea acts as an effective natural contraceptive for roughly how long after parturition?",
+          "options": [
+            "Extended period of nearly two years post birth",
+            "Complete interval lasting until next pregnancy",
+            "Brief period of only four weeks post delivery",
+            "Maximum period of about six months post birth"
+          ],
+          "correct": 3,
+          "explanation": "Intense breastfeeding suppresses ovulation for up to a maximum of 6 months following parturition."
+        },
+        {
+          "id": "p2_m_11",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "cbse_year": "CBSE 2019 • Set 1",
+          "source_reference": "CBSE Board 2019",
+          "question": "Which nutritional vitamin increases significantly when Lactobacillus converts milk into curd?",
+          "options": [
+            "Vitamin K promoting hepatic clotting proteins",
+            "Vitamin B12 improving overall nutritional value",
+            "Vitamin D strengthening calcified bone matrix",
+            "Vitamin C accelerating iron oxide absorption"
+          ],
+          "correct": 1,
+          "explanation": "LAB improves curd's nutritional quality by increasing Vitamin B12."
+        },
+        {
+          "id": "p2_r_14",
+          "chapter": "Reproductive Health",
+          "difficulty": "Hard",
+          "olympiad": true,
+          "cbse_year": "NEET 2021 / CBSE 2023",
+          "source_reference": "CBSE / NEET 2021",
+          "question": "An embryo with MORE than 8 blastomeres generated in-vitro is transferred into which site?",
+          "options": [
+            "Into ovarian stroma directly via GIFT method",
+            "Into cervical canal directly via IUI method",
+            "Into the uterus directly via IUT procedure",
+            "Into fallopian tube directly via ZIFT method"
+          ],
+          "correct": 2,
+          "explanation": "Embryos with more than 8 blastomeres are transferred into the uterus (IUT — Intra Uterine Transfer)."
+        },
+        {
+          "id": "p2_m_01",
+          "chapter": "Microbes in Human Welfare",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "cbse_year": "CBSE 2024 • Set 1",
+          "source_reference": "CBSE Board 2024",
+          "question": "Which microbe produces the blood-cholesterol lowering agent known as statins?",
+          "options": [
+            "Trichoderma polysporum fungus used clinically",
+            "Streptococcus bacterium modified genetically",
+            "Monascus purpureus yeast used commercially now",
+            "Aspergillus niger fungus producing organic acid"
+          ],
+          "correct": 2,
+          "explanation": "Statins are produced by the yeast Monascus purpureus and competitively inhibit cholesterol synthesis enzymes."
+        }
+      ],
+      "backup_questions": []
+    }
+  }
+}

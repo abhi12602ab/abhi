@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: daily-sibling-duel
+    runtime: node
+    plan: free
+    buildCommand: "echo Zero-dependency Node.js app"
+    startCommand: "node server/server.js"
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: FIREBASE_PROJECT_ID
+        value: "studybloom-os"
