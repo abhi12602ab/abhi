@@ -1,0 +1,22 @@
+name: Keep Render Alive 24/7
+
+on:
+  schedule:
+    # Ping every 10 minutes so Render free tier never enters idle sleep
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Daily Duel Cloud Server
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "https://abhi-6f6d.onrender.com/api/state")
+          echo "Keep-alive ping HTTP status: $STATUS"
+          if [ "$STATUS" != "200" ]; then
+            echo "Retrying once after 5s..."
+            sleep 5
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "https://abhi-6f6d.onrender.com/api/state")
+            echo "Retry HTTP status: $STATUS"
+          fi
