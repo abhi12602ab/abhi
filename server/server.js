@@ -1562,10 +1562,12 @@ const server = http.createServer((req, res) => {
       }
 
       // Cryptographic hardware random selection
-      const randomBytes = crypto.randomBytes(4);
-      const chosenPos = randomBytes.readUInt32BE(0) % pool.length;
+      const chosenPos = crypto.randomInt(0, pool.length); // 0.00000% exact zero modulo bias!
       const chosen = pool[chosenPos];
       runtimeBattleState.punishment_selected = chosen.text;
+      runtimeBattleState.spin_proof_hash = crypto.createHash('sha256')
+        .update(`${runtimeBattleState.battle_id}|${chosen.text}|${Date.now()}|${crypto.randomBytes(16).toString('hex')}`)
+        .digest('hex');
 
       // Track last selected in ring buffer (max 3 entries)
       recentPunishmentRingBuffer.push(chosen.text);
@@ -1611,6 +1613,7 @@ const server = http.createServer((req, res) => {
       jitterFactor,
       durationMs,
       easeExponent,
+      spin_proof_hash: runtimeBattleState.spin_proof_hash || null,
       punishment_state: pStateRecord,
       active_modifiers: db.getActiveModifiers()
     };

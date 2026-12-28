@@ -2926,3 +2926,79 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   setInterval(attach, 1000);
 });
+
+
+// =============================================================
+// FULL TEST WEB AUDIO SFX ENGINE + MUTE TOGGLE
+// =============================================================
+let __duelMuted = localStorage.getItem('duel_sound_muted') === '1';
+let __duelAudioCtx = null;
+
+function getDuelAudio() {
+  if (!__duelAudioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) __duelAudioCtx = new AC();
+  }
+  if (__duelAudioCtx && __duelAudioCtx.state === 'suspended') __duelAudioCtx.resume();
+  return __duelAudioCtx;
+}
+
+function playDuelSFX(kind) {
+  if (__duelMuted) return;
+  try {
+    const ctx = getDuelAudio(); if (!ctx) return;
+    const now = ctx.currentTime;
+    const tone = (freq, dur, type = 'sine', vol = 0.11, delay = 0) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(freq, now + delay);
+      g.gain.setValueAtTime(vol, now + delay);
+      g.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(now + delay); o.stop(now + delay + dur + 0.01);
+    };
+    if (kind === 'click') tone(520, 0.06, 'triangle', 0.09);
+    else if (kind === 'next') { tone(440, 0.06, 'sine', 0.08); tone(660, 0.08, 'sine', 0.08, 0.05); }
+    else if (kind === 'start') { tone(392, 0.18, 'triangle', 0.14); tone(523.25, 0.22, 'triangle', 0.14, 0.12); tone(783.99, 0.4, 'sine', 0.16, 0.24); }
+    else if (kind === 'win') { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.32, 'sine', 0.14, i * 0.1)); }
+    else if (kind === 'alert') { tone(880, 0.22, 'sawtooth', 0.16); tone(620, 0.22, 'sawtooth', 0.16, 0.24); }
+  } catch (_) {}
+}
+
+function toggleDuelSound() {
+  __duelMuted = !__duelMuted;
+  localStorage.setItem('duel_sound_muted', __duelMuted ? '1' : '0');
+  const b = document.getElementById('globalSoundToggleBtn');
+  if (b) b.textContent = __duelMuted ? '🔇' : '🔊';
+  if (!__duelMuted) playDuelSFX('click');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Subtle floating mute toggle button (bottom-left)
+  if (!document.getElementById('globalSoundToggleBtn')) {
+    const btn = document.createElement('button');
+    btn.id = 'globalSoundToggleBtn';
+    btn.title = 'Toggle Duel Sound Effects';
+    btn.textContent = __duelMuted ? '🔇' : '🔊';
+    btn.onclick = toggleDuelSound;
+    btn.style.cssText = 'position:fixed;left:16px;bottom:20px;z-index:9989;width:44px;height:44px;border-radius:50%;border:2px solid rgba(187,247,208,0.85);background:linear-gradient(135deg,#065f46,#16a34a);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:0 8px 20px rgba(6,40,24,0.3);';
+    document.body.appendChild(btn);
+  }
+  // Crisp SFX on option click & buttons
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('button, .option-btn, .quiz-option');
+    if (!el || el.id === 'globalSoundToggleBtn') return;
+    if (el.classList.contains('option-btn') || el.classList.contains('quiz-option')) playDuelSFX('click');
+    else if ((el.textContent || '').includes('Next')) playDuelSFX('next');
+  });
+  const hookSFX = () => {
+    if (typeof eventSource !== 'undefined' && eventSource && !eventSource.__sfxHooked) {
+      eventSource.__sfxHooked = true;
+      eventSource.addEventListener('battle_started', () => playDuelSFX('start'));
+      eventSource.addEventListener('battle_completed', () => playDuelSFX('win'));
+      eventSource.addEventListener('iron_cage_ping', () => playDuelSFX('alert'));
+    }
+  };
+  setInterval(hookSFX, 1200);
+});
