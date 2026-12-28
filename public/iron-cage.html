@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3-Hour Iron Cage — MAX EXTREME STUDY LOCK 🔒📚</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="forest-theme.css?v=4">
+  <style>
+    .cage-hero {
+      text-align: center;
+      padding: 28px 20px;
+    }
+    .cage-timer {
+      font-size: clamp(2.8rem, 11vw, 4.6rem);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #b91c1c;
+      text-shadow: 0 4px 18px rgba(185, 28, 28, 0.22);
+      margin: 12px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .cage-timer.running { color: #065f46; text-shadow: 0 4px 18px rgba(6, 95, 70, 0.2); }
+    .cage-timer.paused { color: #b45309; }
+    .cage-status-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1.5px solid #f87171;
+    }
+    .cage-status-pill.focus { background: #dcfce7; color: #14532d; border-color: #4ade80; }
+    .cage-progress-track {
+      width: 100%;
+      max-width: 520px;
+      height: 14px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      margin: 16px auto;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+    }
+    .cage-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #15803d, #22c55e, #fbbf24);
+      transition: width 0.4s ease;
+    }
+    .cage-rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .cage-rule {
+      background: rgba(255,255,255,0.9);
+      border: 1.5px solid rgba(22,101,52,0.22);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      color: #1e293b;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-pattern"></div>
+  <div class="app-container">
+    <header class="top-header">
+      <div class="brand-title">
+        <span class="brand-emoji">🔒</span>
+        <div>
+          <div class="brand-main">3-HOUR IRON CAGE</div>
+          <div class="brand-sub">MAX EXTREME FOCUS LOCK • RANDOM PING 5M / 3×</div>
+        </div>
+      </div>
+      <div class="header-badges">
+        <a href="/punishments.html" class="btn-secondary-sm" style="text-decoration:none;">🎡 Punishment Center</a>
+        <a href="/" class="btn-secondary-sm" style="text-decoration:none;">⬅ Arena Lobby</a>
+      </div>
+    </header>
+
+    <section class="view-panel cage-hero">
+      <span id="cageFocusPill" class="cage-status-pill">⏸ READY — PAUSED</span>
+      <div id="cageTimerDisplay" class="cage-timer">03:00:00</div>
+      <div class="cage-progress-track"><div id="cageProgressFill" class="cage-progress-fill"></div></div>
+      <div id="cageSubText" style="font-size:0.86rem; color:#334155; font-weight:700; margin-bottom:16px;">
+        Timer runs <strong>ONLY while this screen is active</strong>. Switching tabs or minimizing freezes your progress!
+      </div>
+
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <button class="btn-action primary" id="cageStartBtn" onclick="toggleCage()">▶️ Start 3-Hour Study</button>
+        <button class="btn-secondary-sm" onclick="triggerTestPing()">🔔 Test "Still Awake?" Ping</button>
+        <button class="btn-secondary-sm" style="color:#b91c1c;" onclick="resetDemoCage()">🔄 Reset (Preview)</button>
+      </div>
+
+      <div class="cage-rules-grid">
+        <div class="cage-rule"><strong>🎯 Focus-Only Clock:</strong> App/tab chhodte hi timer turant freeze — pure 3:00:00 study count hoti hai.</div>
+        <div class="cage-rule"><strong>🎲 Ultra-Random Ping:</strong> Poore 3 ghante mein kabhi bhi bina warning <strong>"Still Awake?"</strong> modal + loud alarm bajega!</div>
+        <div class="cage-rule"><strong>⏳ 5-Minute Window:</strong> Ping aane ke <strong>5:00 min</strong> mein button tap karna compulsory hai.</div>
+        <div class="cage-rule" style="border-color:#dc2626; background:#fef2f2;"><strong>🔥 Miss = 3× TRIPLE:</strong> 5 min miss hua toh next day <strong>3× TRIPLE PUNISHMENT</strong> guaranteed!</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Random "Still Awake?" Emergency Modal -->
+  <div class="modal-backdrop red-alert" id="awakeModal" style="display:none; z-index:99999;">
+    <div class="modal-card alert-card" style="text-align:center;">
+      <div class="modal-emoji">🚨</div>
+      <div class="modal-title alert-text">STILL AWAKE?</div>
+      <div id="awakeCountdown" class="modal-subtitle alert-countdown">05:00 left before 3× TRIPLE PUNISHMENT!</div>
+      <div class="alert-details-box">
+        <p><strong>Anti-AFK Alert:</strong> 5 minute ke andar tap nahi kiya toh session fail hokar <strong>agla din 3× TRIPLE PUNISHMENT</strong> lock ho jayega!</p>
+      </div>
+      <button class="btn-action primary alert-btn" onclick="ackAwake()">✋ YES, I AM STILL AWAKE!</button>
+    </div>
+  </div>
+
+  <script>
+    const TOTAL_SEC = 10800; // 3:00:00
+    let remainingSec = TOTAL_SEC;
+    let running = false;
+    let timerInt = null;
+    let pingTimeout = null;
+    let awakeInt = null;
+    let awakeDeadline = 0;
+
+    function fmt(s) {
+      s = Math.max(0, Math.floor(s));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      return String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(r).padStart(2,'0');
+    }
+
+    function playSiren() {
+      try {
+        const ac = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(760, ac.currentTime);
+        osc.frequency.linearRampToValueAtTime(1120, ac.currentTime + 0.3);
+        osc.frequency.linearRampToValueAtTime(760, ac.currentTime + 0.6);
+        gain.gain.setValueAtTime(0.18, ac.currentTime);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start();
+        osc.stop(ac.currentTime + 0.65);
+      } catch (_) {}
+      if (navigator.vibrate) navigator.vibrate([400, 150, 400, 150, 400]);
+    }
+
+    function render() {
+      const disp = document.getElementById('cageTimerDisplay');
+      const fill = document.getElementById('cageProgressFill');
+      const pill = document.getElementById('cageFocusPill');
+      const btn = document.getElementById('cageStartBtn');
+      const focused = document.visibilityState === 'visible' && document.hasFocus();
+      disp.textContent = fmt(remainingSec);
+      const pct = ((TOTAL_SEC - remainingSec) / TOTAL_SEC) * 100;
+      fill.style.width = pct.toFixed(2) + '%';
+      if (remainingSec <= 0) {
+        pill.textContent = '✅ 3-HOUR IRON CAGE COMPLETED!';
+        pill.className = 'cage-status-pill focus';
+        disp.className = 'cage-timer running';
+        btn.textContent = '✅ Completed!';
+        return;
+      }
+      if (running && focused) {
+        pill.textContent = '🟢 FOCUS LOCKED — COUNTING';
+        pill.className = 'cage-status-pill focus';
+        disp.className = 'cage-timer running';
+        btn.textContent = '⏸ Pause Focus';
+      } else if (running && !focused) {
+        pill.textContent = '⚠️ TAB UNFOCUSED — FROZEN';
+        pill.className = 'cage-status-pill';
+        disp.className = 'cage-timer paused';
+      } else {
+        pill.textContent = '⏸ READY — PAUSED';
+        pill.className = 'cage-status-pill';
+        disp.className = 'cage-timer';
+        btn.textContent = '▶️ Start 3-Hour Study';
+      }
+    }
+
+    function scheduleRandomPing() {
+      if (pingTimeout) clearTimeout(pingTimeout);
+      // Random anywhere between 10 and 45 minutes
+      const delayMs = (10 + Math.floor(Math.random() * 35)) * 60 * 1000;
+      pingTimeout = setTimeout(() => { if (running) showAwakeModal(); }, delayMs);
+    }
+
+    function toggleCage() {
+      running = !running;
+      if (running) {
+        if (!timerInt) {
+          timerInt = setInterval(() => {
+            if (running && document.visibilityState === 'visible' && document.hasFocus() && remainingSec > 0) {
+              remainingSec--;
+              render();
+              if (remainingSec === 0) { running = false; clearInterval(timerInt); timerInt = null; }
+            } else {
+              render();
+            }
+          }, 1000);
+        }
+        scheduleRandomPing();
+      } else {
+        if (pingTimeout) { clearTimeout(pingTimeout); pingTimeout = null; }
+      }
+      render();
+    }
+
+    function showAwakeModal() {
+      const m = document.getElementById('awakeModal');
+      const txt = document.getElementById('awakeCountdown');
+      m.style.display = 'flex';
+      awakeDeadline = Date.now() + (5 * 60 * 1000);
+      playSiren();
+      if (awakeInt) clearInterval(awakeInt);
+      awakeInt = setInterval(() => {
+        const left = Math.max(0, Math.ceil((awakeDeadline - Date.now()) / 1000));
+        txt.textContent = String(Math.floor(left / 60)).padStart(2,'0') + ':' + String(left % 60).padStart(2,'0') + ' left before 3× TRIPLE PUNISHMENT!';
+        if (left % 20 === 0 && left > 0) playSiren();
+        if (left <= 0) {
+          clearInterval(awakeInt); awakeInt = null;
+          running = false;
+          document.getElementById('cageFocusPill').textContent = '🔥 ESCALATED — 3× TRIPLE PUNISHMENT LOCKED';
+          document.getElementById('cageFocusPill').className = 'cage-status-pill';
+          txt.textContent = 'MISSED 5-MIN WINDOW -> 3× TRIPLE PUNISHMENT!';
+        }
+      }, 1000);
+    }
+
+    function triggerTestPing() { showAwakeModal(); }
+
+    function ackAwake() {
+      document.getElementById('awakeModal').style.display = 'none';
+      if (awakeInt) { clearInterval(awakeInt); awakeInt = null; }
+      if (running) scheduleRandomPing();
+    }
+
+    function resetDemoCage() {
+      running = false;
+      remainingSec = TOTAL_SEC;
+      if (awakeInt) { clearInterval(awakeInt); awakeInt = null; }
+      document.getElementById('awakeModal').style.display = 'none';
+      render();
+    }
+
+    document.addEventListener('visibilitychange', render);
+    window.addEventListener('focus', render);
+    window.addEventListener('blur', render);
+    render();
+  </script>
+</body>
+</html>
