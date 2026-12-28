@@ -33,7 +33,8 @@
             "Elongated eyeball needing single concave lens"
           ],
           "correct": 0,
-          "explanation": "Weakening ciliary muscles and reduced lens flexibility cause presbyopia; bifocal lenses (concave top, convex bottom) correct it."
+          "explanation": "Weakening ciliary muscles and reduced lens flexibility cause presbyopia; bifocal lenses (concave top, convex bottom) correct it.",
+          "answer": 0
         },
         {
           "id": "p1_l_14",
@@ -50,7 +51,8 @@
             "Concave diverging lens spreading parallel rays"
           ],
           "correct": 3,
-          "explanation": "A concave (diverging) lens is thinner at the centre and thicker near its edges."
+          "explanation": "A concave (diverging) lens is thinner at the centre and thicker near its edges.",
+          "answer": 3
         },
         {
           "id": "p1_l_07",
@@ -67,7 +69,8 @@
             "60 cm because R equals triple of focal length"
           ],
           "correct": 1,
-          "explanation": "Simple mental rule: R = 2f = 2 × 20 cm = 40 cm."
+          "explanation": "Simple mental rule: R = 2f = 2 × 20 cm = 40 cm.",
+          "answer": 1
         },
         {
           "id": "p1_h_24",
@@ -84,7 +87,8 @@
             "Hypermetropia causing blurry reading of print"
           ],
           "correct": 2,
-          "explanation": "Cataract clouds the crystalline lens; surgical removal and lens replacement restores vision."
+          "explanation": "Cataract clouds the crystalline lens; surgical removal and lens replacement restores vision.",
+          "answer": 2
         },
         {
           "id": "p1_l_06",
@@ -101,7 +105,8 @@
             "Concave mirror with object placed strictly beyond C"
           ],
           "correct": 1,
-          "explanation": "A real, magnified image that can be caught on a screen is formed by a concave mirror when the object lies between F and C."
+          "explanation": "A real, magnified image that can be caught on a screen is formed by a concave mirror when the object lies between F and C.",
+          "answer": 1
         },
         {
           "id": "p1_h_19",
@@ -118,7 +123,8 @@
             "Cool horizon air absorbs red and emits yellow"
           ],
           "correct": 2,
-          "explanation": "Sunlight traverses a much thicker atmosphere near the horizon, scattering away shorter blue waves so red dominates."
+          "explanation": "Sunlight traverses a much thicker atmosphere near the horizon, scattering away shorter blue waves so red dominates.",
+          "answer": 2
         },
         {
           "id": "p1_l_30",
@@ -135,7 +141,8 @@
             "Both speed and frequency drop to zero in glass"
           ],
           "correct": 1,
-          "explanation": "During refraction, light speed and wavelength change, but frequency (set by the source) stays constant."
+          "explanation": "During refraction, light speed and wavelength change, but frequency (set by the source) stays constant.",
+          "answer": 1
         },
         {
           "id": "p1_l_22",
@@ -152,7 +159,8 @@
             "Angle i > angle r so ray bends toward normal"
           ],
           "correct": 3,
-          "explanation": "Entering an optically denser medium slows light down and bends it toward the normal (r < i)."
+          "explanation": "Entering an optically denser medium slows light down and bends it toward the normal (r < i).",
+          "answer": 3
         },
         {
           "id": "p1_l_16",
@@ -169,7 +177,8 @@
             "Convex mirror always giving virtual small image"
           ],
           "correct": 3,
-          "explanation": "Only a convex mirror yields a virtual, erect, and diminished image for all real object positions."
+          "explanation": "Only a convex mirror yields a virtual, erect, and diminished image for all real object positions.",
+          "answer": 3
         },
         {
           "id": "p1_h_07",
@@ -186,7 +195,8 @@
             "Planets emit constant light unlike cold stars"
           ],
           "correct": 1,
-          "explanation": "Planets act as collections of many point sources; random atmospheric shifts average out to zero twinkle."
+          "explanation": "Planets act as collections of many point sources; random atmospheric shifts average out to zero twinkle.",
+          "answer": 1
         },
         {
           "id": "p1_l_09",
@@ -203,7 +213,8 @@
             "Image is always formed strictly at infinity far"
           ],
           "correct": 0,
-          "explanation": "By sign convention, positive magnification always represents a virtual and erect image."
+          "explanation": "By sign convention, positive magnification always represents a virtual and erect image.",
+          "answer": 0
         },
         {
           "id": "p1_l_24",
@@ -220,7 +231,8 @@
             "At the principal focus of the concave mirror"
           ],
           "correct": 3,
-          "explanation": "Rays originating from the principal focus of a concave mirror reflect parallel to the principal axis."
+          "explanation": "Rays originating from the principal focus of a concave mirror reflect parallel to the principal axis.",
+          "answer": 3
         },
         {
           "id": "p1_h_21",
@@ -237,7 +249,8 @@
             "Always in the direction opposite to the Sun"
           ],
           "correct": 3,
-          "explanation": "Internal reflection inside raindrops sends dispersed rays back toward the observer, opposite the Sun."
+          "explanation": "Internal reflection inside raindrops sends dispersed rays back toward the observer, opposite the Sun.",
+          "answer": 3
         },
         {
           "id": "p1_l_01",
@@ -254,7 +267,8 @@
             "Diverging glass slab with parallel edges now"
           ],
           "correct": 2,
-          "explanation": "A concave mirror forms real, inverted images for all positions at or beyond F; only between P and F is the image virtual."
+          "explanation": "A concave mirror forms real, inverted images for all positions at or beyond F; only between P and F is the image virtual.",
+          "answer": 2
         },
         {
           "id": "p1_l_05",
@@ -271,7 +285,8 @@
             "Snell's law of refraction for monochromatic ray"
           ],
           "correct": 3,
-          "explanation": "Snell's law states sin i / sin r = constant (refractive index n21) for a given pair of media and colour."
+          "explanation": "Snell's law states sin i / sin r = constant (refractive index n21) for a given pair of media and colour.",
+          "answer": 3
         },
         {
           "id": "p1_l_29",
@@ -288,7 +303,8 @@
             "Diffraction curves light around the pool wall"
           ],
           "correct": 1,
-          "explanation": "Rays travelling from denser water to rarer air bend away from the normal, creating a shallower apparent depth."
+          "explanation": "Rays travelling from denser water to rarer air bend away from the normal, creating a shallower apparent depth.",
+          "answer": 1
         },
         {
           "id": "p1_h_11",
@@ -305,7 +321,8 @@
             "Dark central opening formed inside the iris"
           ],
           "correct": 0,
-          "explanation": "Most refraction occurs at the air-cornea interface due to the large refractive index jump."
+          "explanation": "Most refraction occurs at the air-cornea interface due to the large refractive index jump.",
+          "answer": 0
         },
         {
           "id": "p1_h_17",
@@ -322,7 +339,8 @@
             "Incident ray and refracted ray inside glass"
           ],
           "correct": 1,
-          "explanation": "Angle of deviation measures how much the emergent ray has bent relative to the original incident ray direction."
+          "explanation": "Angle of deviation measures how much the emergent ray has bent relative to the original incident ray direction.",
+          "answer": 1
         },
         {
           "id": "p1_l_20",
@@ -339,7 +357,8 @@
             "+2.0 D since its focal length equals +50 cm"
           ],
           "correct": 2,
-          "explanation": "Same-size real image occurs at 2f = 50 cm => f = +25 cm = +0.25 m => P = 1/0.25 = +4.0 D."
+          "explanation": "Same-size real image occurs at 2f = 50 cm => f = +25 cm = +0.25 m => P = 1/0.25 = +4.0 D.",
+          "answer": 2
         },
         {
           "id": "p1_h_02",
@@ -356,7 +375,8 @@
             "Flat glass sheet keeping beam paths parallel"
           ],
           "correct": 1,
-          "explanation": "Hypermetropia needs extra converging power, so a convex lens brings the image forward onto the retina."
+          "explanation": "Hypermetropia needs extra converging power, so a convex lens brings the image forward onto the retina.",
+          "answer": 1
         },
         {
           "id": "p1_h_12",
@@ -373,7 +393,8 @@
             "Only pure violet light deflected downward"
           ],
           "correct": 0,
-          "explanation": "Newton's inverted prism experiment recombines the seven dispersed spectral colours back into white light."
+          "explanation": "Newton's inverted prism experiment recombines the seven dispersed spectral colours back into white light.",
+          "answer": 0
         },
         {
           "id": "p1_h_16",
@@ -390,7 +411,8 @@
             "Concave lens on top and plane on lower part"
           ],
           "correct": 2,
-          "explanation": "Upper concave portion corrects distant vision (myopia), while lower convex portion corrects near reading (hypermetropia)."
+          "explanation": "Upper concave portion corrects distant vision (myopia), while lower convex portion corrects near reading (hypermetropia).",
+          "answer": 2
         },
         {
           "id": "p1_h_15",
@@ -407,7 +429,8 @@
             "Refraction of beam light through warm air only"
           ],
           "correct": 2,
-          "explanation": "Fine smoke/dust particles form a colloid that scatters sunlight, making the light path visible (Tyndall effect)."
+          "explanation": "Fine smoke/dust particles form a colloid that scatters sunlight, making the light path visible (Tyndall effect).",
+          "answer": 2
         },
         {
           "id": "p1_l_26",
@@ -424,7 +447,8 @@
             "Neither lens can ever form a real image screen"
           ],
           "correct": 1,
-          "explanation": "For real objects, a concave lens only produces virtual, erect, diminished images; a convex lens can form real images."
+          "explanation": "For real objects, a concave lens only produces virtual, erect, diminished images; a convex lens can form real images.",
+          "answer": 1
         },
         {
           "id": "p1_h_22",
@@ -441,7 +465,8 @@
             "Hypermetropia corrected by using a convex lens"
           ],
           "correct": 1,
-          "explanation": "Difficulty reading distant objects (blackboard) is myopia, corrected with a concave (diverging) lens."
+          "explanation": "Difficulty reading distant objects (blackboard) is myopia, corrected with a concave (diverging) lens.",
+          "answer": 1
         },
         {
           "id": "p1_h_30",
@@ -458,7 +483,8 @@
             "Highest for yellow light at middle of spectrum"
           ],
           "correct": 1,
-          "explanation": "In glass, shorter wavelengths (violet) experience a higher refractive index and bend more than red."
+          "explanation": "In glass, shorter wavelengths (violet) experience a higher refractive index and bend more than red.",
+          "answer": 1
         },
         {
           "id": "p1_l_21",
@@ -475,7 +501,8 @@
             "Lateral displacement stays strictly unchanged"
           ],
           "correct": 0,
-          "explanation": "Lateral displacement d increases with slab thickness t, angle of incidence i, and refractive index n."
+          "explanation": "Lateral displacement d increases with slab thickness t, angle of incidence i, and refractive index n.",
+          "answer": 0
         },
         {
           "id": "p1_l_15",
@@ -492,7 +519,8 @@
             "A is false statement while R is true statement"
           ],
           "correct": 0,
-          "explanation": "At normal incidence i = 0°, so sin r = (sin 0°)/n = 0 => r = 0° (no bending)."
+          "explanation": "At normal incidence i = 0°, so sin r = (sin 0°)/n = 0 => r = 0° (no bending).",
+          "answer": 0
         },
         {
           "id": "p1_l_19",
@@ -509,7 +537,8 @@
             "Focal length of convex and height above axis"
           ],
           "correct": 0,
-          "explanation": "Object is placed on the left (u < 0), and concave mirror's focus lies on the left (f < 0)."
+          "explanation": "Object is placed on the left (u < 0), and concave mirror's focus lies on the left (f < 0).",
+          "answer": 0
         },
         {
           "id": "p1_l_25",
@@ -526,7 +555,8 @@
             "Rear-view mirror widening highway traffic view"
           ],
           "correct": 2,
-          "explanation": "Large concave mirrors converge parallel solar rays at the principal focus to produce intense heat."
+          "explanation": "Large concave mirrors converge parallel solar rays at the principal focus to produce intense heat.",
+          "answer": 2
         },
         {
           "id": "p1_h_26",
@@ -543,7 +573,8 @@
             "Deep violet because short waves scatter more"
           ],
           "correct": 0,
-          "explanation": "Large particles scatter all visible wavelengths almost equally, making clouds appear white."
+          "explanation": "Large particles scatter all visible wavelengths almost equally, making clouds appear white.",
+          "answer": 0
         },
         {
           "id": "p1_h_18",
@@ -560,7 +591,8 @@
             "Optic nerve bundle exiting back of the eye"
           ],
           "correct": 1,
-          "explanation": "The iris regulates pupil diameter to control the amount of light entering the eye."
+          "explanation": "The iris regulates pupil diameter to control the amount of light entering the eye.",
+          "answer": 1
         },
         {
           "id": "p1_h_01",
@@ -577,7 +609,8 @@
             "Inside the pupil opening before entering lens"
           ],
           "correct": 1,
-          "explanation": "In myopia, excessive converging power or eyeball elongation focuses distant rays in front of the retina."
+          "explanation": "In myopia, excessive converging power or eyeball elongation focuses distant rays in front of the retina.",
+          "answer": 1
         },
         {
           "id": "p1_l_02",
@@ -594,7 +627,8 @@
             "Virtual, erect and doubled in size behind wall"
           ],
           "correct": 2,
-          "explanation": "At C (u = -2f), the concave mirror forms a real, inverted, same-size image directly at C."
+          "explanation": "At C (u = -2f), the concave mirror forms a real, inverted, same-size image directly at C.",
+          "answer": 2
         },
         {
           "id": "p1_h_08",
@@ -611,7 +645,8 @@
             "Dispersion separating red light toward horizon"
           ],
           "correct": 2,
-          "explanation": "Atmospheric refraction bends sunlight toward the denser lower layers, making the Sun appear slightly above the horizon."
+          "explanation": "Atmospheric refraction bends sunlight toward the denser lower layers, making the Sun appear slightly above the horizon.",
+          "answer": 2
         },
         {
           "id": "p1_h_05",
@@ -628,7 +663,8 @@
             "Glass visors absorb all short visible waves"
           ],
           "correct": 1,
-          "explanation": "Tiny air molecules scatter shorter blue wavelengths toward us; without an atmosphere in space, no scattering occurs."
+          "explanation": "Tiny air molecules scatter shorter blue wavelengths toward us; without an atmosphere in space, no scattering occurs.",
+          "answer": 1
         },
         {
           "id": "p1_l_10",
@@ -645,7 +681,8 @@
             "28° because refraction permanently bends the ray"
           ],
           "correct": 2,
-          "explanation": "For a rectangular slab with parallel opposite faces, angle of emergence e equals angle of incidence i (45°)."
+          "explanation": "For a rectangular slab with parallel opposite faces, angle of emergence e equals angle of incidence i (45°).",
+          "answer": 2
         },
         {
           "id": "p1_l_03",
@@ -662,7 +699,8 @@
             "Fastest in medium B and slowest in medium C"
           ],
           "correct": 3,
-          "explanation": "Speed v = c/n. Lower refractive index means higher speed: v_B (n=1.33) > v_A (n=1.50) > v_C (n=1.60)."
+          "explanation": "Speed v = c/n. Lower refractive index means higher speed: v_B (n=1.33) > v_A (n=1.50) > v_C (n=1.60).",
+          "answer": 3
         },
         {
           "id": "p1_l_12",
@@ -679,7 +717,8 @@
             "Dioptre defined as reciprocal of metre (m^-1)"
           ],
           "correct": 3,
-          "explanation": "Power P = 1/f(m) is measured in dioptre (D), where 1 D = 1 m^-1."
+          "explanation": "Power P = 1/f(m) is measured in dioptre (D), where 1 D = 1 m^-1.",
+          "answer": 3
         },
         {
           "id": "p1_h_10",
@@ -696,7 +735,8 @@
             "Both A and R are true but R fails to explain A"
           ],
           "correct": 0,
-          "explanation": "Because red has the longest visible wavelength, it suffers minimal scattering by fog or smoke and stays visible from afar."
+          "explanation": "Because red has the longest visible wavelength, it suffers minimal scattering by fog or smoke and stays visible from afar.",
+          "answer": 0
         },
         {
           "id": "p1_l_18",
@@ -713,7 +753,8 @@
             "Convex lens held strictly beyond twice focus"
           ],
           "correct": 0,
-          "explanation": "When an object lies between P and F of a concave mirror, it forms a virtual, erect, and magnified image."
+          "explanation": "When an object lies between P and F of a concave mirror, it forms a virtual, erect, and magnified image.",
+          "answer": 0
         },
         {
           "id": "p1_l_27",
@@ -730,7 +771,8 @@
             "Cylindrical mirror aligned along side door"
           ],
           "correct": 0,
-          "explanation": "Outwardly curved convex mirrors always form erect, diminished images and cover a much wider field of view."
+          "explanation": "Outwardly curved convex mirrors always form erect, diminished images and cover a much wider field of view.",
+          "answer": 0
         },
         {
           "id": "p1_h_25",
@@ -747,7 +789,8 @@
             "Dispersion forces red light upward into apex"
           ],
           "correct": 2,
-          "explanation": "The two refracting surfaces are inclined to each other, causing both refractions to bend rays toward the thicker base."
+          "explanation": "The two refracting surfaces are inclined to each other, causing both refractions to bend rays toward the thicker base.",
+          "answer": 2
         },
         {
           "id": "p1_h_23",
@@ -764,7 +807,8 @@
             "Light rays stay parallel and miss the retina"
           ],
           "correct": 0,
-          "explanation": "Insufficient converging power or a shortened eyeball focuses nearby rays behind the retina."
+          "explanation": "Insufficient converging power or a shortened eyeball focuses nearby rays behind the retina.",
+          "answer": 0
         },
         {
           "id": "p1_l_28",
@@ -781,7 +825,8 @@
             "Exactly at optical centre O inside the lens"
           ],
           "correct": 2,
-          "explanation": "Parallel rays from an object at infinity converge sharply at the principal focus F2."
+          "explanation": "Parallel rays from an object at infinity converge sharply at the principal focus F2.",
+          "answer": 2
         },
         {
           "id": "p1_l_17",
@@ -798,7 +843,8 @@
             "Medium Y must reverse frequency of light wave"
           ],
           "correct": 2,
-          "explanation": "Zero bending at oblique incidence means no speed change, so n_X = n_Y."
+          "explanation": "Zero bending at oblique incidence means no speed change, so n_X = n_Y.",
+          "answer": 2
         },
         {
           "id": "p1_h_13",
@@ -815,7 +861,8 @@
             "High lens curvature or elongated eyeball size"
           ],
           "correct": 3,
-          "explanation": "Excessive curvature of the eye lens or elongation of the eyeball focuses distant light in front of the retina."
+          "explanation": "Excessive curvature of the eye lens or elongation of the eyeball focuses distant light in front of the retina.",
+          "answer": 3
         },
         {
           "id": "p1_h_06",
@@ -832,7 +879,8 @@
             "Reflection, scattering, refraction, absorption"
           ],
           "correct": 2,
-          "explanation": "Sunlight refracts and disperses on entry, undergoes internal reflection at the back, and refracts again on exiting."
+          "explanation": "Sunlight refracts and disperses on entry, undergoes internal reflection at the back, and refracts again on exiting.",
+          "answer": 2
         },
         {
           "id": "p1_h_27",
@@ -849,7 +897,8 @@
             "About 8 minutes combining sunrise and sunset"
           ],
           "correct": 0,
-          "explanation": "Advance sunrise (~2 min) + delayed sunset (~2 min) lengthens the apparent day by about 4 minutes."
+          "explanation": "Advance sunrise (~2 min) + delayed sunset (~2 min) lengthens the apparent day by about 4 minutes.",
+          "answer": 0
         },
         {
           "id": "p1_h_14",
@@ -866,7 +915,8 @@
             "From 25 cm near point right up to infinity"
           ],
           "correct": 3,
-          "explanation": "A normal healthy human eye sees clearly from 25 cm (least distance of distinct vision) to infinity."
+          "explanation": "A normal healthy human eye sees clearly from 25 cm (least distance of distinct vision) to infinity.",
+          "answer": 3
         },
         {
           "id": "p1_l_13",
@@ -883,7 +933,8 @@
             "Through the center of curvature at right angle"
           ],
           "correct": 0,
-          "explanation": "Any ray passing through the optical centre of a thin lens emerges without deviation."
+          "explanation": "Any ray passing through the optical centre of a thin lens emerges without deviation.",
+          "answer": 0
         },
         {
           "id": "p1_h_28",
@@ -900,7 +951,8 @@
             "A is true statement while R is false statement"
           ],
           "correct": 0,
-          "explanation": "Glass has slightly different refractive indices for different wavelengths, separating them rather than creating colours."
+          "explanation": "Glass has slightly different refractive indices for different wavelengths, separating them rather than creating colours.",
+          "answer": 0
         },
         {
           "id": "p1_h_29",
@@ -917,7 +969,8 @@
             "Ability to adjust focal length for clear sight"
           ],
           "correct": 3,
-          "explanation": "Accommodation is the eye lens's ability to adjust its focal length via ciliary muscles."
+          "explanation": "Accommodation is the eye lens's ability to adjust its focal length via ciliary muscles.",
+          "answer": 3
         },
         {
           "id": "p1_h_20",
@@ -934,7 +987,8 @@
             "Virtual and erect image decoded by the brain"
           ],
           "correct": 1,
-          "explanation": "The eye lens forms a real, inverted image on the retina; the brain interprets it upright."
+          "explanation": "The eye lens forms a real, inverted image on the retina; the brain interprets it upright.",
+          "answer": 1
         },
         {
           "id": "p1_l_08",
@@ -951,7 +1005,8 @@
             "Reflects down through the pole at right angle"
           ],
           "correct": 0,
-          "explanation": "A ray aimed toward the principal focus of a convex mirror reflects parallel to the principal axis."
+          "explanation": "A ray aimed toward the principal focus of a convex mirror reflects parallel to the principal axis.",
+          "answer": 0
         },
         {
           "id": "p1_h_03",
@@ -968,7 +1023,8 @@
             "Yellow deviates most due to peak sensitivity"
           ],
           "correct": 1,
-          "explanation": "Violet light has the shortest wavelength, moves slowest inside glass, and suffers the maximum deviation."
+          "explanation": "Violet light has the shortest wavelength, moves slowest inside glass, and suffers the maximum deviation.",
+          "answer": 1
         },
         {
           "id": "p1_l_04",
@@ -985,7 +1041,8 @@
             "Focal length halves because water is denser now"
           ],
           "correct": 1,
-          "explanation": "Mirror focal length depends only on its radius of curvature (f = R/2), not on the surrounding medium."
+          "explanation": "Mirror focal length depends only on its radius of curvature (f = R/2), not on the surrounding medium.",
+          "answer": 1
         },
         {
           "id": "p1_l_23",
@@ -1002,7 +1059,8 @@
             "No image appears because rays get blocked"
           ],
           "correct": 1,
-          "explanation": "The uncovered half still refracts rays from every point of the tree, forming a complete but dimmer image."
+          "explanation": "The uncovered half still refracts rays from every point of the tree, forming a complete but dimmer image.",
+          "answer": 1
         },
         {
           "id": "p1_h_04",
@@ -1019,7 +1077,8 @@
             "Ciliary muscles contract so lens grows thicker"
           ],
           "correct": 3,
-          "explanation": "To focus nearby objects, ciliary muscles contract, increasing lens curvature and decreasing focal length."
+          "explanation": "To focus nearby objects, ciliary muscles contract, increasing lens curvature and decreasing focal length.",
+          "answer": 3
         },
         {
           "id": "p1_l_11",
@@ -1036,7 +1095,8 @@
             "20 cm behind the mirror on the opposite side"
           ],
           "correct": 0,
-          "explanation": "Real image => m = -3 = -v/u. With u = -10 cm, v = -30 cm (30 cm in front of the mirror)."
+          "explanation": "Real image => m = -3 = -v/u. With u = -10 cm, v = -30 cm (30 cm in front of the mirror).",
+          "answer": 0
         }
       ],
       "backup_questions": []
@@ -1067,7 +1127,8 @@
             "Vasectomy performed via tiny scrotal incision"
           ],
           "correct": 3,
-          "explanation": "Vasectomy cuts/ties a small part of the vas deferens to block sperm transport."
+          "explanation": "Vasectomy cuts/ties a small part of the vas deferens to block sperm transport.",
+          "answer": 3
         },
         {
           "id": "p2_r_02",
@@ -1084,7 +1145,8 @@
             "Cut fallopian tubes surgically inside pelvis"
           ],
           "correct": 0,
-          "explanation": "Hormone-releasing IUDs make the uterus unsuitable for implantation and the cervix hostile to sperms."
+          "explanation": "Hormone-releasing IUDs make the uterus unsuitable for implantation and the cervix hostile to sperms.",
+          "answer": 0
         },
         {
           "id": "p2_r_16",
@@ -1101,7 +1163,8 @@
             "Year 1991 with economic liberalisation rules"
           ],
           "correct": 0,
-          "explanation": "MTP was legalised in India in 1971 (and later amended in 2017/2021) with strict conditions."
+          "explanation": "MTP was legalised in India in 1971 (and later amended in 2017/2021) with strict conditions.",
+          "answer": 0
         },
         {
           "id": "p2_m_11",
@@ -1118,7 +1181,8 @@
             "Vitamin C accelerating iron oxide absorption"
           ],
           "correct": 1,
-          "explanation": "LAB improves curd's nutritional quality by increasing Vitamin B12."
+          "explanation": "LAB improves curd's nutritional quality by increasing Vitamin B12.",
+          "answer": 1
         },
         {
           "id": "p2_r_21",
@@ -1135,7 +1199,8 @@
             "Young children aged between 5 to 12 years"
           ],
           "correct": 2,
-          "explanation": "NCERT highlights that STI incidence is very high among persons in the 15–24 years age group."
+          "explanation": "NCERT highlights that STI incidence is very high among persons in the 15–24 years age group.",
+          "answer": 2
         },
         {
           "id": "p2_r_19",
@@ -1152,7 +1217,8 @@
             "Amniocentesis testing amniotic fluid cells"
           ],
           "correct": 3,
-          "explanation": "Amniocentesis analyses chromosomes of foetal cells in amniotic fluid to detect genetic disorders."
+          "explanation": "Amniocentesis analyses chromosomes of foetal cells in amniotic fluid to detect genetic disorders.",
+          "answer": 3
         },
         {
           "id": "p2_r_08",
@@ -1169,7 +1235,8 @@
             "AI placing donor semen into cervical passage"
           ],
           "correct": 2,
-          "explanation": "ICSI (Intra Cytoplasmic Sperm Injection) directly injects a sperm into the ovum."
+          "explanation": "ICSI (Intra Cytoplasmic Sperm Injection) directly injects a sperm into the ovum.",
+          "answer": 2
         },
         {
           "id": "p2_m_06",
@@ -1186,7 +1253,8 @@
             "Acetobacter aceti producing pure acetic acid"
           ],
           "correct": 0,
-          "explanation": "Citric acid is commercially produced by the fungus Aspergillus niger (note the question tests exact organism recall)."
+          "explanation": "Citric acid is commercially produced by the fungus Aspergillus niger (note the question tests exact organism recall).",
+          "answer": 0
         },
         {
           "id": "p2_m_13",
@@ -1203,7 +1271,8 @@
             "Burned inside furnaces to remove heavy metals"
           ],
           "correct": 2,
-          "explanation": "A small portion of activated sludge is returned to the aeration tank as inoculum; the bulk goes to anaerobic digesters."
+          "explanation": "A small portion of activated sludge is returned to the aeration tank as inoculum; the bulk goes to anaerobic digesters.",
+          "answer": 2
         },
         {
           "id": "p2_m_03",
@@ -1220,7 +1289,8 @@
             "Pectinase derived from Aspergillus fungal mats"
           ],
           "correct": 2,
-          "explanation": "Streptokinase from Streptococcus dissolves blood clots inside vessels of heart-attack patients."
+          "explanation": "Streptokinase from Streptococcus dissolves blood clots inside vessels of heart-attack patients.",
+          "answer": 2
         },
         {
           "id": "p2_m_10",
@@ -1237,7 +1307,8 @@
             "Broad-spectrum toxins harming birds and mammals"
           ],
           "correct": 1,
-          "explanation": "Baculoviruses (genus Nucleopolyhedrovirus) are narrow-spectrum, species-specific, and safe for non-target organisms."
+          "explanation": "Baculoviruses (genus Nucleopolyhedrovirus) are narrow-spectrum, species-specific, and safe for non-target organisms.",
+          "answer": 1
         },
         {
           "id": "p2_m_05",
@@ -1254,7 +1325,8 @@
             "Severe organic pollution and low dissolved O2"
           ],
           "correct": 3,
-          "explanation": "High BOD means heavy organic matter requiring large amounts of dissolved oxygen for microbial decomposition."
+          "explanation": "High BOD means heavy organic matter requiring large amounts of dissolved oxygen for microbial decomposition.",
+          "answer": 3
         },
         {
           "id": "p2_r_12",
@@ -1271,7 +1343,8 @@
             "Complete interval lasting until next pregnancy"
           ],
           "correct": 2,
-          "explanation": "Intense breastfeeding suppresses ovulation for up to a maximum of 6 months following parturition."
+          "explanation": "Intense breastfeeding suppresses ovulation for up to a maximum of 6 months following parturition.",
+          "answer": 2
         },
         {
           "id": "p2_m_01",
@@ -1288,7 +1361,8 @@
             "Monascus purpureus yeast used commercially now"
           ],
           "correct": 3,
-          "explanation": "Statins are produced by the yeast Monascus purpureus and competitively inhibit cholesterol synthesis enzymes."
+          "explanation": "Statins are produced by the yeast Monascus purpureus and competitively inhibit cholesterol synthesis enzymes.",
+          "answer": 3
         },
         {
           "id": "p2_m_02",
@@ -1305,7 +1379,8 @@
             "Trichoderma polysporum belonging to fungi group"
           ],
           "correct": 3,
-          "explanation": "Cyclosporin A is produced by the fungus Trichoderma polysporum."
+          "explanation": "Cyclosporin A is produced by the fungus Trichoderma polysporum.",
+          "answer": 3
         },
         {
           "id": "p2_r_23",
@@ -1322,7 +1397,8 @@
             "Periodic abstinence skipping fertile window"
           ],
           "correct": 1,
-          "explanation": "Artificial Insemination (AI) / Intra-Uterine Insemination (IUI) overcomes low sperm counts or inability to inseminate."
+          "explanation": "Artificial Insemination (AI) / Intra-Uterine Insemination (IUI) overcomes low sperm counts or inability to inseminate.",
+          "answer": 1
         },
         {
           "id": "p2_m_28",
@@ -1339,7 +1415,8 @@
             "N2 trapped inside flour gluten while kneading"
           ],
           "correct": 0,
-          "explanation": "Fermentation by bacteria releases CO2 gas, creating the spongy, puffed-up texture."
+          "explanation": "Fermentation by bacteria releases CO2 gas, creating the spongy, puffed-up texture.",
+          "answer": 0
         },
         {
           "id": "p2_m_17",
@@ -1356,7 +1433,8 @@
             "Cyanobacteria such as Anabaena and Nostoc sp."
           ],
           "correct": 3,
-          "explanation": "Cyanobacteria (Anabaena, Nostoc, Oscillatoria) are vital biofertilizers in paddy fields."
+          "explanation": "Cyanobacteria (Anabaena, Nostoc, Oscillatoria) are vital biofertilizers in paddy fields.",
+          "answer": 3
         },
         {
           "id": "p2_r_29",
@@ -1373,7 +1451,8 @@
             "Complete disappearance of all viral epidemics"
           ],
           "correct": 2,
-          "explanation": "Improved health facilities lowered death rate, MMR, and IMR, accelerating population growth."
+          "explanation": "Improved health facilities lowered death rate, MMR, and IMR, accelerating population growth.",
+          "answer": 2
         },
         {
           "id": "p2_m_07",
@@ -1390,7 +1469,8 @@
             "Genus Penicillium secreting beta-lactam drug"
           ],
           "correct": 0,
-          "explanation": "Members of the genus Glomus form endomycorrhiza aiding phosphorus uptake and pathogen resistance."
+          "explanation": "Members of the genus Glomus form endomycorrhiza aiding phosphorus uptake and pathogen resistance.",
+          "answer": 0
         },
         {
           "id": "p2_r_27",
@@ -1407,7 +1487,8 @@
             "Non-medicated cotton threads inside pelvis"
           ],
           "correct": 2,
-          "explanation": "Subdermal implants use progestogens alone or combined with estrogen, offering long-term contraception."
+          "explanation": "Subdermal implants use progestogens alone or combined with estrogen, offering long-term contraception.",
+          "answer": 2
         },
         {
           "id": "p2_r_20",
@@ -1424,7 +1505,8 @@
             "Hysterectomy removing entire muscular uterus"
           ],
           "correct": 2,
-          "explanation": "Tubectomy removes or ties a small part of the fallopian tube via abdomen or vagina."
+          "explanation": "Tubectomy removes or ties a small part of the fallopian tube via abdomen or vagina.",
+          "answer": 2
         },
         {
           "id": "p2_m_12",
@@ -1441,7 +1523,8 @@
             "Brandy and rum boiled for vapour condensation"
           ],
           "correct": 2,
-          "explanation": "Wine and beer are undistilled; whisky, brandy, and rum are produced via distillation."
+          "explanation": "Wine and beer are undistilled; whisky, brandy, and rum are produced via distillation.",
+          "answer": 2
         },
         {
           "id": "p2_r_06",
@@ -1458,7 +1541,8 @@
             "GIFT providing gamete transfer into tube site"
           ],
           "correct": 3,
-          "explanation": "GIFT (Gamete Intra Fallopian Transfer) transfers an ovum collected from a donor into the fallopian tube of another female."
+          "explanation": "GIFT (Gamete Intra Fallopian Transfer) transfers an ovum collected from a donor into the fallopian tube of another female.",
+          "answer": 3
         },
         {
           "id": "p2_m_18",
@@ -1475,7 +1559,8 @@
             "Sequential filtration followed by sedimentation"
           ],
           "correct": 3,
-          "explanation": "Primary treatment is physical: sequential filtration removes floating debris; sedimentation removes grit."
+          "explanation": "Primary treatment is physical: sequential filtration removes floating debris; sedimentation removes grit.",
+          "answer": 3
         },
         {
           "id": "p2_m_23",
@@ -1492,7 +1577,8 @@
             "AIIMS and ICMR testing microbial cultures"
           ],
           "correct": 2,
-          "explanation": "Indian Agricultural Research Institute (IARI) and Khadi and Village Industries Commission (KVIC) pioneered biogas tech."
+          "explanation": "Indian Agricultural Research Institute (IARI) and Khadi and Village Industries Commission (KVIC) pioneered biogas tech.",
+          "answer": 2
         },
         {
           "id": "p2_m_21",
@@ -1509,7 +1595,8 @@
             "Lipase hydrolysing stubborn lipid grease marks"
           ],
           "correct": 3,
-          "explanation": "Lipases break down fats/oils and are widely used in laundry detergents."
+          "explanation": "Lipases break down fats/oils and are widely used in laundry detergents.",
+          "answer": 3
         },
         {
           "id": "p2_r_17",
@@ -1526,7 +1613,8 @@
             "Within 30 days using oral antibiotic therapy"
           ],
           "correct": 1,
-          "explanation": "Progestogens, progestogen-estrogen combinations, or IUDs within 72 hours of coitus act as emergency contraceptives."
+          "explanation": "Progestogens, progestogen-estrogen combinations, or IUDs within 72 hours of coitus act as emergency contraceptives.",
+          "answer": 1
         },
         {
           "id": "p2_m_29",
@@ -1543,7 +1631,8 @@
             "To introduce chemical pesticides for fishing"
           ],
           "correct": 1,
-          "explanation": "These plans construct large numbers of STPs so only treated sewage is discharged into major rivers."
+          "explanation": "These plans construct large numbers of STPs so only treated sewage is discharged into major rivers.",
+          "answer": 1
         },
         {
           "id": "p2_r_05",
@@ -1560,7 +1649,8 @@
             "Final month spanning 36 to 40 weeks growth"
           ],
           "correct": 0,
-          "explanation": "MTPs are considered relatively safe during the first trimester (up to 12 weeks of pregnancy)."
+          "explanation": "MTPs are considered relatively safe during the first trimester (up to 12 weeks of pregnancy).",
+          "answer": 0
         },
         {
           "id": "p2_r_30",
@@ -1577,7 +1667,8 @@
             "Usage combined with tubectomy surgical clip"
           ],
           "correct": 1,
-          "explanation": "Because it relies on precise timing and ignores pre-ejaculatory fluid, withdrawal carries a high failure rate."
+          "explanation": "Because it relies on precise timing and ignores pre-ejaculatory fluid, withdrawal carries a high failure rate.",
+          "answer": 1
         },
         {
           "id": "p2_m_22",
@@ -1594,7 +1685,8 @@
             "An anaerobic bacterium forming large gas holes"
           ],
           "correct": 1,
-          "explanation": "Roquefort cheese is ripened by growing a specific fungus (Penicillium roqueforti) inside it."
+          "explanation": "Roquefort cheese is ripened by growing a specific fungus (Penicillium roqueforti) inside it.",
+          "answer": 1
         },
         {
           "id": "p2_m_19",
@@ -1611,7 +1703,8 @@
             "Acetobacter aceti releasing strong vinegar"
           ],
           "correct": 2,
-          "explanation": "Bt (Bacillus thuringiensis) spores are eaten by larvae; the toxin activates in alkaline gut and kills caterpillars."
+          "explanation": "Bt (Bacillus thuringiensis) spores are eaten by larvae; the toxin activates in alkaline gut and kills caterpillars.",
+          "answer": 2
         },
         {
           "id": "p2_r_10",
@@ -1628,7 +1721,8 @@
             "Days 10 to 17 when ovulation is most expected"
           ],
           "correct": 3,
-          "explanation": "Days 10–17 constitute the fertile period because ovulation is expected around day 14."
+          "explanation": "Days 10–17 constitute the fertile period because ovulation is expected around day 14.",
+          "answer": 3
         },
         {
           "id": "p2_r_22",
@@ -1645,7 +1739,8 @@
             "Strong hormonal mood swings occur every week"
           ],
           "correct": 2,
-          "explanation": "Surgical methods are highly effective, but their reversibility is very poor."
+          "explanation": "Surgical methods are highly effective, but their reversibility is very poor.",
+          "answer": 2
         },
         {
           "id": "p2_r_14",
@@ -1662,7 +1757,8 @@
             "Into ovarian stroma directly via GIFT method"
           ],
           "correct": 0,
-          "explanation": "Embryos with more than 8 blastomeres are transferred into the uterus (IUT — Intra Uterine Transfer)."
+          "explanation": "Embryos with more than 8 blastomeres are transferred into the uterus (IUT — Intra Uterine Transfer).",
+          "answer": 0
         },
         {
           "id": "p2_m_16",
@@ -1679,7 +1775,8 @@
             "Trichoderma polysporum producing citric acid"
           ],
           "correct": 0,
-          "explanation": "Alexander Fleming discovered penicillin produced by the mould Penicillium notatum."
+          "explanation": "Alexander Fleming discovered penicillin produced by the mould Penicillium notatum.",
+          "answer": 0
         },
         {
           "id": "p2_r_24",
@@ -1696,7 +1793,8 @@
             "A is true statement while R is false statement"
           ],
           "correct": 0,
-          "explanation": "Reproductive and Child Health Care (RCH) programmes spread awareness and support to build a reproductively healthy society."
+          "explanation": "Reproductive and Child Health Care (RCH) programmes spread awareness and support to build a reproductively healthy society.",
+          "answer": 0
         },
         {
           "id": "p2_r_25",
@@ -1713,7 +1811,8 @@
             "Lippes loop inert plastic intrauterine unit"
           ],
           "correct": 3,
-          "explanation": "Lippes loop is a non-medicated IUD that increases phagocytosis of sperms inside the uterus."
+          "explanation": "Lippes loop is a non-medicated IUD that increases phagocytosis of sperms inside the uterus.",
+          "answer": 3
         },
         {
           "id": "p2_m_20",
@@ -1730,7 +1829,8 @@
             "Inside rumen of cattle digesting cellulose fibre"
           ],
           "correct": 3,
-          "explanation": "Methanogens live anaerobically in cattle rumen, helping break down cellulose and ending up in dung."
+          "explanation": "Methanogens live anaerobically in cattle rumen, helping break down cellulose and ending up in dung.",
+          "answer": 3
         },
         {
           "id": "p2_m_14",
@@ -1747,7 +1847,8 @@
             "Rhizobium and Frankia inside cortical nodules"
           ],
           "correct": 0,
-          "explanation": "Azospirillum and Azotobacter fix atmospheric nitrogen while living freely in soil."
+          "explanation": "Azospirillum and Azotobacter fix atmospheric nitrogen while living freely in soil.",
+          "answer": 0
         },
         {
           "id": "p2_r_01",
@@ -1764,7 +1865,8 @@
             "Saheli non-steroidal weekly oral tablet pill"
           ],
           "correct": 1,
-          "explanation": "Copper-releasing IUDs (CuT, Cu7, Multiload 375) release Cu ions suppressing sperm motility and fertilizing capacity."
+          "explanation": "Copper-releasing IUDs (CuT, Cu7, Multiload 375) release Cu ions suppressing sperm motility and fertilizing capacity.",
+          "answer": 1
         },
         {
           "id": "p2_r_28",
@@ -1781,7 +1883,8 @@
             "Swachh Bharat Abhiyan promoting clean cities"
           ],
           "correct": 1,
-          "explanation": "The 'Hum Do Humare Do' campaign encouraged couples to have two children."
+          "explanation": "The 'Hum Do Humare Do' campaign encouraged couples to have two children.",
+          "answer": 1
         },
         {
           "id": "p2_r_18",
@@ -1798,7 +1901,8 @@
             "All India Institute of Medical Sciences Delhi"
           ],
           "correct": 0,
-          "explanation": "Saheli was developed by scientists at CDRI (Central Drug Research Institute), Lucknow."
+          "explanation": "Saheli was developed by scientists at CDRI (Central Drug Research Institute), Lucknow.",
+          "answer": 0
         },
         {
           "id": "p2_m_09",
@@ -1815,7 +1919,8 @@
             "N2 trapped by Rhizobium root nodule bacteria"
           ],
           "correct": 1,
-          "explanation": "Large CO2 pockets are generated by the bacterium Propionibacterium sharmanii."
+          "explanation": "Large CO2 pockets are generated by the bacterium Propionibacterium sharmanii.",
+          "answer": 1
         },
         {
           "id": "p2_r_04",
@@ -1832,7 +1937,8 @@
             "High-estrogen daily pill injected every month"
           ],
           "correct": 1,
-          "explanation": "Saheli (developed at CDRI, Lucknow) is a non-steroidal 'once-a-week' pill with high contraceptive value and few side effects."
+          "explanation": "Saheli (developed at CDRI, Lucknow) is a non-steroidal 'once-a-week' pill with high contraceptive value and few side effects.",
+          "answer": 1
         },
         {
           "id": "p2_m_26",
@@ -1849,7 +1955,8 @@
             "Compressed methane piped to nearby kitchens"
           ],
           "correct": 1,
-          "explanation": "After primary settling, the supernatant liquid is called effluent and flows into aeration tanks."
+          "explanation": "After primary settling, the supernatant liquid is called effluent and flows into aeration tanks.",
+          "answer": 1
         },
         {
           "id": "p2_m_25",
@@ -1866,7 +1973,8 @@
             "Honeybees collecting nectar from fruit trees"
           ],
           "correct": 2,
-          "explanation": "Ladybird beetles eliminate aphids, whereas dragonflies control mosquitoes."
+          "explanation": "Ladybird beetles eliminate aphids, whereas dragonflies control mosquitoes.",
+          "answer": 2
         },
         {
           "id": "p2_m_15",
@@ -1883,7 +1991,8 @@
             "Both A and R are true but R fails to explain A"
           ],
           "correct": 0,
-          "explanation": "Commercial bottled juices are clarified using pectinase and protease enzymes."
+          "explanation": "Commercial bottled juices are clarified using pectinase and protease enzymes.",
+          "answer": 0
         },
         {
           "id": "p2_m_30",
@@ -1900,7 +2009,8 @@
             "Lactobacillus converting lactose into lactic"
           ],
           "correct": 1,
-          "explanation": "Clostridium butylicum is the industrial source of butyric acid."
+          "explanation": "Clostridium butylicum is the industrial source of butyric acid.",
+          "answer": 1
         },
         {
           "id": "p2_m_27",
@@ -1917,7 +2027,8 @@
             "Trichoderma species living inside root zones"
           ],
           "correct": 3,
-          "explanation": "Trichoderma species are free-living fungi common in root ecosystems controlling many plant pathogens."
+          "explanation": "Trichoderma species are free-living fungi common in root ecosystems controlling many plant pathogens.",
+          "answer": 3
         },
         {
           "id": "p2_r_26",
@@ -1934,7 +2045,8 @@
             "Routine placement of sterile copper devices"
           ],
           "correct": 0,
-          "explanation": "Delayed detection of STIs leads to complications like PID, abortions, stillbirths, ectopic pregnancies, and infertility."
+          "explanation": "Delayed detection of STIs leads to complications like PID, abortions, stillbirths, ectopic pregnancies, and infertility.",
+          "answer": 0
         },
         {
           "id": "p2_r_07",
@@ -1951,7 +2063,8 @@
             "To reduce excessive cost of blood group tests"
           ],
           "correct": 0,
-          "explanation": "Amniocentesis was legally banned to stop misuse for prenatal sex determination and female foeticide."
+          "explanation": "Amniocentesis was legally banned to stop misuse for prenatal sex determination and female foeticide.",
+          "answer": 0
         },
         {
           "id": "p2_r_09",
@@ -1968,7 +2081,8 @@
             "Chlamydiasis, gonorrhoea and genital herpes"
           ],
           "correct": 1,
-          "explanation": "Except for Hepatitis-B, genital herpes, and HIV, other common STIs are curable if detected early."
+          "explanation": "Except for Hepatitis-B, genital herpes, and HIV, other common STIs are curable if detected early.",
+          "answer": 1
         },
         {
           "id": "p2_r_15",
@@ -1985,7 +2099,8 @@
             "A is false statement while R is true statement"
           ],
           "correct": 2,
-          "explanation": "Progestogen or progestogen-estrogen pills prevent ovulation, alter cervical mucus, and inhibit implantation."
+          "explanation": "Progestogen or progestogen-estrogen pills prevent ovulation, alter cervical mucus, and inhibit implantation.",
+          "answer": 2
         },
         {
           "id": "p2_r_13",
@@ -2002,7 +2117,8 @@
             "Reusable rubber diaphragms fitting over cervix"
           ],
           "correct": 0,
-          "explanation": "Condoms prevent fluid contact and thus protect the user from STIs and AIDS."
+          "explanation": "Condoms prevent fluid contact and thus protect the user from STIs and AIDS.",
+          "answer": 0
         },
         {
           "id": "p2_m_08",
@@ -2019,7 +2135,8 @@
             "Carbon monoxide, ozone and dry sulphur dioxide"
           ],
           "correct": 0,
-          "explanation": "Methanogens digest activated sludge anaerobically to release CH4 (predominant), H2S, and CO2."
+          "explanation": "Methanogens digest activated sludge anaerobically to release CH4 (predominant), H2S, and CO2.",
+          "answer": 0
         },
         {
           "id": "p2_m_24",
@@ -2036,7 +2153,8 @@
             "Both A and R are true but R fails to explain A"
           ],
           "correct": 1,
-          "explanation": "A is true, but R is false because statins come from Monascus purpureus, not Clostridium butylicum."
+          "explanation": "A is true, but R is false because statins come from Monascus purpureus, not Clostridium butylicum.",
+          "answer": 1
         },
         {
           "id": "p2_r_03",
@@ -2053,7 +2171,8 @@
             "Unfertilized donor ovum straight into vagina"
           ],
           "correct": 0,
-          "explanation": "ZIFT transfers a zygote or early embryo up to 8 blastomeres into the fallopian tube."
+          "explanation": "ZIFT transfers a zygote or early embryo up to 8 blastomeres into the fallopian tube.",
+          "answer": 0
         },
         {
           "id": "p2_m_04",
@@ -2070,7 +2189,8 @@
             "Aerobic bacteria bound with fungal filaments"
           ],
           "correct": 3,
-          "explanation": "Flocs are masses of aerobic bacteria associated with fungal filaments forming mesh-like structures."
+          "explanation": "Flocs are masses of aerobic bacteria associated with fungal filaments forming mesh-like structures.",
+          "answer": 3
         }
       ],
       "backup_questions": []

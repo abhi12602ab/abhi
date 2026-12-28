@@ -138,7 +138,7 @@ function generateAndSaveDuelReport(runtimeBattleState, frozenRuntimePackage, db)
 
         const selectedIdx = (ans && ans.selected_option !== null && ans.selected_option !== undefined) ? ans.selected_option : null;
         const selectedText = (selectedIdx !== null && q.options && q.options[selectedIdx] !== undefined) ? q.options[selectedIdx] : 'NOT_ANSWERED';
-        const isCorrect = ans ? (ans.is_correct === 1) : (selectedIdx !== null && selectedIdx === q.answer);
+        const isCorrect = ans ? (ans.is_correct === 1) : (selectedIdx !== null && selectedIdx === (typeof q.answer === "number" ? q.answer : q.correct));
 
         let finalStatus = 'UNATTEMPTED';
         if (selectedIdx !== null) {
@@ -189,7 +189,7 @@ function generateAndSaveDuelReport(runtimeBattleState, frozenRuntimePackage, db)
             difficulty: q.difficulty || 'MEDIUM',
             question: q.question,
             selectedText,
-            correctText: q.options ? q.options[q.answer] : '',
+            correctText: q.options ? q.options[typeof q.answer === "number" ? q.answer : q.correct] : '',
             explanation: q.explanation || '',
             sourceTitle,
             sourceRef,
@@ -206,8 +206,8 @@ function generateAndSaveDuelReport(runtimeBattleState, frozenRuntimePackage, db)
           olympiad: q.olympiad || false,
           question: q.question || '',
           options: q.options || [],
-          correct_answer_index: q.answer !== undefined ? q.answer : 0,
-          correct_answer_text: (q.options && q.answer !== undefined) ? q.options[q.answer] : '',
+          correct_answer_index: (typeof q.answer === "number" ? q.answer : (typeof q.correct === "number" ? q.correct : 0)),
+          correct_answer_text: (q.options && q.answer !== undefined) ? q.options[typeof q.answer === "number" ? q.answer : q.correct] : '',
           selected_option_index: selectedIdx,
           selected_option_text: selectedText,
           is_correct: isCorrect,

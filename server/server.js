@@ -1329,7 +1329,8 @@ const server = http.createServer((req, res) => {
         const currentQData = activeList[qNum - 1];
 
         // 3. Authoritative Grading
-        const isCorrect = selectedOption === currentQData.answer;
+        const correctIdx = typeof currentQData.answer === "number" ? currentQData.answer : currentQData.correct;
+        const isCorrect = selectedOption === correctIdx;
         const scoreDelta = isCorrect ? 1.0 : 0.0;
 
         // 4. Atomic Save to SQLite
