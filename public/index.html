@@ -372,8 +372,11 @@
         </div>
 
         <!-- Submit Strip -->
-        <div class="exam-submit-strip">
+        <div class="exam-submit-strip" style="gap:10px; flex-wrap:wrap;">
           <span class="nav-q-indicator" id="navIndicator">Q 1 of 60</span>
+          <button type="button" class="btn-exam secondary" id="replaceQBtn" onclick="requestReplaceQuestion()" style="border-color:#f59e0b; background:#fef3c7; color:#92400e; font-weight:700;" title="Request opponent approval to replace an unfair/out-of-syllabus question with a backup PYQ">
+            🔄 Replace Q (<span id="backupLeftCount">5</span> left)
+          </button>
           <button class="btn-exam submit" id="finishDuelBtn" onclick="submitBattlePaper()">
             🏁 Finish & Submit Paper
           </button>
@@ -805,6 +808,21 @@
     </div>
   </div>
 
-  <script src="app.js?v=18"></script>
+  <!-- === MUTUAL FAIR-PLAY: QUESTION REPLACE CONFIRMATION POPUP === -->
+  <div class="modal-backdrop" id="replaceRequestModal" style="display:none; z-index:99995;">
+    <div class="modal-card" style="text-align:center; padding:26px; max-width:460px;">
+      <div style="font-size:2.2rem;">🔄</div>
+      <div style="font-size:1.18rem; font-weight:900; color:#92400e; margin:6px 0;">REPLACE QUESTION REQUEST</div>
+      <div id="replaceRequestMeta" style="font-size:0.9rem; font-weight:700; color:#1d1d1f; margin-bottom:8px;">Do you agree to replace this question?</div>
+      <div id="replaceRequestPreview" style="font-size:0.82rem; color:#475569; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:10px 12px; margin-bottom:10px; text-align:left; line-height:1.45;"></div>
+      <div id="replaceRequestReason" style="font-size:0.78rem; font-weight:700; color:#b45309; margin-bottom:14px;"></div>
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn-action primary" onclick="respondReplaceQuestion(true)">✅ Yes, Agree &amp; Replace</button>
+        <button type="button" class="btn-secondary-sm" onclick="respondReplaceQuestion(false)" style="color:#b91c1c;">❌ No, Keep Original</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=19"></script>
 </body>
 </html>

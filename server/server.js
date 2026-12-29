@@ -150,8 +150,11 @@ const frozenRuntimePackage = {
   p1_active: [],
   p2_active: [],
   p1_delivery: [],
-  p2_delivery: []
+  p2_delivery: [],
+  p1_backup: [],
+  p2_backup: []
 };
+const pendingReplaceRequests = new Map();
 
 // Persistent in-memory ring buffer for anti-repetition (survives resets, max 3 entries)
 const recentPunishmentRingBuffer = [];
@@ -305,6 +308,17 @@ function runPreFlightAudit() {
 
   frozenRuntimePackage.p1_active = p1Shuffled;
   frozenRuntimePackage.p2_active = p2Shuffled;
+
+  // Freeze shuffled 5+5 backup PYQ pools for fair-play out-of-syllabus replacement
+  const p1Bk = cryptoShuffle(rawBattleData.players.p1.backup_questions || []);
+  const p2Bk = cryptoShuffle(rawBattleData.players.p2.backup_questions || []);
+  p1Bk.forEach(q => { q.question_hash = calculateQuestionHash(q); });
+  p2Bk.forEach(q => { q.question_hash = calculateQuestionHash(q); });
+  frozenRuntimePackage.p1_backup = p1Bk;
+  frozenRuntimePackage.p2_backup = p2Bk;
+  runtimeBattleState.p1.backup_remaining = p1Bk.length;
+  runtimeBattleState.p2.backup_remaining = p2Bk.length;
+  pendingReplaceRequests.clear();
 
   frozenRuntimePackage.p1_delivery = p1Shuffled.map((q, idx) => ({
     question_number: idx + 1,
@@ -1187,6 +1201,170 @@ const server = http.createServer((req, res) => {
 
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ success: true, runtimeBattleState }));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: err.message }));
+      }
+    });
+    return;
+  }
+
+  // === MUTUAL FAIR-PLAY: REPLACE QUESTION WITH BACKUP PYQ (OPPONENT APPROVAL) ===
+  if (pathname === '/api/battle/question/replace-request' && req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => body += chunk);
+    req.on('end', () => {
+      try {
+        const data = JSON.parse(body || '{}');
+        const player = data.player === 'p2' ? 'p2' : 'p1';
+        const other = player === 'p1' ? 'p2' : 'p1';
+        const qNum = parseInt(data.question_number, 10);
+        const reason = String(data.reason || 'Out of syllabus / unfair').slice(0, 100);
+
+        if (runtimeBattleState.state !== 'BATTLE_ACTIVE') {
+          res.writeHead(403, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Replace only available during active battle.' }));
+          return;
+        }
+        const activeList = player === 'p1' ? frozenRuntimePackage.p1_active : frozenRuntimePackage.p2_active;
+        const backupList = player === 'p1' ? frozenRuntimePackage.p1_backup : frozenRuntimePackage.p2_backup;
+        if (!qNum || qNum < 1 || qNum > activeList.length) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Invalid question number.' }));
+          return;
+        }
+        if (!backupList || backupList.length === 0) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'No backup questions remaining (0/5 left).' }));
+          return;
+        }
+        if (pendingReplaceRequests.has(player)) {
+          res.writeHead(409, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Wait for opponent to respond to your previous request.' }));
+          return;
+        }
+        const curQ = activeList[qNum - 1];
+        pendingReplaceRequests.set(player, {
+          from: player,
+          to: other,
+          qNum,
+          reason,
+          old_question_id: curQ.id,
+          requested_at_ms: Date.now()
+        });
+        broadcastSSE('replace_requested', {
+          from: player,
+          from_name: runtimeBattleState[player].name,
+          to: other,
+          question_number: qNum,
+          question_preview: String(curQ.question || '').slice(0, 160),
+          reason,
+          backup_remaining: backupList.length
+        });
+        db.logActivity(runtimeBattleState.battle_id, player, 'QUESTION_REPLACE_REQUESTED', `Q#${qNum}: ${reason}`);
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: true, awaiting_approval_from: other, backup_remaining: backupList.length }));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: err.message }));
+      }
+    });
+    return;
+  }
+
+  if (pathname === '/api/battle/question/replace-respond' && req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => body += chunk);
+    req.on('end', () => {
+      try {
+        const data = JSON.parse(body || '{}');
+        const responder = data.player === 'p2' ? 'p2' : 'p1';
+        const fromPlayer = data.from_player === 'p2' ? 'p2' : (responder === 'p1' ? 'p2' : 'p1');
+        const approve = Boolean(data.approve);
+        const pending = pendingReplaceRequests.get(fromPlayer);
+        if (!pending || pending.to !== responder) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'No pending replace request to respond to.' }));
+          return;
+        }
+        pendingReplaceRequests.delete(fromPlayer);
+
+        if (!approve) {
+          db.logActivity(runtimeBattleState.battle_id, responder, 'QUESTION_REPLACE_DECLINED', `Declined Q#${pending.qNum} for ${fromPlayer}`);
+          broadcastSSE('replace_declined', {
+            from: fromPlayer,
+            to: responder,
+            by_name: runtimeBattleState[responder].name,
+            question_number: pending.qNum
+          });
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: true, replaced: false }));
+          return;
+        }
+
+        const activeList = fromPlayer === 'p1' ? frozenRuntimePackage.p1_active : frozenRuntimePackage.p2_active;
+        const deliveryList = fromPlayer === 'p1' ? frozenRuntimePackage.p1_delivery : frozenRuntimePackage.p2_delivery;
+        const backupList = fromPlayer === 'p1' ? frozenRuntimePackage.p1_backup : frozenRuntimePackage.p2_backup;
+        if (!backupList || backupList.length === 0) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'No backup questions left.' }));
+          return;
+        }
+
+        const newQ = backupList.shift();
+        const qNum = pending.qNum;
+        activeList[qNum - 1] = newQ;
+        const newDelivery = {
+          question_number: qNum,
+          total_questions: activeList.length,
+          id: newQ.id,
+          chapter: newQ.chapter || '',
+          question: newQ.question,
+          options: newQ.options,
+          difficulty: newQ.difficulty,
+          olympiad: newQ.olympiad === true,
+          cbse_year: newQ.cbse_year || '',
+          source_reference: newQ.source_reference || newQ.cbse_year || '',
+          source_title: newQ.source_title || 'CBSE Board PYQ',
+          source_type: newQ.source_type || 'CBSE_PYQ',
+          replaced_from_backup: true
+        };
+        deliveryList[qNum - 1] = newDelivery;
+
+        // Clear any old answer for that slot & recompute authoritative score from SQLite
+        db.deletePlayerAnswer(runtimeBattleState.battle_id, fromPlayer, qNum);
+        const updatedStats = db.getPlayerScore(runtimeBattleState.battle_id, fromPlayer);
+        runtimeBattleState[fromPlayer].score = updatedStats.score;
+        runtimeBattleState[fromPlayer].correct_count = Math.round(updatedStats.score);
+        runtimeBattleState[fromPlayer].answers_count = updatedStats.answersCount;
+        runtimeBattleState[fromPlayer].backup_remaining = backupList.length;
+
+        db.logActivity(runtimeBattleState.battle_id, 'SYSTEM', 'QUESTION_REPLACED_BY_BACKUP', `${fromPlayer} Q#${qNum}: ${pending.old_question_id} -> ${newQ.id} (${backupList.length} left)`);
+
+        broadcastSSE('replace_approved', {
+          from: fromPlayer,
+          to: responder,
+          by_name: runtimeBattleState[responder].name,
+          question_number: qNum,
+          new_question: newDelivery,
+          backup_remaining: backupList.length,
+          score: updatedStats.score,
+          answers_count: updatedStats.answersCount
+        });
+        broadcastSSE('progress_update', {
+          player: fromPlayer,
+          question_number: qNum,
+          score: updatedStats.score,
+          answers_count: updatedStats.answersCount
+        });
+
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          success: true,
+          replaced: true,
+          question_number: qNum,
+          backup_remaining: backupList.length
+        }));
       } catch (err) {
         res.writeHead(500, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ error: err.message }));

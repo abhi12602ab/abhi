@@ -3254,3 +3254,124 @@ document.addEventListener('DOMContentLoaded', () => {
   updateSmartPunishmentVisibility();
   setInterval(updateSmartPunishmentVisibility, 12000);
 });
+
+// =============================================================
+// MUTUAL FAIR-PLAY: REPLACE QUESTION WITH BACKUP PYQ (5/DAY/PLAYER)
+// =============================================================
+let __pendingReplaceFromPlayer = null;
+
+function updateReplaceBtnUI(overrideRemaining = null) {
+  const btn = document.getElementById('replaceQBtn');
+  const cnt = document.getElementById('backupLeftCount');
+  if (!btn || !cnt) return;
+  const rem = overrideRemaining !== null
+    ? overrideRemaining
+    : (currentBattleState && currentBattleState[myRole] && typeof currentBattleState[myRole].backup_remaining === 'number'
+        ? currentBattleState[myRole].backup_remaining
+        : 5);
+  cnt.textContent = String(rem);
+  btn.disabled = rem <= 0;
+  btn.style.opacity = rem <= 0 ? '0.45' : '1';
+  if (rem <= 0) btn.title = 'No backup questions remaining (0/5 left)';
+}
+
+async function requestReplaceQuestion() {
+  if (!currentQuestion) return;
+  const qNum = currentQuestion.question_number;
+  const rem = (currentBattleState?.[myRole]?.backup_remaining ?? 5);
+  if (rem <= 0) {
+    alert('No backup questions remaining (0/5 left)!');
+    return;
+  }
+  const reason = prompt(`Request opponent approval to replace Q#${qNum} with a Backup PYQ.\nReason (optional):`, 'Out of syllabus / unfair');
+  if (reason === null) return;
+  try {
+    const res = await fetch('/api/battle/question/replace-request', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ player: myRole, question_number: qNum, reason: reason || 'Out of syllabus / unfair' })
+    });
+    const d = await res.json();
+    if (!res.ok || !d.success) {
+      alert('⚠️ ' + (d.error || 'Could not send replace request.'));
+      return;
+    }
+    alert(`⏳ Request sent to ${d.awaiting_approval_from === 'p1' ? 'Abhishek' : 'Anjali'}!\nQuestion #${qNum} will only be replaced if your opponent clicks YES.`);
+  } catch (e) {
+    alert('Replace request error: ' + e.message);
+  }
+}
+
+async function respondReplaceQuestion(approve) {
+  const modal = document.getElementById('replaceRequestModal');
+  if (modal) modal.style.display = 'none';
+  if (!__pendingReplaceFromPlayer) return;
+  const fromPlayer = __pendingReplaceFromPlayer;
+  __pendingReplaceFromPlayer = null;
+  try {
+    const res = await fetch('/api/battle/question/replace-respond', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ player: myRole, from_player: fromPlayer, approve })
+    });
+    const d = await res.json();
+    if (!res.ok) alert('⚠️ ' + (d.error || 'Could not send response.'));
+  } catch (e) {
+    alert('Error responding: ' + e.message);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const hookReplace = () => {
+    updateReplaceBtnUI();
+    if (typeof eventSource !== 'undefined' && eventSource && !eventSource.__replaceHooked) {
+      eventSource.__replaceHooked = true;
+      eventSource.addEventListener('replace_requested', (e) => {
+        try {
+          const d = JSON.parse(e.data);
+          if (d.to === myRole) {
+            __pendingReplaceFromPlayer = d.from;
+            const modal = document.getElementById('replaceRequestModal');
+            const meta = document.getElementById('replaceRequestMeta');
+            const prev = document.getElementById('replaceRequestPreview');
+            const rsn = document.getElementById('replaceRequestReason');
+            if (meta) meta.textContent = `${d.from_name} wants to replace Q#${d.question_number} with a Backup PYQ. Do you agree?`;
+            if (prev) prev.textContent = d.question_preview || '';
+            if (rsn) rsn.textContent = `Reason: ${d.reason || 'Out of syllabus / unfair'} • Backups left: ${d.backup_remaining}`;
+            if (modal) modal.style.display = 'flex';
+            if (typeof playDuelSFX === 'function') playDuelSFX('alert');
+          }
+        } catch (_) {}
+      });
+      eventSource.addEventListener('replace_approved', (e) => {
+        try {
+          const d = JSON.parse(e.data);
+          if (currentBattleState && currentBattleState[d.from]) {
+            currentBattleState[d.from].backup_remaining = d.backup_remaining;
+            currentBattleState[d.from].score = d.score;
+            currentBattleState[d.from].answers_count = d.answers_count;
+          }
+          if (d.from === myRole) {
+            delete userAnswersCache[d.question_number];
+            updateReplaceBtnUI(d.backup_remaining);
+            if (d.new_question && currentQuestion && currentQuestion.question_number === d.question_number) {
+              renderQuestion(d.new_question, null);
+            } else {
+              updateExamStatusBar();
+            }
+            alert(`✅ ${d.by_name} agreed! Q#${d.question_number} has been replaced with a fresh Backup PYQ. (${d.backup_remaining} left)`);
+          }
+        } catch (_) {}
+      });
+      eventSource.addEventListener('replace_declined', (e) => {
+        try {
+          const d = JSON.parse(e.data);
+          if (d.from === myRole) {
+            alert(`❌ ${d.by_name} declined your replace request. Keeping original Q#${d.question_number}.`);
+          }
+        } catch (_) {}
+      });
+    }
+  };
+  setInterval(hookReplace, 1200);
+});

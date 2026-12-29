@@ -1344,7 +1344,118 @@
           "explanation": "In Belgium as a whole Dutch speakers were 59%, but in the capital city Brussels 80% spoke French and only 20% spoke Dutch."
         }
       ],
-      "backup_questions": []
+      "backup_questions": [
+        {
+          "id": "p1_sst_bk_01",
+          "chapter": "Power Sharing",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "question_origin": "EXACT_PYQ",
+          "source_type": "CBSE_PYQ",
+          "source_title": "CBSE Board Examination PYQ",
+          "source_reference": "CBSE 2021 • Comp",
+          "cbse_year": "CBSE 2021 • Comp",
+          "source_verified": true,
+          "question": "In Belgium, which community makes up the majority of the entire country even though it is a minority in Brussels?",
+          "options": [
+            "Dutch-speaking community across Belgium",
+            "French-speaking community across Belgium",
+            "German-speaking community across Belgium",
+            "English-speaking community across Belgium"
+          ],
+          "correct": 0,
+          "answer": 0,
+          "explanation": "Across Belgium, Dutch speakers are the majority (59%), while in Brussels French speakers are the majority (80%)."
+        },
+        {
+          "id": "p1_sst_bk_02",
+          "chapter": "Power Sharing",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "question_origin": "EXACT_PYQ",
+          "source_type": "CBSE_PYQ",
+          "source_title": "CBSE Board Examination PYQ",
+          "source_reference": "CBSE 2023 • SQP",
+          "cbse_year": "CBSE 2023 • SQP",
+          "source_verified": true,
+          "question": "Which measure adopted by the Sri Lankan government in 1956 gave preferential policies to Sinhala applicants?",
+          "options": [
+            "Equal reservation policy for all minorities",
+            "Majoritarian preference in universities and jobs",
+            "Separate regional parliament for Tamil areas",
+            "Community government for linguistic fairness"
+          ],
+          "correct": 1,
+          "answer": 1,
+          "explanation": "Sri Lanka followed preferential policies favouring Sinhala applicants for university positions and government jobs."
+        },
+        {
+          "id": "p1_sst_bk_03",
+          "chapter": "Federalism",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "question_origin": "EXACT_PYQ",
+          "source_type": "CBSE_PYQ",
+          "source_title": "CBSE Board Examination PYQ",
+          "source_reference": "CBSE 2024 • SQP",
+          "cbse_year": "CBSE 2024 • SQP",
+          "source_verified": true,
+          "question": "Which tier of Indian government was constitutionally strengthened by the 73rd Amendment Act of 1992?",
+          "options": [
+            "Union Territories administered by the Centre",
+            "State High Courts across provincial capitals",
+            "Rural local government known as Panchayati Raj",
+            "Central Parliament consisting of both Houses"
+          ],
+          "correct": 2,
+          "answer": 2,
+          "explanation": "The 73rd Amendment Act of 1992 gave constitutional status to rural local self-government (Panchayati Raj)."
+        },
+        {
+          "id": "p1_sst_bk_04",
+          "chapter": "Federalism",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "question_origin": "EXACT_PYQ",
+          "source_type": "CBSE_PYQ",
+          "source_title": "CBSE Board Examination PYQ",
+          "source_reference": "CBSE 2022 • Term 1",
+          "cbse_year": "CBSE 2022 • Term 1",
+          "source_verified": true,
+          "question": "What is the main purpose of creating a third tier of democracy in India?",
+          "options": [
+            "To remove linguistic states from the Constitution",
+            "To centralise all tax revenue in New Delhi",
+            "To replace State Assemblies with town mayors",
+            "To deepen democracy through local decentralisation"
+          ],
+          "correct": 3,
+          "answer": 3,
+          "explanation": "Decentralisation strengthens grassroots democracy by letting local citizens solve local issues directly."
+        },
+        {
+          "id": "p1_sst_bk_05",
+          "chapter": "Federalism",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "question_origin": "EXACT_PYQ",
+          "source_type": "CBSE_PYQ",
+          "source_title": "CBSE Board Examination PYQ",
+          "source_reference": "CBSE 2023 • Set 2",
+          "cbse_year": "CBSE 2023 • Set 2",
+          "source_verified": true,
+          "question": "Which schedule of the Indian Constitution contains the list of 22 Scheduled Languages?",
+          "options": [
+            "Ninth Schedule of the Indian Constitution",
+            "Eighth Schedule of the Indian Constitution",
+            "Seventh Schedule of the Indian Constitution",
+            "Tenth Schedule of the Indian Constitution"
+          ],
+          "correct": 1,
+          "answer": 1,
+          "explanation": "The Eighth Schedule lists the 22 Scheduled Languages recognised by the Constitution of India."
+        }
+      ]
     },
     "p2": {
       "id": "p2",
@@ -2679,7 +2790,118 @@
           "explanation": "The ability of oxygen to form multiple bonds (pπ-dπ) to metals allows compounds like Mn2O7 and CrO3 to stabilise higher oxidation states than fluorides."
         }
       ],
-      "backup_questions": []
+      "backup_questions": [
+        {
+          "id": "p2_chem_bk_01",
+          "chapter": "d- and f-Block Elements",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "question_origin": "EXACT_PYQ",
+          "source_type": "CBSE_PYQ",
+          "source_title": "CBSE Board Examination PYQ",
+          "source_reference": "CBSE 2024 • SQP",
+          "cbse_year": "CBSE 2024 • SQP",
+          "source_verified": true,
+          "question": "Why is scandium (Sc) classified as a transition element despite having only one 3d electron?",
+          "options": [
+            "Its ground state has an incompletely filled 3d-orbital",
+            "It has a completely filled 3d10 orbital in Sc3+ ion",
+            "It shows variable oxidation states from +1 up to +6",
+            "Its Sc3+ ion forms deeply coloured aqueous solutions"
+          ],
+          "correct": 0,
+          "answer": 0,
+          "explanation": "Scandium (3d1 4s2) has a partially filled 3d-orbital in its ground state, so it is classified as a transition element."
+        },
+        {
+          "id": "p2_chem_bk_02",
+          "chapter": "d- and f-Block Elements",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "question_origin": "EXACT_PYQ",
+          "source_type": "CBSE_PYQ",
+          "source_title": "CBSE Board Examination PYQ",
+          "source_reference": "CBSE 2023 • Set 1",
+          "cbse_year": "CBSE 2023 • Set 1",
+          "source_verified": true,
+          "question": "Why is the second ionisation enthalpy of chromium unusually high?",
+          "options": [
+            "Chromium has a completely filled 4f14 shielding shell",
+            "Removing a second electron breaks half-filled 3d5 stability",
+            "Chromium already loses all electrons in the first step",
+            "Chromium has the largest atomic radius in Period 4"
+          ],
+          "correct": 1,
+          "answer": 1,
+          "explanation": "After losing one 4s electron, Cr+ has a stable half-filled 3d5 configuration, making the second ionisation very difficult."
+        },
+        {
+          "id": "p2_chem_bk_03",
+          "chapter": "d- and f-Block Elements",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "question_origin": "EXACT_PYQ",
+          "source_type": "CBSE_PYQ",
+          "source_title": "CBSE Board Examination PYQ",
+          "source_reference": "CBSE 2022 • Term 2",
+          "cbse_year": "CBSE 2022 • Term 2",
+          "source_verified": true,
+          "question": "Which ion is formed when dark purple KMnO4 is reduced in strongly alkaline medium?",
+          "options": [
+            "Colourless Mn2+ cation is formed immediately",
+            "Orange dichromate ion (Cr2O7^2-) is formed",
+            "Dark green manganate ion (MnO4^2-) is formed",
+            "Brown MnO2 precipitate is formed in acid only"
+          ],
+          "correct": 2,
+          "answer": 2,
+          "explanation": "In strongly alkaline solution, purple MnO4- is reduced to green manganate ion (MnO4^2-)."
+        },
+        {
+          "id": "p2_chem_bk_04",
+          "chapter": "d- and f-Block Elements",
+          "difficulty": "Hard",
+          "olympiad": false,
+          "question_origin": "EXACT_PYQ",
+          "source_type": "CBSE_PYQ",
+          "source_title": "CBSE Board Examination PYQ",
+          "source_reference": "CBSE 2024 • Set 2",
+          "cbse_year": "CBSE 2024 • Set 2",
+          "source_verified": true,
+          "question": "Why do actinoids show a greater tendency to form complexes than lanthanoids?",
+          "options": [
+            "Actinoids remain strictly in the +2 oxidation state only",
+            "Complete absence of vacant 5f or 6d orbitals in actinoids",
+            "Lanthanoids are radioactive and unstable in aqueous media",
+            "Higher nuclear charge and smaller ionic radii of actinoids"
+          ],
+          "correct": 3,
+          "answer": 3,
+          "explanation": "Actinoids have smaller radii and higher effective charge than lanthanoids, giving them stronger complex-forming ability."
+        },
+        {
+          "id": "p2_chem_bk_05",
+          "chapter": "d- and f-Block Elements",
+          "difficulty": "Medium",
+          "olympiad": false,
+          "question_origin": "EXACT_PYQ",
+          "source_type": "CBSE_PYQ",
+          "source_title": "CBSE Board Examination PYQ",
+          "source_reference": "CBSE 2023 • Set 3",
+          "cbse_year": "CBSE 2023 • Set 3",
+          "source_verified": true,
+          "question": "Which transition element forms an oxide (VO2+) and acts as a key catalyst in SO2 oxidation?",
+          "options": [
+            "Scandium in its only +3 oxidation state as Sc2O3",
+            "Vanadium in its +5 oxidation state as V2O5",
+            "Zinc in its stable +2 oxidation state as ZnO",
+            "Copper in its +1 oxidation state as Cu2O solid"
+          ],
+          "correct": 1,
+          "answer": 1,
+          "explanation": "Vanadium pentoxide (V2O5) is the industrial catalyst used to oxidise SO2 to SO3 in the Contact Process."
+        }
+      ]
     }
   }
 }
