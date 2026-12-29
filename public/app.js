@@ -3172,7 +3172,7 @@ function switchAppTab(tabName, customSrc = null) {
 
   if (tabName === 'arena') {
     if (embedded) embedded.style.display = 'none';
-    if (quickStrip) quickStrip.style.display = '';
+    if (quickStrip) quickStrip.style.display = 'none';
     if (currentBattleState) applyState(currentBattleState);
     else if (lobby) lobby.style.display = 'block';
     return;

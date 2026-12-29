@@ -57,41 +57,8 @@
       <iframe id="embeddedHubFrame" src="about:blank" title="Daily Duel Hub Section" style="width:100%; height:calc(100vh - 180px); min-height:620px; border:none; display:block; background:#f5f5f7;"></iframe>
     </section>
 
-    <!-- Apple-Style Minimal Quick-Nav Strip (Crisp Vector Icons, No Emojis) -->
-    <nav class="apple-icon-strip" id="quickNavStrip" aria-label="Quick navigation">
-      <a href="/" class="apple-icon-tile">
-        <img src="assets/arena-crest.jpg" alt="Arena Lobby" class="apple-icon-box" style="object-fit:cover;padding:0;background:#fafce8;">
-        <div class="apple-icon-label">Arena Lobby</div>
-      </a>
-      <a href="/#player1Card" class="apple-icon-tile">
-        <img src="assets/tile-physics.jpg" alt="Class 10 SST" class="apple-icon-box" style="object-fit:cover;padding:0;background:#f4ced8;">
-        <div class="apple-icon-label">SST 60Q</div>
-      </a>
-      <a href="/#player2Card" class="apple-icon-tile">
-        <img src="assets/tile-biology.svg" alt="Class 12 Chemistry" class="apple-icon-box" style="object-fit:cover;padding:0;background:#c6dced;">
-        <div class="apple-icon-label">Chem 60Q</div>
-      </a>
-      <a href="#punishments" id="quickPunishTile" onclick="switchAppTab('punishments'); return false;" class="apple-icon-tile" style="display:none;">
-        <img src="assets/tile-wheel.svg" alt="Active Punishment" class="apple-icon-box" style="object-fit:cover;padding:0;background:#cdc0e3;">
-        <div class="apple-icon-label">Active Curse</div>
-      </a>
-      <a href="#ironcage" id="quickIronTile" onclick="switchAppTab('punishments', '/iron-cage.html'); return false;" class="apple-icon-tile" style="display:none;">
-        <img src="assets/tile-lock.svg" alt="Iron Cage" class="apple-icon-box" style="object-fit:cover;padding:0;background:#b9dec6;">
-        <div class="apple-icon-label">Iron Cage</div>
-      </a>
-      <a href="/preview-arena.html" class="apple-icon-tile">
-        <img src="assets/tile-preview.svg" alt="Inside Preview" class="apple-icon-box" style="object-fit:cover;padding:0;background:#fbe69d;">
-        <div class="apple-icon-label">Inside Preview</div>
-      </a>
-      <a href="#mistakeVaultCard" onclick="switchAppTab('profiles'); return false;" class="apple-icon-tile">
-        <div class="apple-icon-box" style="background:#f4ced8;font-size:1.55rem;">🎯</div>
-        <div class="apple-icon-label">Profiles Hub</div>
-      </a>
-      <a href="#mistakeVaultCard" class="apple-icon-tile">
-        <img src="assets/tile-vault.svg" alt="Mistake Vault" class="apple-icon-box" style="object-fit:cover;padding:0;background:#ececf1;">
-        <div class="apple-icon-label">Mistake Vault</div>
-      </a>
-    </nav>
+    <!-- Quick-nav icon strip removed for ultra-clean single unified tab bar -->
+    <div id="quickNavStrip" style="display:none;"></div>
 
     <!-- ======================================================== -->
     <!-- VIEW 1: LOBBY & VAULT COUNTDOWN -->
@@ -838,6 +805,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>
