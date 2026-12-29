@@ -3206,3 +3206,51 @@ setInterval(() => {
   const inExam = currentBattleState && currentBattleState.state === 'BATTLE_ACTIVE' && arena.style.display === 'block';
   bar.style.display = inExam ? 'none' : 'flex';
 }, 1000);
+
+// Smart Punishment Tab Visibility:
+// Hidden by default! Only appears if:
+// (a) Battle is COMPLETED and loser has a pending punishment, OR
+// (b) An existing stacked/active punishment (e.g. Double-or-Nothing Curse 2x, Iron Cage) exists!
+let __autoSpinTriggeredForBattle = null;
+async function updateSmartPunishmentVisibility() {
+  try {
+    const res = await fetch('/api/punishments/status');
+    const d = await res.json();
+    const pState = d.active_punishment_state;
+    const mods = Array.isArray(d.active_modifiers) ? d.active_modifiers : [];
+    const curBattleDone = currentBattleState && (currentBattleState.state === 'COMPLETED' || currentBattleState.state === 'RESULTS_LOCKED');
+    const hasPendingBattlePunish = Boolean(curBattleDone && currentBattleState.punishment_selected && currentBattleState.punishment_status !== 'SERVED');
+    const hasExistingActive = Boolean(pState && pState.status && !['COMPLETED', 'SERVED'].includes(pState.status));
+    const hasCurse = mods.some(m => ['DOUBLE_CURSE', 'IRON_CAGE_3X', 'THREE_AM_DEBT', 'SILENT_VETO', 'BLIND_DRAFT', 'BORROWED_CLOCK_MINUS'].includes(m.modifier_type));
+
+    const show = hasPendingBattlePunish || hasExistingActive || hasCurse;
+    const tab = document.getElementById('smartPunishmentTab');
+    const qTile = document.getElementById('quickPunishTile');
+    const iTile = document.getElementById('quickIronTile');
+    if (tab) {
+      tab.style.display = show ? 'inline-block' : 'none';
+      if (show && pState && pState.debt_multiplier > 1) {
+        tab.textContent = `🔥 Active Punishment (${pState.debt_multiplier}×)`;
+      } else if (show && hasCurse) {
+        tab.textContent = '🔥 Active Curse / Punishment';
+      } else {
+        tab.textContent = '🎡 Active Punishment';
+      }
+    }
+    if (qTile) qTile.style.display = show ? '' : 'none';
+    if (iTile) iTile.style.display = (pState && pState.punishment_code === 'IRON_CAGE' && hasExistingActive) ? '' : 'none';
+
+    // Auto-spin/assign punishment once a battle COMPLETES with a clear winner (no tie!)
+    if (curBattleDone && (currentBattleState.winner === 'p1' || currentBattleState.winner === 'p2') &&
+        !currentBattleState.punishment_selected && __autoSpinTriggeredForBattle !== currentBattleState.battle_id) {
+      __autoSpinTriggeredForBattle = currentBattleState.battle_id;
+      if (typeof requestWheelSpin === 'function') {
+        setTimeout(() => requestWheelSpin(), 1200);
+      }
+    }
+  } catch (_) {}
+}
+document.addEventListener('DOMContentLoaded', () => {
+  updateSmartPunishmentVisibility();
+  setInterval(updateSmartPunishmentVisibility, 12000);
+});

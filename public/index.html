@@ -45,7 +45,7 @@
       <button type="button" class="unified-tab active" data-tab="arena" onclick="switchAppTab('arena')" style="border:none; background:#1d1d1f; color:#fff; padding:9px 18px; border-radius:999px; font-weight:700; font-size:0.84rem; cursor:pointer;">⚔️ Arena</button>
       <button type="button" class="unified-tab" data-tab="profiles" onclick="switchAppTab('profiles')" style="border:none; background:transparent; color:#1d1d1f; padding:9px 18px; border-radius:999px; font-weight:700; font-size:0.84rem; cursor:pointer;">🎯 Profiles &amp; Focus</button>
       <button type="button" class="unified-tab" data-tab="reports" onclick="switchAppTab('reports')" style="border:none; background:transparent; color:#1d1d1f; padding:9px 18px; border-radius:999px; font-weight:700; font-size:0.84rem; cursor:pointer;">🏆 Reports</button>
-      <button type="button" class="unified-tab" data-tab="punishments" onclick="switchAppTab('punishments')" style="border:none; background:transparent; color:#1d1d1f; padding:9px 18px; border-radius:999px; font-weight:700; font-size:0.84rem; cursor:pointer;">🎡 Punishments</button>
+      <button type="button" id="smartPunishmentTab" class="unified-tab" data-tab="punishments" onclick="switchAppTab('punishments')" style="display:none; border:none; background:#fee2e2; color:#b91c1c; padding:9px 18px; border-radius:999px; font-weight:800; font-size:0.84rem; cursor:pointer;">🔥 Active Punishment</button>
     </nav>
 
     <!-- Seamless In-App Embedded Section (Profiles / Reports / Punishments) -->
@@ -71,11 +71,11 @@
         <img src="assets/tile-biology.svg" alt="Class 12 Chemistry" class="apple-icon-box" style="object-fit:cover;padding:0;background:#c6dced;">
         <div class="apple-icon-label">Chem 60Q</div>
       </a>
-      <a href="#punishments" onclick="switchAppTab('punishments'); return false;" class="apple-icon-tile">
-        <img src="assets/tile-wheel.svg" alt="Punishment Wheel" class="apple-icon-box" style="object-fit:cover;padding:0;background:#cdc0e3;">
-        <div class="apple-icon-label">Punishments</div>
+      <a href="#punishments" id="quickPunishTile" onclick="switchAppTab('punishments'); return false;" class="apple-icon-tile" style="display:none;">
+        <img src="assets/tile-wheel.svg" alt="Active Punishment" class="apple-icon-box" style="object-fit:cover;padding:0;background:#cdc0e3;">
+        <div class="apple-icon-label">Active Curse</div>
       </a>
-      <a href="#ironcage" onclick="switchAppTab('punishments', '/iron-cage.html'); return false;" class="apple-icon-tile">
+      <a href="#ironcage" id="quickIronTile" onclick="switchAppTab('punishments', '/iron-cage.html'); return false;" class="apple-icon-tile" style="display:none;">
         <img src="assets/tile-lock.svg" alt="Iron Cage" class="apple-icon-box" style="object-fit:cover;padding:0;background:#b9dec6;">
         <div class="apple-icon-label">Iron Cage</div>
       </a>
@@ -236,7 +236,6 @@
           ✍️ Sign Sibling Oath & Enter Arena
         </button>
         <div class="admin-quick-row">
-          <a href="/punishments.html" class="btn-admin" style="text-decoration:none;">🎡 Punishment Center</a>
           <button class="btn-admin" onclick="triggerPrecheck()">🔍 Re-Run Audit</button>
           <button class="btn-admin" onclick="triggerResetDuel()" style="border-color: #f59e0b; color: #b45309;">🔄 Reset Duel</button>
           <button class="btn-admin bypass" onclick="enterWaitingRoom()">⏳ Ready & Wait Together</button>
@@ -839,6 +838,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=16"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>
