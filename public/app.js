@@ -3513,8 +3513,8 @@ async function checkLoserUndoCardUI(loserId) {
     const d = await res.json();
     const wrap = document.getElementById('undoCardSkipWrap');
     if (!wrap || !loserId) return;
-    const ledgers = d.curse_ledgers || [];
-    const lRow = ledgers.find(x => x.player_id === loserId);
+    const ledgers = d.curse_ledgers || {};
+    const lRow = Array.isArray(ledgers) ? ledgers.find(x => x.player_id === loserId) : ledgers[loserId];
     const hasUndo = lRow && Number(lRow.undo_cards || 0) > 0;
     wrap.style.display = (hasUndo && myRole === loserId) ? 'block' : 'none';
   } catch (_) {}

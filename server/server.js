@@ -183,6 +183,7 @@ function loadPrivateData() {
         runtimeBattleState.p1.subject = p1.subject || p1.stream || runtimeBattleState.p1.subject;
         runtimeBattleState.p1.chapter = p1.chapter || (Array.isArray(p1.chapters) ? p1.chapters.join(' + ') : runtimeBattleState.p1.chapter);
         runtimeBattleState.p1.total_questions = (p1.active_questions && p1.active_questions.length) || p1.total_questions || runtimeBattleState.p1.total_questions;
+        runtimeBattleState.p1.backup_remaining = Array.isArray(p1.backup_questions) ? p1.backup_questions.length : 0;
       }
       if (rawBattleData.players?.p2) {
         const p2 = rawBattleData.players.p2;
@@ -191,6 +192,7 @@ function loadPrivateData() {
         runtimeBattleState.p2.subject = p2.subject || p2.stream || runtimeBattleState.p2.subject;
         runtimeBattleState.p2.chapter = p2.chapter || (Array.isArray(p2.chapters) ? p2.chapters.join(' + ') : runtimeBattleState.p2.chapter);
         runtimeBattleState.p2.total_questions = (p2.active_questions && p2.active_questions.length) || p2.total_questions || runtimeBattleState.p2.total_questions;
+        runtimeBattleState.p2.backup_remaining = Array.isArray(p2.backup_questions) ? p2.backup_questions.length : 0;
       }
       const p1YearTags = (rawBattleData.players?.p1?.active_questions || []).filter(q => q.cbse_year || q.source_reference).length;
       const p2YearTags = (rawBattleData.players?.p2?.active_questions || []).filter(q => q.cbse_year || q.source_reference).length;
