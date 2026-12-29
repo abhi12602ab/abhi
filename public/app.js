@@ -301,8 +301,11 @@ function applyState(state) {
     }
   }
 
-  // Check state machine transitions
-  if (state.state === "BATTLE_ACTIVE") {
+  // Check state machine transitions (skip view overwrite if user is browsing an embedded hub tab)
+  const hubOpen = document.getElementById('embeddedHubPanel')?.style.display === 'block';
+  if (hubOpen && state.state !== "BATTLE_ACTIVE") {
+    // Let user keep browsing Profiles / Reports / Punishments peacefully
+  } else if (state.state === "BATTLE_ACTIVE") {
     const myPlayerState = state[myRole];
     if (myPlayerState && myPlayerState.status === "completed") {
       // My paper is submitted and waiting for opponent! Stay on waiting/results screen
@@ -3146,3 +3149,60 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   setInterval(hookTB, 1200);
 });
+
+// =============================================================
+// UNIFIED SINGLE-APP TAB SWITCHER (ARENA / PROFILES / REPORTS / PUNISHMENTS)
+// =============================================================
+function switchAppTab(tabName, customSrc = null) {
+  const tabs = document.querySelectorAll('.unified-tab');
+  tabs.forEach(btn => {
+    const active = btn.getAttribute('data-tab') === tabName;
+    btn.classList.toggle('active', active);
+    btn.style.background = active ? '#1d1d1f' : 'transparent';
+    btn.style.color = active ? '#ffffff' : '#1d1d1f';
+  });
+
+  const embedded = document.getElementById('embeddedHubPanel');
+  const frame = document.getElementById('embeddedHubFrame');
+  const subSwitch = document.getElementById('punishmentSubSwitch');
+  const lobby = document.getElementById('lobbyView');
+  const arena = document.getElementById('arenaView');
+  const result = document.getElementById('resultView');
+  const quickStrip = document.getElementById('quickNavStrip');
+
+  if (tabName === 'arena') {
+    if (embedded) embedded.style.display = 'none';
+    if (quickStrip) quickStrip.style.display = '';
+    if (currentBattleState) applyState(currentBattleState);
+    else if (lobby) lobby.style.display = 'block';
+    return;
+  }
+
+  // Hide arena/lobby/result views cleanly and show unified hub section
+  if (lobby) lobby.style.display = 'none';
+  if (arena) arena.style.display = 'none';
+  if (result) result.style.display = 'none';
+  if (quickStrip) quickStrip.style.display = 'none';
+  if (embedded) embedded.style.display = 'block';
+  if (subSwitch) subSwitch.style.display = tabName === 'punishments' ? 'flex' : 'none';
+
+  const map = {
+    profiles: '/profiles.html',
+    reports: '/official-result.html',
+    punishments: '/punishments.html'
+  };
+  const targetUrl = customSrc || map[tabName] || '/profiles.html';
+  if (frame && frame.getAttribute('data-loaded') !== targetUrl) {
+    frame.src = targetUrl;
+    frame.setAttribute('data-loaded', targetUrl);
+  }
+}
+
+// Keep top hub tabs hidden during active exam so nobody exits accidentally
+setInterval(() => {
+  const bar = document.getElementById('unifiedAppTabs');
+  const arena = document.getElementById('arenaView');
+  if (!bar || !arena) return;
+  const inExam = currentBattleState && currentBattleState.state === 'BATTLE_ACTIVE' && arena.style.display === 'block';
+  bar.style.display = inExam ? 'none' : 'flex';
+}, 1000);
