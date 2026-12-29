@@ -1686,7 +1686,10 @@ function showResultsView(data) {
     }
     const fulfillBtn = document.getElementById('fulfillBtn');
     if (fulfillBtn) {
-      if (state.punishment_status === 'SERVED') {
+      if (state.punishment_status === 'SKIPPED_BY_UNDO_CARD') {
+        fulfillBtn.textContent = "🃏 Skipped with Undo Card!";
+        fulfillBtn.disabled = true;
+      } else if (state.punishment_status === 'SERVED') {
         fulfillBtn.textContent = "✅ Punishment Served!";
         fulfillBtn.disabled = true;
       } else {

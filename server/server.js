@@ -1287,6 +1287,10 @@ const server = http.createServer((req, res) => {
           res.end(JSON.stringify({ error: 'No backup questions remaining (0/5 left).' }));
           return;
         }
+        const existingReq = pendingReplaceRequests.get(player);
+        if (existingReq && (Date.now() - existingReq.requested_at_ms > 60000)) {
+          pendingReplaceRequests.delete(player);
+        }
         if (pendingReplaceRequests.has(player)) {
           res.writeHead(409, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify({ error: 'Wait for opponent to respond to your previous request.' }));
