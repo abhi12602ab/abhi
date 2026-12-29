@@ -303,8 +303,12 @@ function applyState(state) {
 
   // Check state machine transitions (skip view overwrite if user is browsing an embedded hub tab)
   const hubOpen = document.getElementById('embeddedHubPanel')?.style.display === 'block';
-  if (hubOpen && state.state !== "BATTLE_ACTIVE") {
+  if (hubOpen && state.state !== "BATTLE_ACTIVE" && state.state !== "CHECKING_IN_PROGRESS") {
     // Let user keep browsing Profiles / Reports / Punishments peacefully
+  } else if (state.state === "CHECKING_IN_PROGRESS") {
+    if (typeof showCheckingHeartbeatOverlay === 'function') {
+      showCheckingHeartbeatOverlay(state.checking_deadline_ms);
+    }
   } else if (state.state === "BATTLE_ACTIVE") {
     const myPlayerState = state[myRole];
     if (myPlayerState && myPlayerState.status === "completed") {
@@ -3374,4 +3378,191 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
   setInterval(hookReplace, 1200);
+});
+
+// =============================================================
+// HEARTBEAT CHECKING SUSPENSE + CINEMATIC AUTO-REVEAL + UNDO CARD
+// =============================================================
+let __hbAudioTimer = null;
+let __hbCountdownTimer = null;
+let __cinematicRevealActive = false;
+
+function playHeartbeatLubDub() {
+  if (__duelMuted) return;
+  try {
+    const ctx = getDuelAudio(); if (!ctx) return;
+    const now = ctx.currentTime;
+    const thump = (delay, freq, vol) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(freq, now + delay);
+      o.frequency.exponentialRampToValueAtTime(38, now + delay + 0.14);
+      g.gain.setValueAtTime(vol, now + delay);
+      g.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.16);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(now + delay); o.stop(now + delay + 0.17);
+    };
+    thump(0, 92, 0.28);     // lub
+    thump(0.22, 74, 0.20);  // dub
+  } catch (_) {}
+}
+
+function showCheckingHeartbeatOverlay(deadlineMs) {
+  const ov = document.getElementById('checkingHeartbeatOverlay');
+  if (!ov || __cinematicRevealActive) return;
+  ov.style.display = 'flex';
+  const title = document.getElementById('hbMainTitle');
+  const sub = document.getElementById('hbSubText');
+  const sBox = document.getElementById('hbScoreBox');
+  const pill = document.getElementById('hbCountdownPill');
+  const circle = document.getElementById('hbCircle');
+  if (circle) circle.textContent = '❤️';
+  if (title) title.textContent = 'THE WINNER IS...';
+  if (sub) sub.textContent = 'Live Checking in Progress • Verifying all 60+60 answers...';
+  if (sBox) sBox.style.display = 'none';
+  if (!__hbAudioTimer) {
+    playHeartbeatLubDub();
+    __hbAudioTimer = setInterval(playHeartbeatLubDub, 1150);
+  }
+  if (__hbCountdownTimer) clearInterval(__hbCountdownTimer);
+  __hbCountdownTimer = setInterval(() => {
+    const left = deadlineMs ? Math.max(0, Math.ceil((deadlineMs - Date.now()) / 1000)) : 40;
+    if (pill) pill.textContent = `⏳ Live Checking... (${left}s auto-backup failsafe)`;
+  }, 400);
+}
+
+function stopHeartbeatAudio() {
+  if (__hbAudioTimer) { clearInterval(__hbAudioTimer); __hbAudioTimer = null; }
+  if (__hbCountdownTimer) { clearInterval(__hbCountdownTimer); __hbCountdownTimer = null; }
+}
+
+function runCinematicRevealSequence(payload) {
+  if (__cinematicRevealActive) return;
+  __cinematicRevealActive = true;
+  stopHeartbeatAudio();
+
+  const ov = document.getElementById('checkingHeartbeatOverlay');
+  const circle = document.getElementById('hbCircle');
+  const title = document.getElementById('hbMainTitle');
+  const sub = document.getElementById('hbSubText');
+  const sBox = document.getElementById('hbScoreBox');
+  const p1El = document.getElementById('hbP1Score');
+  const p2El = document.getElementById('hbP2Score');
+  const pill = document.getElementById('hbCountdownPill');
+
+  if (ov) ov.style.display = 'flex';
+  const wName = payload.winner === 'p1' ? 'ABHISHEK' : (payload.winner === 'p2' ? 'ANJALI' : 'TIE!');
+  if (circle) circle.textContent = payload.winner === 'tie' ? '⚖️' : '🏆';
+  if (title) title.textContent = payload.winner === 'tie' ? "IT'S A PERFECT TIE!" : `THE WINNER IS ${wName}!`;
+  if (sub) sub.textContent = payload.verified_by === 'ANTIGRAVITY_LIVE_CHECK' ? '✅ Verified by Antigravity Live Check' : '✅ Verified by Authoritative SQLite Key';
+  if (sBox) sBox.style.display = 'none';
+  if (typeof playDuelSFX === 'function') playDuelSFX('win');
+
+  // Step 2: After 5s, show Score & Accuracy
+  let s1Left = 5;
+  if (pill) pill.textContent = `Scores revealing in ${s1Left}s...`;
+  const t1 = setInterval(() => {
+    s1Left--;
+    if (s1Left > 0) {
+      if (pill) pill.textContent = `Scores revealing in ${s1Left}s...`;
+    } else {
+      clearInterval(t1);
+      if (p1El) p1El.textContent = `${payload.p1_score}/${payload.total_questions || 60}`;
+      if (p2El) p2El.textContent = `${payload.p2_score}/${payload.total_questions || 60}`;
+      if (sBox) sBox.style.display = 'flex';
+
+      // Step 3: After 10s, close overlay -> reveal Result + Auto-Spin Punishment -> Auto Report!
+      let s2Left = 10;
+      if (pill) pill.textContent = `Punishment wheel in ${s2Left}s...`;
+      const t2 = setInterval(() => {
+        s2Left--;
+        if (s2Left > 0) {
+          if (pill) pill.textContent = `Punishment wheel in ${s2Left}s...`;
+        } else {
+          clearInterval(t2);
+          if (ov) ov.style.display = 'none';
+          __cinematicRevealActive = false;
+          if (payload.runtimeBattleState) {
+            applyState(payload.runtimeBattleState);
+            showResultsView({ runtimeBattleState: payload.runtimeBattleState });
+          }
+          // Scroll to punishment wheel & auto-report
+          if (payload.winner === 'p1' || payload.winner === 'p2') {
+            document.getElementById('wheelBox')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => {
+              if (!currentBattleState?.punishment_selected && typeof requestWheelSpin === 'function') {
+                requestWheelSpin();
+              }
+              checkLoserUndoCardUI(payload.loser);
+              // Auto-scroll to Full Report & Analysis 6s after spin starts
+              setTimeout(() => {
+                document.getElementById('diagnosticsCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }, 7000);
+            }, 600);
+          }
+        }
+      }, 1000);
+    }
+  }, 1000);
+}
+
+async function checkLoserUndoCardUI(loserId) {
+  try {
+    const res = await fetch('/api/punishments/status');
+    const d = await res.json();
+    const wrap = document.getElementById('undoCardSkipWrap');
+    if (!wrap || !loserId) return;
+    const ledgers = d.curse_ledgers || [];
+    const lRow = ledgers.find(x => x.player_id === loserId);
+    const hasUndo = lRow && Number(lRow.undo_cards || 0) > 0;
+    wrap.style.display = (hasUndo && myRole === loserId) ? 'block' : 'none';
+  } catch (_) {}
+}
+
+async function useUndoCardToSkip() {
+  if (!confirm('Use your Undo / White Card to SKIP this punishment?')) return;
+  try {
+    const res = await fetch('/api/punishments/use-undo-card', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ player: myRole })
+    });
+    const d = await res.json();
+    if (!res.ok) { alert('⚠️ ' + (d.error || 'Could not use Undo Card.')); return; }
+    alert(`🃏 Undo Card used! Punishment SKIPPED! Remaining Undo Cards: ${d.remaining_undo_cards}`);
+    const wrap = document.getElementById('undoCardSkipWrap');
+    if (wrap) wrap.style.display = 'none';
+    const fBtn = document.getElementById('fulfillBtn');
+    if (fBtn) { fBtn.textContent = '🃏 Skipped with Undo Card!'; fBtn.disabled = true; }
+    document.getElementById('diagnosticsCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) {
+    alert('Error: ' + e.message);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const hookChecking = () => {
+    if (typeof eventSource !== 'undefined' && eventSource && !eventSource.__checkingHooked) {
+      eventSource.__checkingHooked = true;
+      eventSource.addEventListener('checking_started', (e) => {
+        try {
+          const d = JSON.parse(e.data);
+          showCheckingHeartbeatOverlay(d.checking_deadline_ms);
+        } catch (_) {}
+      });
+      eventSource.addEventListener('result_published', (e) => {
+        try {
+          runCinematicRevealSequence(JSON.parse(e.data));
+        } catch (_) {}
+      });
+      eventSource.addEventListener('punishment_skipped_undo', (e) => {
+        try {
+          const d = JSON.parse(e.data);
+          alert(`🃏 ${d.name} used an Undo / White Card to skip the punishment!`);
+        } catch (_) {}
+      });
+    }
+  };
+  setInterval(hookChecking, 1200);
 });

@@ -494,6 +494,11 @@
         <div class="punishment-outcome-box" id="punishmentOutcomeBox" style="display: none;">
           <div class="outcome-label">SEALED HOUSEHOLD PUNISHMENT:</div>
           <div class="outcome-text" id="punishmentOutcomeText">--</div>
+          <div id="undoCardSkipWrap" style="display:none; margin:10px 0;">
+            <button type="button" class="btn-action secondary" onclick="useUndoCardToSkip()" style="background:#fef3c7; border:2px solid #f59e0b; color:#92400e; font-weight:900;">
+              🃏 Use Undo / White Card (Skip Punishment!)
+            </button>
+          </div>
           <button class="btn-action fulfill" id="fulfillBtn" onclick="markPunishmentDone()">
             ✅ Mark Punishment as Served
           </button>
@@ -823,6 +828,69 @@
     </div>
   </div>
 
-  <script src="app.js?v=19"></script>
+  <!-- === LIVE CHECKING HEARTBEAT SUSPENSE & CINEMATIC REVEAL OVERLAY === -->
+  <style>
+    @keyframes hbPulseRing {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239,68,68,0.55); }
+      15% { transform: scale(1.13); box-shadow: 0 0 0 22px rgba(239,68,68,0); }
+      30% { transform: scale(1.03); }
+      45% { transform: scale(1.10); box-shadow: 0 0 0 18px rgba(239,68,68,0); }
+      70% { transform: scale(1); }
+    }
+    @keyframes hbTextGlow {
+      0%, 100% { opacity: 0.72; transform: scale(1); }
+      20%, 45% { opacity: 1; transform: scale(1.05); }
+    }
+    #checkingHeartbeatOverlay {
+      position: fixed; inset: 0; z-index: 99999;
+      background: radial-gradient(circle at center, #1e1b2e 0%, #09090b 100%);
+      color: #ffffff; display: none; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; padding: 24px;
+    }
+    .hb-circle {
+      width: 150px; height: 150px; border-radius: 50%;
+      background: radial-gradient(circle, #ef4444 0%, #991b1b 70%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; animation: hbPulseRing 1.15s infinite ease-in-out;
+      margin-bottom: 28px; border: 3px solid rgba(254,202,202,0.5);
+    }
+    .hb-title {
+      font-size: clamp(2rem, 6vw, 4.2rem); font-weight: 900;
+      letter-spacing: 0.06em; color: #ffffff;
+      animation: hbTextGlow 1.15s infinite ease-in-out;
+      margin-bottom: 10px;
+    }
+    .hb-sub { font-size: 0.95rem; color: rgba(255,255,255,0.75); font-weight: 600; }
+    .hb-score-box {
+      margin-top: 22px; display: none; gap: 18px; flex-wrap: wrap; justify-content: center;
+    }
+    .hb-score-pill {
+      background: rgba(255,255,255,0.12); border: 1.5px solid rgba(255,255,255,0.25);
+      border-radius: 20px; padding: 16px 26px; min-width: 180px; backdrop-filter: blur(12px);
+    }
+    .hb-countdown {
+      margin-top: 22px; font-size: 1rem; font-weight: 800; color: #fde047;
+      padding: 8px 18px; border-radius: 999px; background: rgba(253,224,71,0.12);
+      border: 1px solid rgba(253,224,71,0.4);
+    }
+  </style>
+  <div id="checkingHeartbeatOverlay">
+    <div class="hb-circle" id="hbCircle">❤️</div>
+    <div class="hb-title" id="hbMainTitle">THE WINNER IS...</div>
+    <div class="hb-sub" id="hbSubText">Live Checking in Progress • Verifying all 60+60 answers...</div>
+    <div class="hb-score-box" id="hbScoreBox">
+      <div class="hb-score-pill">
+        <div style="font-size:0.8rem;opacity:0.8;font-weight:700;">👦 ABHISHEK (CLASS 10)</div>
+        <div id="hbP1Score" style="font-size:2.2rem;font-weight:900;margin-top:4px;">--/60</div>
+      </div>
+      <div class="hb-score-pill">
+        <div style="font-size:0.8rem;opacity:0.8;font-weight:700;">👧 ANJALI (CLASS 12)</div>
+        <div id="hbP2Score" style="font-size:2.2rem;font-weight:900;margin-top:4px;">--/60</div>
+      </div>
+    </div>
+    <div class="hb-countdown" id="hbCountdownPill">⏳ Checking... (40s backup failsafe active)</div>
+  </div>
+
+  <script src="app.js?v=20"></script>
 </body>
 </html>

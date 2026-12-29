@@ -518,15 +518,31 @@ setInterval(() => {
       finalizeBattle("TIME_EXPIRED");
     }
   }
+
+  // 40-Second Antigravity Live-Check Hard Cap Failsafe:
+  // If Antigravity hasn't published verified result within 40s, auto-grade from SQLite & publish!
+  if (runtimeBattleState.state === "CHECKING_IN_PROGRESS" && runtimeBattleState.checking_deadline_ms) {
+    if (nowMs >= runtimeBattleState.checking_deadline_ms) {
+      console.log('[CHECKING-FAILSAFE] 40s cap reached! Auto-publishing verified SQLite result.');
+      finalizeBattle(runtimeBattleState.pending_outcome_type || "NORMAL_FINISH", {
+        forcePublish: true,
+        verifiedBy: 'AUTO_FALLBACK_40S'
+      });
+    }
+  }
 }, 1000);
 
-// Helper to conclude battle cleanly
+// Helper to conclude battle cleanly — enters CHECKING_IN_PROGRESS (40s Antigravity window)
+// before automatically publishing verified SQLite result as backup failsafe.
 function finalizeBattle(outcomeType, extraDetails = {}) {
   if (runtimeBattleState.state === "COMPLETED" || runtimeBattleState.state === "RESULTS_LOCKED" || runtimeBattleState.state === "PUNISHMENT_SPIN") {
     return;
   }
+  if (runtimeBattleState.state === "CHECKING_IN_PROGRESS" && !extraDetails.forcePublish) {
+    return;
+  }
 
-  // Authoritative score reconciliation directly from SQLite before deciding winner
+  // Always reconcile authoritative scores from SQLite
   const p1FinalStats = db.getPlayerScore(runtimeBattleState.battle_id, 'p1');
   const p2FinalStats = db.getPlayerScore(runtimeBattleState.battle_id, 'p2');
   if (p1FinalStats) {
@@ -540,8 +556,28 @@ function finalizeBattle(outcomeType, extraDetails = {}) {
     runtimeBattleState.p2.answers_count = p2FinalStats.answersCount;
   }
 
+  // Hold in CHECKING_IN_PROGRESS for up to 40s so Antigravity can perform live verification
+  if (!extraDetails.forcePublish && outcomeType !== "CHEAT_DISQUALIFICATION" && outcomeType !== "WHITE_FLAG_SURRENDER") {
+    runtimeBattleState.state = "CHECKING_IN_PROGRESS";
+    runtimeBattleState.pending_outcome_type = outcomeType;
+    runtimeBattleState.checking_started_at_ms = Date.now();
+    runtimeBattleState.checking_deadline_ms = Date.now() + 40000; // 40s hard cap failsafe
+    console.log(`[CHECKING] Entered CHECKING_IN_PROGRESS (40s Antigravity cap). Deadline: ${new Date(runtimeBattleState.checking_deadline_ms).toISOString()}`);
+    db.logActivity(runtimeBattleState.battle_id, 'SYSTEM', 'CHECKING_IN_PROGRESS', 'Waiting up to 40s for Antigravity live verification');
+    broadcastSSE('checking_started', {
+      battle_id: runtimeBattleState.battle_id,
+      checking_started_at_ms: runtimeBattleState.checking_started_at_ms,
+      checking_deadline_ms: runtimeBattleState.checking_deadline_ms,
+      cap_seconds: 40,
+      text: 'THE WINNER IS...'
+    });
+    return;
+  }
+
   runtimeBattleState.state = "COMPLETED";
-  runtimeBattleState.outcome_type = outcomeType;
+  runtimeBattleState.outcome_type = outcomeType || runtimeBattleState.pending_outcome_type || "NORMAL_FINISH";
+  runtimeBattleState.verified_by = extraDetails.verifiedBy || 'AUTO_FALLBACK_40S';
+  runtimeBattleState.checking_deadline_ms = null;
 
   if (outcomeType === "CHEAT_DISQUALIFICATION") {
     const cheater = extraDetails.cheater;
@@ -619,7 +655,18 @@ function finalizeBattle(outcomeType, extraDetails = {}) {
     runtimeBattleState,
     outcomeType,
     winner: runtimeBattleState.winner,
-    loser: runtimeBattleState.loser
+    loser: runtimeBattleState.loser,
+    verified_by: runtimeBattleState.verified_by || 'AUTO_FALLBACK_40S'
+  });
+  broadcastSSE('result_published', {
+    runtimeBattleState,
+    winner: runtimeBattleState.winner,
+    winner_name: runtimeBattleState.winner === 'p1' ? runtimeBattleState.p1.name : (runtimeBattleState.winner === 'p2' ? runtimeBattleState.p2.name : 'TIE'),
+    loser: runtimeBattleState.loser,
+    p1_score: runtimeBattleState.p1.score,
+    p2_score: runtimeBattleState.p2.score,
+    total_questions: runtimeBattleState.p1.total_questions || 60,
+    verified_by: runtimeBattleState.verified_by || 'AUTO_FALLBACK_40S'
   });
 }
 
@@ -1834,6 +1881,75 @@ const server = http.createServer((req, res) => {
       success: true,
       ...payload
     }));
+    return;
+  }
+
+  // === ANTIGRAVITY LIVE-CHECK PUBLISH RESULT ENDPOINT ===
+  if (pathname === '/api/battle/publish-result' && req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => body += chunk);
+    req.on('end', () => {
+      try {
+        const data = JSON.parse(body || '{}');
+        if (runtimeBattleState.state === 'COMPLETED') {
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: true, already_published: true, runtimeBattleState }));
+          return;
+        }
+        finalizeBattle(runtimeBattleState.pending_outcome_type || 'NORMAL_FINISH', {
+          forcePublish: true,
+          verifiedBy: data.verified_by || 'ANTIGRAVITY_LIVE_CHECK'
+        });
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          success: true,
+          verified_by: runtimeBattleState.verified_by,
+          winner: runtimeBattleState.winner,
+          p1_score: runtimeBattleState.p1.score,
+          p2_score: runtimeBattleState.p2.score,
+          runtimeBattleState
+        }));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: err.message }));
+      }
+    });
+    return;
+  }
+
+  // === LOSER UNDO / WHITE CARD: SKIP PUNISHMENT ===
+  if (pathname === '/api/punishments/use-undo-card' && req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => body += chunk);
+    req.on('end', () => {
+      try {
+        const data = JSON.parse(body || '{}');
+        const pid = data.player === 'p1' ? 'p1' : (data.player === 'p2' ? 'p2' : runtimeBattleState.loser);
+        if (!pid) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Invalid player.' }));
+          return;
+        }
+        const ledger = db.getCurseLedger(pid);
+        if (!ledger || Number(ledger.undo_cards || 0) <= 0) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'No Undo / White Card available!' }));
+          return;
+        }
+        db.db.prepare("UPDATE curse_ledger SET undo_cards = undo_cards - 1, updated_at = datetime('now') WHERE player_id = ?").run(pid);
+        runtimeBattleState.punishment_status = 'SKIPPED_BY_UNDO_CARD';
+        try {
+          db.db.prepare("UPDATE battles SET punishment_status = 'SERVED' WHERE id = ?").run(runtimeBattleState.battle_id);
+        } catch (_) {}
+        db.logActivity(runtimeBattleState.battle_id, pid, 'UNDO_CARD_USED', 'Skipped punishment using Undo / White Card');
+        broadcastSSE('punishment_skipped_undo', { player: pid, name: runtimeBattleState[pid].name });
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: true, remaining_undo_cards: Number(ledger.undo_cards) - 1 }));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: err.message }));
+      }
+    });
     return;
   }
 
