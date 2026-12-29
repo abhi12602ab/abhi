@@ -93,7 +93,7 @@ let runtimeBattleState = {
   unlock_time: null,
   pre_flight_time: null,
   freeze_time: null,
-  duration_minutes: 30,
+  duration_minutes: 60,
   battle_end_time: null,
   config_hash: null,
   pre_flight_audit_passed: false,
@@ -115,7 +115,7 @@ let runtimeBattleState = {
     consent_signed: false,
     signature_name: null,
     current_q_num: 0,
-    total_questions: 40,
+    total_questions: 60,
     answers_count: 0,
     score: 0,
     correct_count: 0,
@@ -134,7 +134,7 @@ let runtimeBattleState = {
     consent_signed: false,
     signature_name: null,
     current_q_num: 0,
-    total_questions: 40,
+    total_questions: 60,
     answers_count: 0,
     score: 0,
     correct_count: 0,
@@ -313,7 +313,12 @@ function runPreFlightAudit() {
     question: q.question,
     options: q.options,
     difficulty: q.difficulty,
-    olympiad: q.olympiad || false
+    chapter: q.chapter || '',
+    olympiad: q.olympiad === true,
+    cbse_year: q.cbse_year || '',
+    source_reference: q.source_reference || q.cbse_year || '',
+    source_title: q.source_title || 'CBSE Board PYQ',
+    source_type: q.source_type || 'CBSE_PYQ'
   }));
 
   frozenRuntimePackage.p2_delivery = p2Shuffled.map((q, idx) => ({
@@ -323,7 +328,12 @@ function runPreFlightAudit() {
     question: q.question,
     options: q.options,
     difficulty: q.difficulty,
-    olympiad: q.olympiad || false
+    chapter: q.chapter || '',
+    olympiad: q.olympiad === true,
+    cbse_year: q.cbse_year || '',
+    source_reference: q.source_reference || q.cbse_year || '',
+    source_title: q.source_title || 'CBSE Board PYQ',
+    source_type: q.source_type || 'CBSE_PYQ'
   }));
 
   // 4. Compute SHA-256 Configuration Hash
@@ -500,6 +510,20 @@ setInterval(() => {
 function finalizeBattle(outcomeType, extraDetails = {}) {
   if (runtimeBattleState.state === "COMPLETED" || runtimeBattleState.state === "RESULTS_LOCKED" || runtimeBattleState.state === "PUNISHMENT_SPIN") {
     return;
+  }
+
+  // Authoritative score reconciliation directly from SQLite before deciding winner
+  const p1FinalStats = db.getPlayerScore(runtimeBattleState.battle_id, 'p1');
+  const p2FinalStats = db.getPlayerScore(runtimeBattleState.battle_id, 'p2');
+  if (p1FinalStats) {
+    runtimeBattleState.p1.score = p1FinalStats.score;
+    runtimeBattleState.p1.correct_count = Math.round(p1FinalStats.score);
+    runtimeBattleState.p1.answers_count = p1FinalStats.answersCount;
+  }
+  if (p2FinalStats) {
+    runtimeBattleState.p2.score = p2FinalStats.score;
+    runtimeBattleState.p2.correct_count = Math.round(p2FinalStats.score);
+    runtimeBattleState.p2.answers_count = p2FinalStats.answersCount;
   }
 
   runtimeBattleState.state = "COMPLETED";
@@ -923,13 +947,19 @@ const server = http.createServer((req, res) => {
       const avgSec = answered > 0 ? Number((rows.reduce((acc, r) => acc + Number(r.response_time_ms || 0), 0) / answered / 1000).toFixed(1)) : 0;
       return { player: pid, name: p.name || pid, total, answered, correct, wrong, skipped, accuracy_pct: accuracy, avg_sec_per_q: avgSec };
     };
+    const p1Stats = buildStats('p1');
+    const p2Stats = buildStats('p2');
+    const speedBonusWinner = (p1Stats.answered > 0 && p2Stats.answered > 0 && p1Stats.avg_sec_per_q !== p2Stats.avg_sec_per_q)
+      ? (p1Stats.avg_sec_per_q < p2Stats.avg_sec_per_q ? 'p1' : 'p2')
+      : null;
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({
       success: true,
       battle_id: runtimeBattleState.battle_id,
       winner: runtimeBattleState.winner,
-      p1: buildStats('p1'),
-      p2: buildStats('p2')
+      speed_bonus_winner: speedBonusWinner,
+      p1: p1Stats,
+      p2: p2Stats
     }));
     return;
   }
@@ -1356,7 +1386,7 @@ const server = http.createServer((req, res) => {
           question_id: currentQData.id,
           chapter: currentQData.chapter || '',
           selected_option: selectedOption,
-          correct_option: currentQData.correct,
+          correct_option: correctIdx,
           is_correct: isCorrect,
           response_time_ms: responseTimeMs,
           cbse_year: currentQData.cbse_year || '',
@@ -1438,7 +1468,7 @@ const server = http.createServer((req, res) => {
           return;
         }
 
-        const maxQ = runtimeBattleState[player]?.total_questions || 40;
+        const maxQ = runtimeBattleState[player]?.total_questions || 60;
         if (isNaN(qNum) || qNum < 1 || qNum > maxQ) {
           res.writeHead(400, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify({ error: `Invalid question number: must be 1-${maxQ}` }));
@@ -2058,6 +2088,173 @@ const server = http.createServer((req, res) => {
     broadcastSSE('modifier_update', { active_modifiers: [] });
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ success: true, active_modifiers: [] }));
+    return;
+  }
+
+  // === DEDICATED SIBLING PROFILES & TOPIC FOCUS HUB (ABHISHEK & ANJALI) ===
+  if (pathname === '/api/profiles/history' && req.method === 'GET') {
+    try {
+      const player = url.searchParams.get('player');
+      if (player === 'p1' || player === 'p2') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: true, profile: db.getPlayerProfileHub(player) }));
+        return;
+      }
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({
+        success: true,
+        profiles: {
+          p1: db.getPlayerProfileHub('p1'),
+          p2: db.getPlayerProfileHub('p2')
+        }
+      }));
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: false, error: err.message }));
+    }
+    return;
+  }
+
+  // === FEATURE #2: SUDDEN-DEATH TIE-BREAKER (5Q, 3 MIN) ===
+  if (pathname === '/api/battle/tiebreaker/start' && req.method === 'POST') {
+    try {
+      if (runtimeBattleState.winner !== 'tie' && !runtimeBattleState.tiebreaker?.active) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Tie-breaker only unlocks when the duel ends in a tie!' }));
+        return;
+      }
+      if (!runtimeBattleState.tiebreaker) {
+        const pick5 = (list) => {
+          const hard = (list || []).filter(q => String(q.difficulty || '').toLowerCase() === 'hard');
+          const pool = hard.length >= 5 ? hard : (list || []);
+          return cryptoShuffle(pool).slice(0, Math.min(5, pool.length));
+        };
+        const p1Qs = pick5(frozenRuntimePackage.p1_active.length ? frozenRuntimePackage.p1_active : rawBattleData?.players?.p1?.active_questions);
+        const p2Qs = pick5(frozenRuntimePackage.p2_active.length ? frozenRuntimePackage.p2_active : rawBattleData?.players?.p2?.active_questions);
+        const sanitize = (qs) => qs.map((q, i) => ({
+          question_number: i + 1,
+          id: q.id,
+          chapter: q.chapter || '',
+          cbse_year: q.cbse_year || q.source_reference || '',
+          question: q.question,
+          options: q.options
+        }));
+        runtimeBattleState.tiebreaker = {
+          active: true,
+          started_at_ms: Date.now(),
+          ends_at_ms: Date.now() + (3 * 60 * 1000),
+          p1_secret: p1Qs,
+          p2_secret: p2Qs,
+          p1_delivery: sanitize(p1Qs),
+          p2_delivery: sanitize(p2Qs),
+          p1_answers: {},
+          p2_answers: {},
+          p1_score: 0,
+          p2_score: 0,
+          p1_time_ms: 0,
+          p2_time_ms: 0,
+          winner: null
+        };
+        broadcastSSE('tiebreaker_started', {
+          ends_at_ms: runtimeBattleState.tiebreaker.ends_at_ms,
+          total_questions: p1Qs.length
+        });
+      }
+      const tb = runtimeBattleState.tiebreaker;
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({
+        success: true,
+        ends_at_ms: tb.ends_at_ms,
+        p1_questions: tb.p1_delivery,
+        p2_questions: tb.p2_delivery,
+        p1_done: Object.keys(tb.p1_answers).length,
+        p2_done: Object.keys(tb.p2_answers).length,
+        winner: tb.winner
+      }));
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: err.message }));
+    }
+    return;
+  }
+
+  if (pathname === '/api/battle/tiebreaker/answer' && req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => body += chunk);
+    req.on('end', () => {
+      try {
+        const data = JSON.parse(body || '{}');
+        const player = data.player === 'p2' ? 'p2' : 'p1';
+        const qNum = parseInt(data.question_number, 10);
+        const sel = parseInt(data.selected_option, 10);
+        const elapsedMs = Math.max(0, Math.min(180000, Number(data.response_time_ms) || 1000));
+        const tb = runtimeBattleState.tiebreaker;
+        if (!tb || !tb.active) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'No active tie-breaker.' }));
+          return;
+        }
+        const secretList = player === 'p1' ? tb.p1_secret : tb.p2_secret;
+        const ansMap = player === 'p1' ? tb.p1_answers : tb.p2_answers;
+        const q = secretList[qNum - 1];
+        if (!q || isNaN(sel) || sel < 0 || sel > 3) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Invalid tie-breaker answer.' }));
+          return;
+        }
+        const correctIdx = typeof q.answer === 'number' ? q.answer : q.correct;
+        const isCorrect = sel === correctIdx;
+        ansMap[qNum] = { selected: sel, is_correct: isCorrect, time_ms: elapsedMs };
+
+        const recompute = (m) => {
+          const vals = Object.values(m);
+          return {
+            score: vals.filter(v => v.is_correct).length,
+            time_ms: vals.reduce((a, v) => a + v.time_ms, 0),
+            done: vals.length
+          };
+        };
+        const r1 = recompute(tb.p1_answers);
+        const r2 = recompute(tb.p2_answers);
+        tb.p1_score = r1.score; tb.p1_time_ms = r1.time_ms;
+        tb.p2_score = r2.score; tb.p2_time_ms = r2.time_ms;
+
+        let completed = false;
+        if (r1.done >= tb.p1_secret.length && r2.done >= tb.p2_secret.length) {
+          completed = true;
+          tb.active = false;
+          if (r1.score > r2.score) tb.winner = 'p1';
+          else if (r2.score > r1.score) tb.winner = 'p2';
+          else tb.winner = r1.time_ms <= r2.time_ms ? 'p1' : 'p2'; // Speed bonus breaks double tie!
+          const loser = tb.winner === 'p1' ? 'p2' : 'p1';
+          runtimeBattleState.winner = tb.winner;
+          runtimeBattleState.loser = loser;
+          runtimeBattleState.outcome_type = 'SUDDEN_DEATH_TIEBREAKER';
+          try {
+            db.db.prepare("UPDATE battles SET winner = ?, loser = ?, outcome_type = 'SUDDEN_DEATH_TIEBREAKER' WHERE id = ?")
+              .run(tb.winner, loser, runtimeBattleState.battle_id);
+          } catch (_) {}
+          broadcastSSE('tiebreaker_completed', {
+            winner: tb.winner,
+            loser,
+            p1_score: r1.score, p1_time_sec: Number((r1.time_ms / 1000).toFixed(1)),
+            p2_score: r2.score, p2_time_sec: Number((r2.time_ms / 1000).toFixed(1)),
+            runtimeBattleState
+          });
+        }
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          success: true,
+          completed,
+          winner: tb.winner,
+          p1_score: r1.score, p1_done: r1.done,
+          p2_score: r2.score, p2_done: r2.done
+        }));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: err.message }));
+      }
+    });
     return;
   }
 

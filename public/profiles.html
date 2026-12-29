@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f5f7">
+  <title>Profiles &amp; Focus Hub — Abhishek vs Anjali</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="apple-clean.css?v=2">
+  <style>
+    .hub-wrap { max-width: 1120px; margin: 0 auto; padding: 18px 20px 64px; }
+    .hub-hero {
+      background: #ffffff;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 26px;
+      padding: 24px 26px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.045);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .hub-title { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.03em; color: #1d1d1f; margin: 0; }
+    .hub-sub { font-size: 0.88rem; color: #6e6e73; margin-top: 4px; }
+    .player-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .ps-card {
+      border-radius: 22px;
+      padding: 18px 20px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.045);
+      text-align: left;
+      width: 100%;
+    }
+    .ps-card.p1 { background: #f4ced8; }
+    .ps-card.p2 { background: #c6dced; }
+    .ps-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.08); }
+    .ps-card.active { border-color: #1d1d1f; box-shadow: 0 12px 30px rgba(0,0,0,0.10); }
+    .ps-top { display: flex; justify-content: space-between; align-items: center; }
+    .ps-name { font-size: 1.25rem; font-weight: 800; color: #1d1d1f; }
+    .ps-pill { font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.75); color: #1d1d1f; }
+    .ps-meta { font-size: 0.82rem; font-weight: 600; color: rgba(29,29,31,0.75); margin-top: 6px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-tile {
+      background: #ffffff;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 20px;
+      padding: 16px 18px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+    .kpi-label { font-size: 0.7rem; font-weight: 800; color: #6e6e73; letter-spacing: 0.06em; }
+    .kpi-val { font-size: 1.65rem; font-weight: 800; color: #1d1d1f; margin-top: 4px; letter-spacing: -0.02em; }
+    .kpi-note { font-size: 0.74rem; color: #6e6e73; margin-top: 2px; }
+
+    .section-card {
+      background: #ffffff;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 24px;
+      padding: 20px 22px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.045);
+      margin-bottom: 18px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .section-title { font-size: 1.05rem; font-weight: 800; color: #1d1d1f; letter-spacing: -0.02em; }
+    .section-sub { font-size: 0.8rem; color: #6e6e73; }
+
+    .topic-list { display: grid; gap: 10px; }
+    .topic-row {
+      background: #f8fafc;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+    .topic-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .topic-name { font-size: 0.92rem; font-weight: 700; color: #1d1d1f; }
+    .prio-badge {
+      font-size: 0.68rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; letter-spacing: 0.04em;
+    }
+    .prio-HIGH { background: #fee2e2; color: #b91c1c; }
+    .prio-MEDIUM { background: #fef3c7; color: #b45309; }
+    .prio-LOW { background: #dcfce7; color: #15803d; }
+    .topic-bar-track { height: 8px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-top: 8px; }
+    .topic-bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+    .battle-card {
+      border: 1px solid rgba(0,0,0,0.07);
+      border-radius: 18px;
+      padding: 14px 16px;
+      background: #fafafc;
+      margin-bottom: 12px;
+    }
+    .battle-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; cursor: pointer;
+    }
+    .outcome-chip {
+      font-size: 0.7rem; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+    }
+    .outcome-WIN { background: #dcfce7; color: #15803d; }
+    .outcome-LOSS { background: #fee2e2; color: #b91c1c; }
+    .outcome-TIE { background: #fef3c7; color: #b45309; }
+    .outcome-STORED, .outcome-IN_PROGRESS { background: #e0f2fe; color: #0369a1; }
+
+    .mistake-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-left: 4px solid #ef4444;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .m-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .m-tag { font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #f1f5f9; color: #334155; }
+    .m-tag.src { background: #e0f2fe; color: #0369a1; }
+    .m-tag.ch { background: #f3e8ff; color: #7e22ce; }
+    .m-q { font-size: 0.9rem; font-weight: 700; color: #1d1d1f; margin-bottom: 6px; line-height: 1.45; }
+    .m-row { font-size: 0.82rem; margin: 3px 0; }
+    .m-wrong { color: #b91c1c; font-weight: 600; }
+    .m-right { color: #15803d; font-weight: 700; }
+    .m-why { color: #334155; margin-top: 5px; font-size: 0.8rem; line-height: 1.45; }
+    .m-hook {
+      margin-top: 6px; padding: 6px 10px; border-radius: 10px;
+      background: #fef9c3; color: #854d0e; font-size: 0.78rem; font-weight: 700;
+    }
+
+    .filter-input {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(0,0,0,0.12);
+      font-size: 0.82rem; min-width: 210px; background: #f8fafc;
+    }
+    .empty-state { text-align: center; padding: 24px; color: #6e6e73; font-size: 0.88rem; }
+
+    @media (max-width: 680px) {
+      .player-switcher { grid-template-columns: 1fr; }
+      .hub-wrap { padding: 12px 12px 64px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hub-wrap">
+    <header class="hub-hero">
+      <div>
+        <h1 class="hub-title">Profiles &amp; Topic Focus Hub</h1>
+        <div class="hub-sub">Har duel ka permanent record — Winner aur Runner-Up dono ki galatiyan + topic focus ek jagah!</div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="/" class="btn-secondary-sm" style="text-decoration:none;">← Back to Arena</a>
+        <a href="/official-result.html" class="btn-secondary-sm" style="text-decoration:none;">🏆 Night 1 Report</a>
+        <button class="btn-secondary-sm" onclick="loadHub()">🔄 Refresh</button>
+      </div>
+    </header>
+
+    <!-- Separate Sections Switcher -->
+    <div class="player-switcher">
+      <button class="ps-card p1 active" id="switchP1" onclick="selectPlayer('p1')">
+        <div class="ps-top">
+          <div class="ps-name">👦 Abhishek</div>
+          <span class="ps-pill">Class 10</span>
+        </div>
+        <div class="ps-meta" id="p1QuickMeta">Loading stored duels &amp; mistakes...</div>
+      </button>
+      <button class="ps-card p2" id="switchP2" onclick="selectPlayer('p2')">
+        <div class="ps-top">
+          <div class="ps-name">👧 Anjali</div>
+          <span class="ps-pill">Class 12</span>
+        </div>
+        <div class="ps-meta" id="p2QuickMeta">Loading stored duels &amp; mistakes...</div>
+      </button>
+    </div>
+
+    <!-- KPI Ribbon -->
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <!-- Topic Focus Section (Weakest First) -->
+    <section class="section-card">
+      <div class="section-head">
+        <div>
+          <div class="section-title">🎯 Focus Topics (Sabse Zyada Galatiyan Pehle)</div>
+          <div class="section-sub">In topics ko agle duel se pehle 10 min revise karo — permanent accuracy data</div>
+        </div>
+      </div>
+      <div class="topic-list" id="topicFocusList">
+        <div class="empty-state">Loading topic focus...</div>
+      </div>
+    </section>
+
+    <!-- Battle-by-Battle Stored History (Both Winner & Loser) -->
+    <section class="section-card">
+      <div class="section-head">
+        <div>
+          <div class="section-title">📚 Stored Duel History (Har Battle Ke Wrong Questions)</div>
+          <div class="section-sub">Winner ho ya Runner-Up — har battle ke galat sawal + explanation yahan permanently save hote hain</div>
+        </div>
+        <input class="filter-input" id="searchMistakeInput" type="text" placeholder="Search chapter or question..." oninput="renderSelectedProfile()">
+      </div>
+      <div id="battleHistoryList">
+        <div class="empty-state">Loading battle history...</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let allProfiles = { p1: null, p2: null };
+    let activePlayer = (new URLSearchParams(window.location.search).get('player') === 'p2') ? 'p2' : 'p1';
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    async function loadHub() {
+      try {
+        const res = await fetch('/api/profiles/history');
+        const data = await res.json();
+        if (!data.success || !data.profiles) return;
+        allProfiles = data.profiles;
+        updateQuickMeta('p1', allProfiles.p1);
+        updateQuickMeta('p2', allProfiles.p2);
+        renderSelectedProfile();
+      } catch (e) {
+        document.getElementById('battleHistoryList').innerHTML = '<div class="empty-state">Could not load profile hub: ' + esc(e.message) + '</div>';
+      }
+    }
+
+    function updateQuickMeta(pid, prof) {
+      const el = document.getElementById(pid === 'p1' ? 'p1QuickMeta' : 'p2QuickMeta');
+      if (!el || !prof) return;
+      const s = prof.stats;
+      el.textContent = `${s.wins}W • ${s.losses}L • ${s.total_mistakes_stored} Stored Mistakes • Avg ${s.avg_score}/60`;
+    }
+
+    function selectPlayer(pid) {
+      activePlayer = pid;
+      document.getElementById('switchP1').classList.toggle('active', pid === 'p1');
+      document.getElementById('switchP2').classList.toggle('active', pid === 'p2');
+      renderSelectedProfile();
+    }
+
+    function renderMistakeCard(m) {
+      return `
+        <div class="mistake-card">
+          <div class="m-tags">
+            ${m.question_number ? `<span class="m-tag">Q${m.question_number}</span>` : ''}
+            <span class="m-tag ch">🏷️ ${esc(m.chapter)}</span>
+            ${m.cbse_year ? `<span class="m-tag src">📘 ${esc(m.cbse_year)}</span>` : ''}
+            ${m.response_time_sec !== null ? `<span class="m-tag">⏱️ ${m.response_time_sec}s</span>` : ''}
+          </div>
+          <div class="m-q">${esc(m.question_text)}</div>
+          <div class="m-row m-wrong">❌ Wrong Answer: ${esc(m.selected_option_text)}</div>
+          <div class="m-row m-right">✅ Correct Answer: ${esc(m.correct_option_text)}</div>
+          ${m.explanation ? `<div class="m-why">💡 <strong>Why:</strong> ${esc(m.explanation)}</div>` : ''}
+          ${m.memory_trick ? `<div class="m-hook">🧠 ${esc(m.memory_trick)}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function renderSelectedProfile() {
+      const prof = allProfiles[activePlayer];
+      if (!prof) return;
+      const s = prof.stats;
+      const q = (document.getElementById('searchMistakeInput').value || '').trim().toLowerCase();
+
+      // KPI Tiles
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="kpi-tile"><div class="kpi-label">BATTLES PLAYED</div><div class="kpi-val">${s.total_battles}</div><div class="kpi-note">${s.ties} Tie(s)</div></div>
+        <div class="kpi-tile"><div class="kpi-label">WINS</div><div class="kpi-val" style="color:#15803d;">${s.wins}</div><div class="kpi-note">Champion finishes</div></div>
+        <div class="kpi-tile"><div class="kpi-label">LOSSES</div><div class="kpi-val" style="color:#b91c1c;">${s.losses}</div><div class="kpi-note">${s.punishments_served} Served</div></div>
+        <div class="kpi-tile"><div class="kpi-label">AVG SCORE</div><div class="kpi-val">${s.avg_score}</div><div class="kpi-note">Per duel</div></div>
+        <div class="kpi-tile"><div class="kpi-label">STORED MISTAKES</div><div class="kpi-val" style="color:#b45309;">${s.total_mistakes_stored}</div><div class="kpi-note">Saved permanently</div></div>
+      `;
+
+      // Topic Focus List
+      const tf = (prof.topic_focus || []).filter(t => !q || t.chapter.toLowerCase().includes(q));
+      const tfEl = document.getElementById('topicFocusList');
+      if (tf.length === 0) {
+        tfEl.innerHTML = '<div class="empty-state">🎉 Abhi tak koi weak topic recorded nahi hai! Battle finish hone ke baad automatic yahan aa jayega.</div>';
+      } else {
+        const maxWrong = Math.max(1, ...tf.map(t => t.wrong));
+        tfEl.innerHTML = tf.map(t => {
+          const pct = Math.round((t.wrong / maxWrong) * 100);
+          const color = t.priority === 'HIGH' ? '#ef4444' : (t.priority === 'MEDIUM' ? '#f59e0b' : '#22c55e');
+          const accText = t.accuracy_pct !== null ? ` • ${t.accuracy_pct}% accuracy` : '';
+          const spdText = t.avg_sec !== null ? ` • ${t.avg_sec}s avg` : '';
+          return `
+            <div class="topic-row">
+              <div class="topic-top">
+                <div class="topic-name">${esc(t.chapter)}</div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="font-size:0.78rem; font-weight:700; color:#475569;">${t.wrong} mistake(s)${accText}${spdText}</span>
+                  <span class="prio-badge prio-${t.priority}">${t.priority} FOCUS</span>
+                </div>
+              </div>
+              <div class="topic-bar-track">
+                <div class="topic-bar-fill" style="width:${Math.max(6, pct)}%; background:${color};"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Battle History List
+      const bhEl = document.getElementById('battleHistoryList');
+      const battles = (prof.battle_history || []);
+      if (battles.length === 0) {
+        bhEl.innerHTML = '<div class="empty-state">Abhi koi stored battle nahi hai. Aaj ka duel khatam hote hi automatic yahan store ho jayega!</div>';
+        return;
+      }
+
+      bhEl.innerHTML = battles.map((b, idx) => {
+        const filteredMistakes = (b.mistakes || []).filter(m =>
+          !q || m.question_text.toLowerCase().includes(q) || m.chapter.toLowerCase().includes(q)
+        );
+        if (q && filteredMistakes.length === 0 && !(b.chapter_label || '').toLowerCase().includes(q)) return '';
+        const scoreStr = b.score !== null ? `${b.score}/${b.total_questions}` : 'Archived';
+        return `
+          <div class="battle-card">
+            <div class="battle-head" onclick="const el=document.getElementById('bm_${idx}'); el.style.display=el.style.display==='none'?'block':'none';">
+              <div>
+                <div style="font-weight:800; font-size:0.95rem; color:#1d1d1f;">${esc(b.date)} • ${esc(b.battle_id)}</div>
+                <div style="font-size:0.78rem; color:#6e6e73; margin-top:2px;">${esc(b.chapter_label)}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span style="font-weight:800; font-size:0.88rem; color:#1d1d1f;">${scoreStr}</span>
+                <span class="outcome-chip outcome-${b.outcome}">${b.outcome}</span>
+                <span style="font-size:0.76rem; font-weight:700; color:#b45309;">${filteredMistakes.length} mistake(s) ▾</span>
+              </div>
+            </div>
+            <div id="bm_${idx}" style="display:${idx === 0 || q ? 'block' : 'none'}; margin-top:8px;">
+              ${filteredMistakes.length === 0
+                ? '<div style="font-size:0.82rem; color:#15803d; font-weight:700; padding:8px 0;">✨ Perfect paper or no mistakes matching filter!</div>'
+                : filteredMistakes.map(renderMistakeCard).join('')}
+            </div>
+          </div>
+        `;
+      }).join('') || '<div class="empty-state">No matches for your search filter.</div>';
+    }
+
+    selectPlayer(activePlayer);
+    loadHub();
+  </script>
+</body>
+</html>

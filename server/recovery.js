@@ -32,7 +32,7 @@ class ImpossibleStateDetector {
     }
 
     // 4. Question bounds
-    const maxQ = player.total_questions || 40;
+    const maxQ = player.total_questions || 60;
     if (qNum < 1 || qNum > maxQ) {
       return { allowed: false, reason: `Question number ${qNum} out of bounds [1-${maxQ}]` };
     }

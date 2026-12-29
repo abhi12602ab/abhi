@@ -1066,6 +1066,172 @@ function pruneCorrectKeepMistakes(battleId) {
   };
 }
 
+function getPlayerProfileHub(playerId) {
+  const pid = playerId === 'p2' ? 'p2' : 'p1';
+  const name = pid === 'p1' ? 'Abhishek' : 'Anjali';
+  const grade = pid === 'p1' ? 'Class 10' : 'Class 12';
+  const standings = db.prepare("SELECT * FROM season_standings WHERE player = ?").get(pid) || { wins: 0, losses: 0, punishments_served: 0 };
+
+  const battles = db.prepare("SELECT * FROM battles ORDER BY COALESCE(completed_at, created_at) DESC LIMIT 100").all();
+  const vaultMistakes = db.prepare("SELECT * FROM mistake_vault WHERE player_id = ? ORDER BY id DESC").all(pid);
+  const resultMistakes = db.prepare("SELECT * FROM battle_question_results WHERE player_id = ? AND is_correct = 0 ORDER BY battle_id DESC, question_number ASC").all(pid);
+  const allResultRows = db.prepare("SELECT battle_id, chapter, is_correct, response_time_ms FROM battle_question_results WHERE player_id = ?").all(pid);
+
+  // Deduplicate all mistakes (both winner and loser!)
+  const mistakeMap = new Map();
+  for (const r of resultMistakes) {
+    const key = `${r.battle_id}::${r.question_id}`;
+    if (!mistakeMap.has(key)) {
+      mistakeMap.set(key, {
+        battle_id: r.battle_id,
+        question_number: r.question_number,
+        question_id: r.question_id,
+        chapter: r.chapter || 'General',
+        question_text: r.question_text || '',
+        selected_option_text: r.selected_option_text || 'Unanswered / Skipped',
+        correct_option_text: r.correct_option_text || '',
+        explanation: r.explanation || '',
+        memory_trick: buildExamMemoryTrick(r.chapter, r.explanation),
+        cbse_year: r.source_reference || '',
+        response_time_sec: Number.isFinite(Number(r.response_time_ms)) ? Number((Number(r.response_time_ms) / 1000).toFixed(1)) : null,
+        saved_at: ''
+      });
+    }
+  }
+  for (const v of vaultMistakes) {
+    const key = `${v.battle_id}::${v.question_id}`;
+    if (!mistakeMap.has(key)) {
+      mistakeMap.set(key, {
+        battle_id: v.battle_id,
+        question_number: null,
+        question_id: v.question_id,
+        chapter: v.chapter || 'General',
+        question_text: v.question_text || '',
+        selected_option_text: v.selected_option_text || 'Unanswered / Skipped',
+        correct_option_text: v.correct_option_text || '',
+        explanation: v.explanation || '',
+        memory_trick: v.memory_trick || buildExamMemoryTrick(v.chapter, v.explanation),
+        cbse_year: v.cbse_year || '',
+        response_time_sec: null,
+        saved_at: v.saved_at || ''
+      });
+    } else if (v.memory_trick) {
+      mistakeMap.get(key).memory_trick = v.memory_trick;
+    }
+  }
+
+  const allMistakes = Array.from(mistakeMap.values());
+
+  // Topic Focus Breakdown (most mistakes first + accuracy if full rows exist)
+  const topicStats = new Map();
+  for (const row of allResultRows) {
+    const ch = row.chapter || 'General';
+    if (!topicStats.has(ch)) topicStats.set(ch, { chapter: ch, total: 0, correct: 0, wrong: 0, time_ms: 0, timed: 0 });
+    const st = topicStats.get(ch);
+    st.total++;
+    if (row.is_correct === 1) st.correct++;
+    else st.wrong++;
+    if (Number.isFinite(Number(row.response_time_ms)) && Number(row.response_time_ms) > 0) {
+      st.time_ms += Number(row.response_time_ms);
+      st.timed++;
+    }
+  }
+  // Ensure vault-only mistakes also appear in topic focus
+  for (const m of allMistakes) {
+    const ch = m.chapter || 'General';
+    if (!topicStats.has(ch)) {
+      topicStats.set(ch, { chapter: ch, total: 0, correct: 0, wrong: 0, time_ms: 0, timed: 0 });
+    }
+    const st = topicStats.get(ch);
+    if (st.total === 0) st.wrong++;
+  }
+
+  const topicFocus = Array.from(topicStats.values()).map(st => ({
+    chapter: st.chapter,
+    total_seen: st.total,
+    correct: st.correct,
+    wrong: st.wrong,
+    accuracy_pct: st.total > 0 ? Math.round((st.correct / st.total) * 100) : null,
+    avg_sec: st.timed > 0 ? Number((st.time_ms / st.timed / 1000).toFixed(1)) : null,
+    priority: st.wrong >= 5 ? 'HIGH' : (st.wrong >= 2 ? 'MEDIUM' : 'LOW')
+  })).sort((a, b) => b.wrong - a.wrong);
+
+  // Per-battle history with attached mistakes for BOTH winner and loser
+  const mistakesByBattle = new Map();
+  for (const m of allMistakes) {
+    if (!mistakesByBattle.has(m.battle_id)) mistakesByBattle.set(m.battle_id, []);
+    mistakesByBattle.get(m.battle_id).push(m);
+  }
+
+  let ties = 0;
+  let scoreSum = 0;
+  let battleCount = 0;
+  const battleHistory = battles.map(b => {
+    const isP1 = pid === 'p1';
+    const myScore = isP1 ? Number(b.p1_score || 0) : Number(b.p2_score || 0);
+    const oppScore = isP1 ? Number(b.p2_score || 0) : Number(b.p1_score || 0);
+    const myChapter = isP1 ? (b.p1_grade_chapter || '') : (b.p2_grade_chapter || '');
+    const outcome = b.winner === pid ? 'WIN' : (b.winner === 'tie' ? 'TIE' : (b.winner ? 'LOSS' : 'IN_PROGRESS'));
+    if (outcome === 'TIE') ties++;
+    if (b.state === 'COMPLETED') { scoreSum += myScore; battleCount++; }
+    const bMistakes = mistakesByBattle.get(b.id) || [];
+    const totalQ = myScore + bMistakes.length >= 50 ? 60 : (myScore > 40 ? 60 : 40);
+    return {
+      battle_id: b.id,
+      date: b.date,
+      state: b.state,
+      outcome,
+      score: myScore,
+      opponent_score: oppScore,
+      total_questions: totalQ,
+      chapter_label: myChapter,
+      punishment_selected: b.punishment_selected || null,
+      completed_at: b.completed_at || b.created_at,
+      mistakes_count: bMistakes.length,
+      mistakes: bMistakes
+    };
+  });
+
+  // Also include orphan vault battles (e.g., archived history not in battles table)
+  const knownIds = new Set(battleHistory.map(b => b.battle_id));
+  for (const [bid, list] of mistakesByBattle.entries()) {
+    if (!knownIds.has(bid)) {
+      battleHistory.push({
+        battle_id: bid,
+        date: bid.replace(/[^\d]/g, '').slice(0, 8) || 'Archived',
+        state: 'ARCHIVED',
+        outcome: 'STORED',
+        score: null,
+        opponent_score: null,
+        total_questions: 60,
+        chapter_label: [...new Set(list.map(x => x.chapter))].join(' + '),
+        punishment_selected: null,
+        completed_at: list[0]?.saved_at || '',
+        mistakes_count: list.length,
+        mistakes: list
+      });
+    }
+  }
+
+  return {
+    player_id: pid,
+    name,
+    grade,
+    stats: {
+      wins: Number(standings.wins || 0),
+      losses: Number(standings.losses || 0),
+      ties,
+      punishments_served: Number(standings.punishments_served || 0),
+      total_battles: battleCount,
+      avg_score: battleCount > 0 ? Number((scoreSum / battleCount).toFixed(1)) : 0,
+      total_mistakes_stored: allMistakes.length
+    },
+    topic_focus: topicFocus,
+    battle_history: battleHistory,
+    all_mistakes: allMistakes
+  };
+}
+
 module.exports = {
   getPlayerScore,
   db,
@@ -1118,5 +1284,6 @@ module.exports = {
   buildExamMemoryTrick,
   saveMistakesToVault,
   getMistakeVault,
-  pruneCorrectKeepMistakes
+  pruneCorrectKeepMistakes,
+  getPlayerProfileHub
 };

@@ -131,7 +131,7 @@ function initSSE() {
       const opponentName = data.player === 'p1' ? 'Abhishek' : 'Anjali';
       const sub = document.getElementById('resultsSub');
       if (sub) {
-        const totalQ = currentBattleState?.[myRole]?.total_questions || 40;
+        const totalQ = currentBattleState?.[myRole]?.total_questions || 60;
         sub.textContent = `You finished your paper! Waiting for ${opponentName} to complete (Answered ${data.answers_count || 0}/${totalQ})...`;
       }
     }
@@ -238,6 +238,11 @@ async function syncState() {
 function applyState(state) {
   if (!state) return;
   currentBattleState = state;
+  window.currentState = state;
+  const tugT1 = document.getElementById('tugP1Total');
+  const tugT2 = document.getElementById('tugP2Total');
+  if (tugT1 && state.p1?.total_questions) tugT1.textContent = state.p1.total_questions;
+  if (tugT2 && state.p2?.total_questions) tugT2.textContent = state.p2.total_questions;
 
   // Update presence pills and ready badges
   const p1Pill = document.getElementById('p1OnlinePill');
@@ -653,7 +658,7 @@ async function enterArena() {
   triggerAutoFullscreen();
 
   // Initialize interactive question palette and load any past answers
-  const totalQ = currentBattleState?.[myRole]?.total_questions || 40;
+  const totalQ = currentBattleState?.[myRole]?.total_questions || 60;
   initQuestionPalette(totalQ);
   await loadExistingAnswers();
   updateExamStatusBar();
@@ -731,7 +736,11 @@ async function loadExistingAnswers() {
 }
 
 // Build 1-40 interactive button grid
-function initQuestionPalette(totalQ = 40) {
+function initQuestionPalette(totalQ = 60) {
+  const elTitle = document.getElementById('paletteDrawerTitle');
+  if (elTitle) elTitle.textContent = `📋 ${totalQ}-Question Jump Board:`;
+  const elToggle = document.getElementById('togglePaletteBtn');
+  if (elToggle) elToggle.innerHTML = `📑 Question Palette (1-${totalQ}) <span id="paletteToggleArrow">${(document.getElementById('questionPaletteDrawer')?.style.display === 'block') ? '▲' : '▼'}</span>`;
   const grid = document.getElementById('paletteGrid');
   if (!grid) return;
   grid.innerHTML = '';
@@ -818,7 +827,7 @@ async function clearCurrentResponse() {
 
 // Recalculate counts & update Status Bar and Palette Badges
 function updateExamStatusBar() {
-  const totalQ = currentQuestion ? (currentQuestion.total_questions || 40) : (currentBattleState?.[myRole]?.total_questions || 40);
+  const totalQ = currentQuestion ? (currentQuestion.total_questions || 60) : (currentBattleState?.[myRole]?.total_questions || 60);
 
   const answeredKeys = Object.keys(userAnswersCache).filter(k => {
     const v = userAnswersCache[k];
@@ -878,7 +887,7 @@ function renderQuestion(q, previouslySelected = null) {
   questionStartTime = Date.now();
 
   const qNum = q.question_number;
-  const totalQ = q.total_questions || 40;
+  const totalQ = q.total_questions || 60;
 
   // Sync cache if previouslySelected provided by server
   if (previouslySelected !== null && previouslySelected !== undefined) {
@@ -889,11 +898,34 @@ function renderQuestion(q, previouslySelected = null) {
   document.getElementById('qIndexPill').textContent = `QUESTION ${qNum} OF ${totalQ}`;
   document.getElementById('qDiffBadge').textContent = (q.difficulty || 'MEDIUM').toUpperCase();
 
+  const sourceBadge = document.getElementById('qSourceBadge');
+  if (sourceBadge) {
+    const srcText = q.cbse_year || q.source_reference || '';
+    if (srcText) {
+      sourceBadge.textContent = `📘 ${srcText}`;
+      sourceBadge.style.display = 'inline-block';
+    } else {
+      sourceBadge.style.display = 'none';
+    }
+  }
+
+  const chapterBadge = document.getElementById('qChapterBadge');
+  if (chapterBadge) {
+    if (q.chapter) {
+      chapterBadge.textContent = `🏷️ ${q.chapter}`;
+      chapterBadge.style.display = 'inline-block';
+    } else {
+      chapterBadge.style.display = 'none';
+    }
+  }
+
   const olyBadge = document.getElementById('qOlyBadge');
-  if (q.olympiad || (q.difficulty && q.difficulty.toUpperCase() === 'OLYMPIAD')) {
-    olyBadge.style.display = 'inline-block';
-  } else {
-    olyBadge.style.display = 'none';
+  if (olyBadge) {
+    if (q.olympiad === true) {
+      olyBadge.style.display = 'inline-block';
+    } else {
+      olyBadge.style.display = 'none';
+    }
   }
 
   document.getElementById('qText').textContent = q.question;
@@ -966,7 +998,7 @@ async function goToPrevQuestion() {
 
 // Submit Duel Paper to server with confirmation summary
 async function submitBattlePaper() {
-  const totalQ = currentQuestion ? (currentQuestion.total_questions || 40) : (currentBattleState?.[myRole]?.total_questions || 40);
+  const totalQ = currentQuestion ? (currentQuestion.total_questions || 60) : (currentBattleState?.[myRole]?.total_questions || 60);
   const answeredCount = Object.keys(userAnswersCache).filter(k => userAnswersCache[k] !== null && userAnswersCache[k] !== undefined).length;
   const leftCount = Math.max(0, totalQ - answeredCount);
   const reviewCount = markedForReview.size;
@@ -1017,7 +1049,7 @@ async function submitBattlePaper() {
 async function goToNextQuestion() {
   if (!currentQuestion) return;
   const targetQ = currentQuestion.question_number + 1;
-  const totalQ = currentQuestion.total_questions || 40;
+  const totalQ = currentQuestion.total_questions || 60;
 
   if (targetQ > totalQ) {
     await submitBattlePaper();
@@ -1574,7 +1606,7 @@ function showResultsView(data) {
     const opponentName = myRole === 'p1' ? 'Anjali' : 'Abhishek';
     const opponentQ = state[opponent] ? state[opponent].answers_count : 0;
     const myAnswered = state[myRole] ? state[myRole].answers_count : (Object.keys(userAnswersCache).length || 0);
-    const totalQ = state.p1?.total_questions || 40;
+    const totalQ = state.p1?.total_questions || 60;
     if (trophy) trophy.textContent = "⏳";
     if (title) title.textContent = "PAPER SUBMITTED • AWAITING OPPONENT";
     if (sub) {
@@ -1605,24 +1637,30 @@ function showResultsView(data) {
   if (solutionsCard) solutionsCard.style.display = '';
 
   if (state.winner === 'p1') {
-    const totalQ = state.p1?.total_questions || 40;
+    const totalQ = state.p1?.total_questions || 60;
     if (trophy) trophy.textContent = "🏆";
     if (title) title.textContent = "🏆 ABHISHEK WINS THE DUEL!";
     if (sub) sub.textContent = `Abhishek scored ${state.p1.score}/${totalQ} vs Anjali's ${state.p2.score}/${totalQ}`;
+    const tbBanner = document.getElementById('tieBreakerBanner');
+    if (tbBanner) tbBanner.style.display = 'none';
   } else if (state.winner === 'p2') {
-    const totalQ = state.p2?.total_questions || 40;
+    const totalQ = state.p2?.total_questions || 60;
     if (trophy) trophy.textContent = "🏆";
     if (title) title.textContent = "🏆 ANJALI WINS THE DUEL!";
     if (sub) sub.textContent = `Anjali scored ${state.p2.score}/${totalQ} vs Abhishek's ${state.p1.score}/${totalQ}`;
+    const tbBanner = document.getElementById('tieBreakerBanner');
+    if (tbBanner) tbBanner.style.display = 'none';
   } else {
-    const totalQ = state.p1?.total_questions || 40;
+    const totalQ = state.p1?.total_questions || 60;
     if (trophy) trophy.textContent = "⚖️";
     if (title) title.textContent = "⚖️ IT'S A PERFECT DEADLOCK!";
-    if (sub) sub.textContent = `Both scored ${state.p1.score}/${totalQ}!`;
+    if (sub) sub.textContent = `Both scored ${state.p1.score}/${totalQ}! Play the Sudden-Death Tie-Breaker below!`;
+    const tbBanner = document.getElementById('tieBreakerBanner');
+    if (tbBanner) tbBanner.style.display = 'block';
   }
 
   // Scorecards
-  const totalQ = state.p1?.total_questions || 40;
+  const totalQ = state.p1?.total_questions || 60;
   safeSetText('p1FinalScore', `${state.p1.score}/${totalQ}`);
   safeSetText('p1FinalPercent', `${((state.p1.score / totalQ) * 100).toFixed(0)}% Accuracy`);
 
@@ -1902,7 +1940,7 @@ async function loadSolutions() {
       data.questions.forEach((q, idx) => {
         const div = document.createElement('div');
         div.className = 'solution-item';
-        const ansIdx = q.answer !== undefined ? q.answer : 0;
+        const ansIdx = typeof q.answer === 'number' ? q.answer : (typeof q.correct === 'number' ? q.correct : 0);
         const ansOptText = (q.options && q.options[ansIdx]) ? escapeHtml(q.options[ansIdx]) : '';
         div.innerHTML = `
           <div class="solution-q">Q${idx + 1}: ${escapeHtml(q.question)}</div>
@@ -1951,8 +1989,8 @@ function renderDiagnosticsView() {
   }
 
   const summary = currentDetailedResults.summary || {};
-  const p1Sum = summary.p1 || { score: 0, total: 40, accuracy_percent: 0, wrong_count: 0, unattempted_count: 0 };
-  const p2Sum = summary.p2 || { score: 0, total: 40, accuracy_percent: 0, wrong_count: 0, unattempted_count: 0 };
+  const p1Sum = summary.p1 || { score: 0, total: 60, accuracy_percent: 0, wrong_count: 0, unattempted_count: 0 };
+  const p2Sum = summary.p2 || { score: 0, total: 60, accuracy_percent: 0, wrong_count: 0, unattempted_count: 0 };
 
   // Update tabs
   safeSetText('p1ScoreBadgeReview', `${p1Sum.score}/${p1Sum.total} (${p1Sum.accuracy_percent}%)`);
@@ -2009,7 +2047,7 @@ function renderDiagnosticsView() {
   // Update Filter Counters: mistakes includes wrong + unattempted
   const totalMistakesAndUnattempted = (curSum.wrong_count || 0) + (curSum.unattempted_count || 0);
   safeSetText('filterMistakesCount', totalMistakesAndUnattempted);
-  safeSetText('filterAllCount', curSum.total || 40);
+  safeSetText('filterAllCount', curSum.total || 60);
 
   renderQuestionsList();
 }
@@ -2595,7 +2633,7 @@ async function renderSmartPaletteGrid() {
     const b = document.createElement('button');
     b.textContent = String(i);
     const isAnswered = answeredMap[i] !== undefined;
-    const isReview = (typeof markedForReviewSet !== 'undefined' && markedForReviewSet && markedForReviewSet.has(i));
+    const isReview = (typeof markedForReview !== 'undefined' && markedForReview && markedForReview.has(i));
     const lockedBack = isVeto && i < curQ;
     b.style.padding = '7px 0';
     b.style.borderRadius = '8px';
@@ -2609,8 +2647,8 @@ async function renderSmartPaletteGrid() {
     b.disabled = lockedBack;
     b.onclick = () => {
       if (lockedBack) return;
-      if (typeof loadQuestionByNumber === 'function') loadQuestionByNumber(i);
-      else if (typeof fetchQuestion === 'function') fetchQuestion(i);
+      if (typeof fetchQuestionByNumber === 'function') fetchQuestionByNumber(i);
+      else if (typeof loadQuestionByNumber === 'function') loadQuestionByNumber(i);
       toggleSmartPaletteDrawer();
     };
     grid.appendChild(b);
@@ -2854,14 +2892,16 @@ async function loadSideBySideCompare() {
     const res = await fetch('/api/battle/compare');
     if (!res.ok) return;
     const d = await res.json();
-    const card = (p, bg, border, emoji) =>
-      '<div style="padding:14px;border-radius:14px;background:' + bg + ';border:1.5px solid ' + border + ';">' +
-      '<div style="font-weight:900;font-size:0.95rem;margin-bottom:8px;">' + emoji + ' ' + p.name + (d.winner === p.player ? ' 👑' : '') + '</div>' +
+    const card = (p, bg, border, emoji) => {
+      const speedBadge = d.speed_bonus_winner === p.player ? ' <span style="font-size:0.7rem;background:#fef3c7;color:#92400e;padding:2px 7px;border-radius:999px;">⚡ Faster</span>' : '';
+      return '<div style="padding:14px;border-radius:14px;background:' + bg + ';border:1.5px solid ' + border + ';">' +
+      '<div style="font-weight:900;font-size:0.95rem;margin-bottom:8px;">' + emoji + ' ' + p.name + (d.winner === p.player ? ' 👑' : '') + speedBadge + '</div>' +
       '<div>🎯 Accuracy: <strong>' + p.accuracy_pct + '%</strong></div>' +
       '<div>✅ Correct: <strong>' + p.correct + '</strong> | ❌ Wrong: <strong>' + p.wrong + '</strong></div>' +
       '<div>⏭ Skipped: <strong>' + p.skipped + '</strong> / ' + p.total + '</div>' +
       '<div>⏱️ Avg Speed: <strong>' + p.avg_sec_per_q + ' sec/Q</strong></div>' +
       '</div>';
+    };
     body.innerHTML = card(d.p1, '#f0fdf4', '#86efac', '👦') + card(d.p2, '#f0f9ff', '#7dd3fc', '👧');
   } catch (_) {}
 }
@@ -2877,7 +2917,7 @@ async function openPreSubmitAudit() {
     const d = await res.json();
     answered = Object.keys(d.answers || {}).length;
   } catch (_) {}
-  const review = (typeof markedForReviewSet !== 'undefined' && markedForReviewSet) ? markedForReviewSet.size : 0;
+  const review = (typeof markedForReview !== 'undefined' && markedForReview) ? markedForReview.size : 0;
   const unanswered = Math.max(0, total - answered);
   box.innerHTML =
     '<div style="padding:10px;border-radius:10px;background:#bbf7d0;color:#14532d;font-weight:900;"><div>' + answered + '</div><div style="font-size:0.7rem;">ANSWERED</div></div>' +
@@ -3001,4 +3041,108 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
   setInterval(hookSFX, 1200);
+});
+
+// =============================================================
+// FEATURE #2: SUDDEN-DEATH TIE-BREAKER (5Q, 3 MIN, SPEED BREAKS TIE)
+// =============================================================
+let __tbQuestions = [];
+let __tbIndex = 0;
+let __tbQStartMs = 0;
+let __tbTimer = null;
+
+async function startTieBreaker() {
+  try {
+    const res = await fetch('/api/battle/tiebreaker/start', { method: 'POST' });
+    const d = await res.json();
+    if (!res.ok || !d.success) {
+      alert(d.error || 'Could not start tie-breaker.');
+      return;
+    }
+    __tbQuestions = myRole === 'p2' ? (d.p2_questions || []) : (d.p1_questions || []);
+    __tbIndex = 0;
+    const modal = document.getElementById('tieBreakerModal');
+    if (modal) modal.style.display = 'flex';
+    if (__tbTimer) clearInterval(__tbTimer);
+    __tbTimer = setInterval(() => {
+      const left = Math.max(0, Math.ceil((d.ends_at_ms - Date.now()) / 1000));
+      const el = document.getElementById('tbTimerText');
+      if (el) el.textContent = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0');
+      if (left <= 0 && __tbTimer) { clearInterval(__tbTimer); __tbTimer = null; }
+    }, 500);
+    renderTieBreakerQuestion();
+  } catch (e) {
+    alert('Tie-breaker error: ' + e.message);
+  }
+}
+
+function renderTieBreakerQuestion() {
+  const q = __tbQuestions[__tbIndex];
+  const meta = document.getElementById('tbMetaText');
+  const qEl = document.getElementById('tbQuestionText');
+  const grid = document.getElementById('tbOptionsGrid');
+  const status = document.getElementById('tbStatusNote');
+  if (!q) {
+    if (qEl) qEl.textContent = 'All 5 tie-breaker questions submitted! Waiting for sibling...';
+    if (grid) grid.innerHTML = '';
+    if (status) status.textContent = 'Jaise hi dono finish karenge, Champion automatically declare hoga!';
+    return;
+  }
+  __tbQStartMs = Date.now();
+  if (meta) meta.textContent = `Question ${__tbIndex + 1} of ${__tbQuestions.length}` + (q.cbse_year ? ` • 📘 ${q.cbse_year}` : '');
+  if (qEl) qEl.textContent = q.question;
+  if (status) status.textContent = '';
+  if (grid) {
+    grid.innerHTML = '';
+    (q.options || []).forEach((opt, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.textContent = `${['A','B','C','D'][idx]}. ${opt}`;
+      btn.onclick = () => submitTieBreakerAnswer(q.question_number, idx);
+      grid.appendChild(btn);
+    });
+  }
+}
+
+async function submitTieBreakerAnswer(qNum, selIdx) {
+  const elapsed = Date.now() - __tbQStartMs;
+  try {
+    const res = await fetch('/api/battle/tiebreaker/answer', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ player: myRole, question_number: qNum, selected_option: selIdx, response_time_ms: elapsed })
+    });
+    const d = await res.json();
+    __tbIndex++;
+    if (d.completed) {
+      if (__tbTimer) { clearInterval(__tbTimer); __tbTimer = null; }
+      const modal = document.getElementById('tieBreakerModal');
+      if (modal) modal.style.display = 'none';
+      const wName = d.winner === 'p1' ? 'Abhishek' : 'Anjali';
+      alert(`🏆 Sudden-Death Champion: ${wName}!\nAbhishek: ${d.p1_score}/5 | Anjali: ${d.p2_score}/5`);
+      syncState();
+      return;
+    }
+    renderTieBreakerQuestion();
+  } catch (e) {
+    alert('Could not submit tie-breaker answer: ' + e.message);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const hookTB = () => {
+    if (typeof eventSource !== 'undefined' && eventSource && !eventSource.__tbHooked) {
+      eventSource.__tbHooked = true;
+      eventSource.addEventListener('tiebreaker_completed', (e) => {
+        try {
+          const d = JSON.parse(e.data);
+          if (__tbTimer) { clearInterval(__tbTimer); __tbTimer = null; }
+          const modal = document.getElementById('tieBreakerModal');
+          if (modal) modal.style.display = 'none';
+          if (d.runtimeBattleState) applyState(d.runtimeBattleState);
+        } catch (_) {}
+      });
+    }
+  };
+  setInterval(hookTB, 1200);
 });

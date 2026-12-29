@@ -37,7 +37,7 @@
       </div>
 
       <div id="activeTimerBadge" class="timer-badge" style="display: none;">
-        ⏱️ <span id="activeTimerText">30:00</span>
+        ⏱️ <span id="activeTimerText">60:00</span>
       </div>
     </header>
     <!-- Apple-Style Minimal Quick-Nav Strip (Crisp Vector Icons, No Emojis) -->
@@ -47,12 +47,12 @@
         <div class="apple-icon-label">Arena Lobby</div>
       </a>
       <a href="/#player1Card" class="apple-icon-tile">
-        <img src="assets/tile-physics.jpg" alt="Class 10 Physics" class="apple-icon-box" style="object-fit:cover;padding:0;background:#f4ced8;">
-        <div class="apple-icon-label">Physics 60Q</div>
+        <img src="assets/tile-physics.jpg" alt="Class 10 SST" class="apple-icon-box" style="object-fit:cover;padding:0;background:#f4ced8;">
+        <div class="apple-icon-label">SST 60Q</div>
       </a>
       <a href="/#player2Card" class="apple-icon-tile">
-        <img src="assets/tile-biology.svg" alt="Class 12 Biology" class="apple-icon-box" style="object-fit:cover;padding:0;background:#c6dced;">
-        <div class="apple-icon-label">Biology 60Q</div>
+        <img src="assets/tile-biology.svg" alt="Class 12 Chemistry" class="apple-icon-box" style="object-fit:cover;padding:0;background:#c6dced;">
+        <div class="apple-icon-label">Chem 60Q</div>
       </a>
       <a href="/punishments.html" class="apple-icon-tile">
         <img src="assets/tile-wheel.svg" alt="Punishment Wheel" class="apple-icon-box" style="object-fit:cover;padding:0;background:#cdc0e3;">
@@ -65,6 +65,10 @@
       <a href="/preview-arena.html" class="apple-icon-tile">
         <img src="assets/tile-preview.svg" alt="Inside Preview" class="apple-icon-box" style="object-fit:cover;padding:0;background:#fbe69d;">
         <div class="apple-icon-label">Inside Preview</div>
+      </a>
+      <a href="/profiles.html" class="apple-icon-tile">
+        <div class="apple-icon-box" style="background:#f4ced8;font-size:1.55rem;">🎯</div>
+        <div class="apple-icon-label">Profiles Hub</div>
       </a>
       <a href="#mistakeVaultCard" class="apple-icon-tile">
         <img src="assets/tile-vault.svg" alt="Mistake Vault" class="apple-icon-box" style="object-fit:cover;padding:0;background:#ececf1;">
@@ -126,7 +130,7 @@
             <em>Print Culture and the Modern World</em> 📖
           </div>
           <div class="player-card-meta">
-            <span>60 Questions</span> • <span>Latest NCERT Aligned</span> • <span>CBSE & Olympiad Benchmark</span>
+            <span>60 Questions</span> • <span>CBSE PYQs Only</span> • <span>Year-Tagged Source</span>
           </div>
           <div class="player-card-status">
             <span class="status-indicator" id="p1StatusText">👉 Click to Select as You</span>
@@ -146,7 +150,7 @@
             <em>Biodiversity and Conservation (Non-Numerical)</em> 🌍
           </div>
           <div class="player-card-meta">
-            <span>60 Questions</span> • <span>Latest NCERT Rationalized</span> • <span>NEET & NSEB Benchmark</span>
+            <span>60 Questions</span> • <span>CBSE PYQs Only</span> • <span>Non-Numerical Year-Tagged</span>
           </div>
           <div class="player-card-status">
             <span class="status-indicator" id="p2StatusText">👉 Click to Select as You</span>
@@ -292,11 +296,11 @@
         <div class="tug-meta-row">
           <div class="tug-player-info p1-info">
             <span class="tug-avatar">👦</span>
-            <span>ABHISHEK: <strong id="tugP1Score">0</strong>/40</span>
+            <span>ABHISHEK: <strong id="tugP1Score">0</strong>/<span id="tugP1Total">60</span></span>
           </div>
           <div class="tug-center-tag">⚡ LIVE TUG-OF-WAR ARENA ⚡</div>
           <div class="tug-player-info p2-info">
-            <span>ANJALI: <strong id="tugP2Score">0</strong>/40</span>
+            <span>ANJALI: <strong id="tugP2Score">0</strong>/<span id="tugP2Total">60</span></span>
             <span class="tug-avatar">👧</span>
           </div>
         </div>
@@ -317,7 +321,7 @@
           </div>
           <div class="status-chip chip-left" title="Questions Left to Answer">
             <span class="chip-dot dot-grey"></span>
-            <span class="chip-text">Left: <strong id="statusCountLeft">40</strong></span>
+            <span class="chip-text">Left: <strong id="statusCountLeft">60</strong></span>
           </div>
           <div class="status-chip chip-review" title="Marked for Review">
             <span class="chip-dot dot-purple"></span>
@@ -325,14 +329,14 @@
           </div>
         </div>
         <button class="btn-palette-toggle" id="togglePaletteBtn" onclick="toggleQuestionPalette()">
-          📑 Question Palette (1-40) <span id="paletteToggleArrow">▼</span>
+          📑 Question Palette (1-60) <span id="paletteToggleArrow">▼</span>
         </button>
       </div>
 
       <!-- INTERACTIVE 1-40 QUESTION PALETTE DRAWER -->
       <div class="palette-drawer" id="questionPaletteDrawer" style="display: none;">
         <div class="palette-header">
-          <span class="palette-title">📋 40-Question Jump Board:</span>
+          <span class="palette-title" id="paletteDrawerTitle">📋 60-Question Jump Board:</span>
           <div class="palette-legend">
             <span class="leg-item"><span class="leg-dot dot-green"></span> Answered</span>
             <span class="leg-item"><span class="leg-dot dot-purple"></span> Marked for Review</span>
@@ -349,10 +353,12 @@
       <!-- Question Card Container -->
       <div class="q-card" id="qCard">
         <div class="q-card-header">
-          <div class="q-index-pill" id="qIndexPill">QUESTION 1 OF 40</div>
+          <div class="q-index-pill" id="qIndexPill">QUESTION 1 OF 60</div>
           <div class="q-badge-row">
             <span class="badge diff" id="qDiffBadge">MEDIUM</span>
-            <span class="badge oly" id="qOlyBadge" style="display: none;">🌟 OLYMPIAD BENCHMARK</span>
+            <span class="badge source" id="qSourceBadge" style="background:#e0f2fe; color:#0369a1; border:1px solid #7dd3fc; display:none;">📘 CBSE PYQ</span>
+            <span class="badge chapter" id="qChapterBadge" style="background:#f3e8ff; color:#7e22ce; border:1px solid #d8b4fe; display:none;"></span>
+            <span class="badge oly" id="qOlyBadge" style="display: none;">🌟 OLYMPIAD</span>
           </div>
         </div>
 
@@ -384,7 +390,7 @@
 
         <!-- Submit Strip -->
         <div class="exam-submit-strip">
-          <span class="nav-q-indicator" id="navIndicator">Q 1 of 40</span>
+          <span class="nav-q-indicator" id="navIndicator">Q 1 of 60</span>
           <button class="btn-exam submit" id="finishDuelBtn" onclick="submitBattlePaper()">
             🏁 Finish & Submit Paper
           </button>
@@ -464,16 +470,21 @@
       </div>
 
       <!-- Scoreboard Cards -->
+      <div id="tieBreakerBanner" style="display:none; margin:12px 0; padding:16px 18px; border-radius:18px; background:linear-gradient(135deg,#fef3c7,#ffedd5); border:2px solid #f59e0b; text-align:center;">
+        <div style="font-size:1rem; font-weight:900; color:#92400e;">⚡ PERFECT TIE! SUDDEN-DEATH TIE-BREAKER UNLOCKED</div>
+        <div style="font-size:0.84rem; color:#78350f; margin:4px 0 10px;">5 Ultra-Hard CBSE PYQs • 3 Minutes • Speed breaks double tie!</div>
+        <button class="btn-action primary" onclick="startTieBreaker()">⚡ Start 5-Q Sudden-Death Round</button>
+      </div>
       <div class="scores-grid">
         <div class="score-card" id="p1ScoreCard">
           <div class="score-role">👦 ABHISHEK (CLASS 10)</div>
-          <div class="score-num" id="p1FinalScore">0/40</div>
+          <div class="score-num" id="p1FinalScore">0/60</div>
           <div class="score-percent" id="p1FinalPercent">0% Accuracy</div>
         </div>
 
         <div class="score-card" id="p2ScoreCard">
           <div class="score-role">👧 ANJALI (CLASS 12)</div>
-          <div class="score-num" id="p2FinalScore">0/40</div>
+          <div class="score-num" id="p2FinalScore">0/60</div>
           <div class="score-percent" id="p2FinalPercent">0% Accuracy</div>
         </div>
       </div>
@@ -528,10 +539,10 @@
         <!-- Sibling Paper Selector Tabs -->
         <div class="diag-player-tabs">
           <button class="diag-tab active" id="tabReviewP1" onclick="switchReviewPlayer('p1')">
-            👦 Abhishek (Class 10) • <span id="p1ScoreBadgeReview">--/40</span>
+            👦 Abhishek (Class 10) • <span id="p1ScoreBadgeReview">--/60</span>
           </button>
           <button class="diag-tab" id="tabReviewP2" onclick="switchReviewPlayer('p2')">
-            👧 Anjali (Class 12) • <span id="p2ScoreBadgeReview">--/40</span>
+            👧 Anjali (Class 12) • <span id="p2ScoreBadgeReview">--/60</span>
           </button>
         </div>
 
@@ -797,6 +808,20 @@
     </div>
   </div>
 
-  <script src="app.js?v=13"></script>
+  <!-- === FEATURE #2: SUDDEN-DEATH TIE-BREAKER MODAL === -->
+  <div class="modal-backdrop" id="tieBreakerModal" style="display:none; z-index:99994;">
+    <div class="modal-card" style="max-width:560px; padding:24px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div style="font-weight:900; font-size:1.05rem; color:#92400e;">⚡ SUDDEN-DEATH TIE-BREAKER</div>
+        <span id="tbTimerText" style="font-weight:900; font-size:0.95rem; color:#b91c1c; background:#fee2e2; padding:4px 10px; border-radius:999px;">03:00</span>
+      </div>
+      <div id="tbMetaText" style="font-size:0.78rem; font-weight:700; color:#64748b; margin-bottom:10px;">Question 1 of 5</div>
+      <div id="tbQuestionText" style="font-size:1rem; font-weight:700; color:#1d1d1f; margin-bottom:12px; line-height:1.45;">Loading...</div>
+      <div id="tbOptionsGrid" style="display:grid; gap:8px;"></div>
+      <div id="tbStatusNote" style="font-size:0.82rem; font-weight:700; color:#0f766e; margin-top:12px; text-align:center;"></div>
+    </div>
+  </div>
+
+  <script src="app.js?v=15"></script>
 </body>
 </html>

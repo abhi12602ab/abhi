@@ -126,7 +126,7 @@ function generateAndSaveDuelReport(runtimeBattleState, frozenRuntimePackage, db)
         OLYMPIAD: { correct: 0, total: 0 }
       };
 
-      const totalExpected = p.questions.length || 40;
+      const totalExpected = p.questions.length || 60;
 
       for (let qNum = 1; qNum <= totalExpected; qNum++) {
         const q = p.questions[qNum - 1] || {};
@@ -198,6 +198,7 @@ function generateAndSaveDuelReport(runtimeBattleState, frozenRuntimePackage, db)
           });
         }
 
+        const correctIdx = typeof q.answer === "number" ? q.answer : (typeof q.correct === "number" ? q.correct : 0);
         const record = {
           question_number: qNum,
           question_id: q.id || `Q-${qNum}`,
@@ -206,8 +207,8 @@ function generateAndSaveDuelReport(runtimeBattleState, frozenRuntimePackage, db)
           olympiad: q.olympiad || false,
           question: q.question || '',
           options: q.options || [],
-          correct_answer_index: (typeof q.answer === "number" ? q.answer : (typeof q.correct === "number" ? q.correct : 0)),
-          correct_answer_text: (q.options && q.answer !== undefined) ? q.options[typeof q.answer === "number" ? q.answer : q.correct] : '',
+          correct_answer_index: correctIdx,
+          correct_answer_text: (q.options && q.options[correctIdx] !== undefined) ? q.options[correctIdx] : '',
           selected_option_index: selectedIdx,
           selected_option_text: selectedText,
           is_correct: isCorrect,
@@ -394,6 +395,29 @@ function generateAndSaveDuelReport(runtimeBattleState, frozenRuntimePackage, db)
         });
       }
     });
+
+    // Auto-archive wrong questions into mistake_vault immediately for BOTH winner & loser!
+    try {
+      const dbMod = require('./db.js');
+      if (typeof dbMod.saveMistakesToVault === 'function') {
+        ['p1', 'p2'].forEach(pid => {
+          const wrongItems = (playerBreakdowns[pid] || []).filter(q => !q.is_correct).map(q => ({
+            question_id: q.question_id,
+            chapter: q.chapter,
+            question_text: q.question,
+            selected_option_text: q.selected_option_text,
+            correct_option_text: q.correct_answer_text,
+            explanation: q.explanation,
+            cbse_year: q.source_reference || q.cbse_year || ''
+          }));
+          if (wrongItems.length > 0) {
+            dbMod.saveMistakesToVault(battleId, pid, wrongItems);
+          }
+        });
+      }
+    } catch (vaultErr) {
+      console.warn('[REPORTER] Mistake vault auto-save warning:', vaultErr.message);
+    }
 
     const mdPath = path.join(battlesDir, `${battleDate}_${battleId}_results_report.md`);
     const mdLatest = path.join(battlesDir, `${battleDate}_results_report.md`);
