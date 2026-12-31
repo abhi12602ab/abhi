@@ -261,28 +261,55 @@
       ctx.fillText('🌿', cx, cy + 5);
     }
 
+    let lastDemoWinIdx = -1;
+    function csprngInt(maxExclusive) {
+      // Rejection-sampled CSPRNG integer in [0, maxExclusive) — 0% modulo bias!
+      const limit = Math.floor(0x100000000 / maxExclusive) * maxExclusive;
+      const buf = new Uint32Array(1);
+      let x;
+      do { crypto.getRandomValues(buf); x = buf[0]; } while (x >= limit);
+      return x % maxExclusive;
+    }
+
     function spinDemoWheel() {
       if (spinning) return;
       spinning = true;
       const btn = document.getElementById('demoSpinBtn');
       const res = document.getElementById('wheelResultBanner');
       btn.disabled = true;
-      res.textContent = 'Spinning...';
-      const arr = new Uint32Array(1);
-      crypto.getRandomValues(arr);
-      const winIdx = arr[0] % ITEMS.length;
+
+      // Build pool excluding immediately preceding preview outcome (anti-repeat)
+      let pool = ITEMS.map((_, i) => i).filter(i => i !== lastDemoWinIdx);
+      if (pool.length === 0) pool = ITEMS.map((_, i) => i);
+
+      // 3-round CSPRNG Fisher-Yates shuffle
+      for (let round = 0; round < 3; round++) {
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = csprngInt(i + 1);
+          const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+        }
+      }
+      const winIdx = pool[csprngInt(pool.length)];
+      lastDemoWinIdx = winIdx;
+
+      const fullSpins = 18 + csprngInt(11);              // 18 to 28 full rotations!
+      const jitterFactor = (csprngInt(85) - 42) / 100;   // -0.42 to +0.42 sub-slice jitter
+      const duration = 7500 + csprngInt(3001);           // 7.5s to 10.5s suspense!
+      const exponent = 3.8 + (csprngInt(12) / 10);       // 3.8 to 4.9 easing curve
+
+      res.textContent = `Spinning (${fullSpins} rotations • ${(duration / 1000).toFixed(1)}s)...`;
+
       const slice = (Math.PI * 2) / ITEMS.length;
       const targetPointer = -Math.PI / 2;
-      const desired = targetPointer - (winIdx * slice + slice / 2);
-      const extraSpins = (6 + (arr[0] % 4)) * Math.PI * 2;
+      const desired = targetPointer - (winIdx * slice + slice / 2 + jitterFactor * slice);
+      const extraSpins = fullSpins * Math.PI * 2;
       const startAngle = currentAngle;
       const totalDelta = extraSpins + ((desired - startAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-      const duration = 3600;
       const t0 = performance.now();
 
       function frame(now) {
         const p = Math.min(1, (now - t0) / duration);
-        const eased = 1 - Math.pow(1 - p, 3.5);
+        const eased = 1 - Math.pow(1 - p, exponent);
         currentAngle = startAngle + totalDelta * eased;
         drawWheel(currentAngle);
         const curSlice = Math.floor((((-currentAngle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) / slice);
@@ -291,7 +318,7 @@
         else {
           spinning = false;
           btn.disabled = false;
-          res.textContent = '🎯 Preview Result: ' + ITEMS[winIdx].full; playWinChime();
+          res.textContent = `🎯 Preview Result (${fullSpins} spins): ` + ITEMS[winIdx].full; playWinChime();
         }
       }
       requestAnimationFrame(frame);
