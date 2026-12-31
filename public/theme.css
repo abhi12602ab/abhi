@@ -1,0 +1,345 @@
+/* =====================================================================
+ * DAILY SIBLING DUEL — GLOBAL DARK / LIGHT THEME ENGINE (FULL APP)
+ * Light mode preserves the signature Apple-clean Emerald palette.
+ * Dark mode activates via html[data-theme="dark"] across all 5 pages.
+ * ===================================================================== */
+
+:root {
+  --dt-toggle-bg: rgba(255, 255, 255, 0.92);
+  --dt-toggle-fg: #064e3b;
+  --dt-toggle-border: rgba(22, 163, 74, 0.38);
+  --dt-toggle-shadow: 0 8px 24px rgba(6, 40, 24, 0.16);
+}
+
+/* Floating Theme Toggle Pill (bottom-left so right side stays free for Q-Palette) */
+#duelThemeToggleBtn {
+  position: fixed;
+  left: 16px;
+  bottom: 20px;
+  z-index: 9992;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--dt-toggle-border);
+  background: var(--dt-toggle-bg);
+  color: var(--dt-toggle-fg);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  box-shadow: var(--dt-toggle-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+#duelThemeToggleBtn:hover {
+  transform: translateY(-1px);
+}
+
+#duelThemeToggleBtn:active {
+  transform: scale(0.96);
+}
+
+/* Smooth transitions when switching theme */
+html.duel-theme-anim,
+html.duel-theme-anim body,
+html.duel-theme-anim .card,
+html.duel-theme-anim .modal-box,
+html.duel-theme-anim .arena-card,
+html.duel-theme-anim .option-btn,
+html.duel-theme-anim .option-card {
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+/* =====================================================================
+ * DARK MODE PALETTE — Deep Emerald Night (Eye-friendly for 9:30 PM duel!)
+ * ===================================================================== */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1410;
+  --bg-page: #0b1410;
+  --surface: #13211a;
+  --surface-2: #192b22;
+  --card-bg: #13211a;
+  --text: #eef6f1;
+  --text-primary: #eef6f1;
+  --text-secondary: #b7ccc0;
+  --muted: #93afa0;
+  --border: rgba(52, 211, 153, 0.2);
+  --accent: #34d399;
+  --dt-toggle-bg: rgba(19, 33, 26, 0.94);
+  --dt-toggle-fg: #ecfdf5;
+  --dt-toggle-border: rgba(52, 211, 153, 0.45);
+  --dt-toggle-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+}
+
+html[data-theme="dark"] body {
+  background: radial-gradient(circle at 18% 0%, #11241c 0%, #0b1410 55%, #070d0a 100%) !important;
+  color: #eef6f1 !important;
+}
+
+/* Top bars, headers, nav pills */
+html[data-theme="dark"] header,
+html[data-theme="dark"] .top-bar,
+html[data-theme="dark"] .navbar,
+html[data-theme="dark"] .unified-nav,
+html[data-theme="dark"] .subpage-nav,
+html[data-theme="dark"] .arena-header,
+html[data-theme="dark"] .exam-status-bar,
+html[data-theme="dark"] .timer-bar {
+  background: rgba(15, 27, 21, 0.92) !important;
+  border-color: rgba(52, 211, 153, 0.22) !important;
+  color: #eef6f1 !important;
+}
+
+html[data-theme="dark"] .nav-pill,
+html[data-theme="dark"] .tab-btn,
+html[data-theme="dark"] .btn-secondary-sm,
+html[data-theme="dark"] .btn-exam.secondary {
+  background: #1a2d24 !important;
+  color: #d9efe3 !important;
+  border-color: rgba(52, 211, 153, 0.26) !important;
+}
+
+html[data-theme="dark"] .nav-pill.active,
+html[data-theme="dark"] .tab-btn.active {
+  background: linear-gradient(135deg, #059669, #10b981) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+
+/* Cards, panels, boxes, drawers */
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .glass-card,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .arena-card,
+html[data-theme="dark"] .question-card,
+html[data-theme="dark"] .lobby-card,
+html[data-theme="dark"] .player-card,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .p-card,
+html[data-theme="dark"] .profile-card,
+html[data-theme="dark"] .result-card,
+html[data-theme="dark"] .audit-card,
+html[data-theme="dark"] .diagnostics-card,
+html[data-theme="dark"] .solution-item,
+html[data-theme="dark"] .mistake-card,
+html[data-theme="dark"] .cage-card,
+html[data-theme="dark"] .report-box,
+html[data-theme="dark"] #smartPaletteDrawer,
+html[data-theme="dark"] #diagnosticsCard {
+  background: #13211a !important;
+  color: #eef6f1 !important;
+  border-color: rgba(52, 211, 153, 0.22) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36) !important;
+}
+
+html[data-theme="dark"] .card h1,
+html[data-theme="dark"] .card h2,
+html[data-theme="dark"] .card h3,
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] .question-text,
+html[data-theme="dark"] #questionText,
+html[data-theme="dark"] .p-title,
+html[data-theme="dark"] .stat-value,
+html[data-theme="dark"] .player-name,
+html[data-theme="dark"] strong {
+  color: #f0faf4 !important;
+}
+
+html[data-theme="dark"] p,
+html[data-theme="dark"] .subtitle,
+html[data-theme="dark"] .muted,
+html[data-theme="dark"] .p-desc,
+html[data-theme="dark"] .stat-label,
+html[data-theme="dark"] .meta-text,
+html[data-theme="dark"] .surrender-tip,
+html[data-theme="dark"] .nav-q-indicator {
+  color: #b4cbbe !important;
+}
+
+/* MCQ Options */
+html[data-theme="dark"] .option-btn,
+html[data-theme="dark"] .option-card,
+html[data-theme="dark"] .option-item,
+html[data-theme="dark"] .options-grid button {
+  background: #192b22 !important;
+  color: #eef6f1 !important;
+  border-color: rgba(148, 197, 170, 0.24) !important;
+}
+
+html[data-theme="dark"] .option-btn:hover,
+html[data-theme="dark"] .option-card:hover,
+html[data-theme="dark"] .option-item:hover {
+  background: #20372c !important;
+  border-color: #34d399 !important;
+}
+
+html[data-theme="dark"] .option-btn.selected,
+html[data-theme="dark"] .option-card.selected,
+html[data-theme="dark"] .option-item.selected {
+  background: rgba(16, 185, 129, 0.24) !important;
+  border-color: #34d399 !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.35) !important;
+}
+
+html[data-theme="dark"] .option-letter,
+html[data-theme="dark"] .opt-label {
+  background: #0e1a14 !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+}
+
+/* Replace button in dark mode (warm amber readable) */
+html[data-theme="dark"] #replaceQBtn {
+  background: rgba(245, 158, 11, 0.18) !important;
+  color: #fcd34d !important;
+  border-color: rgba(245, 158, 11, 0.55) !important;
+}
+
+/* Modals (Custom dialog + NCERT syllabus proof + Replace request) */
+html[data-theme="dark"] .modal-backdrop {
+  background: rgba(3, 8, 6, 0.78) !important;
+}
+
+html[data-theme="dark"] .modal-box,
+html[data-theme="dark"] #duelCustomDialogModal .modal-box,
+html[data-theme="dark"] #syllabusProofModal .modal-box {
+  background: #122019 !important;
+  color: #eef6f1 !important;
+  border-color: #34d399 !important;
+}
+
+html[data-theme="dark"] #duelDialogTitle,
+html[data-theme="dark"] #syllabusProofTitle {
+  color: #6ee7b7 !important;
+}
+
+html[data-theme="dark"] #duelDialogMessage,
+html[data-theme="dark"] #syllabusProofQPreview,
+html[data-theme="dark"] #replaceRequestPreview {
+  color: #d6ebe0 !important;
+}
+
+html[data-theme="dark"] #syllabusProofQPreview,
+html[data-theme="dark"] #replaceRequestPreview {
+  background: #0d1712 !important;
+  border-color: rgba(52, 211, 153, 0.28) !important;
+}
+
+html[data-theme="dark"] #syllabusProofLine {
+  background: #0d1712 !important;
+  color: #f0faf4 !important;
+  border-left-color: #34d399 !important;
+}
+
+html[data-theme="dark"] #syllabusProofEdition,
+html[data-theme="dark"] #syllabusProofSection {
+  color: #93c5ab !important;
+}
+
+html[data-theme="dark"] #syllabusProofChapter,
+html[data-theme="dark"] #syllabusProofBook {
+  color: #a7f3d0 !important;
+}
+
+/* Inputs, textareas, selects */
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select,
+html[data-theme="dark"] #duelDialogInput {
+  background: #0d1712 !important;
+  color: #f0faf4 !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #6f8f7e !important;
+}
+
+/* Tables */
+html[data-theme="dark"] table {
+  color: #e6f4ec !important;
+}
+
+html[data-theme="dark"] th {
+  background: #1a2d24 !important;
+  color: #a7f3d0 !important;
+  border-color: rgba(52, 211, 153, 0.22) !important;
+}
+
+html[data-theme="dark"] td {
+  border-color: rgba(52, 211, 153, 0.14) !important;
+}
+
+html[data-theme="dark"] tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.025) !important;
+}
+
+/* Wheel page status banner */
+html[data-theme="dark"] #wheelResultBanner,
+html[data-theme="dark"] #liveModifiersBox {
+  color: #d1fae5 !important;
+}
+
+/* Inline light-bg overrides commonly used across subpages */
+html[data-theme="dark"] [style*="background:#fff"],
+html[data-theme="dark"] [style*="background: #fff"],
+html[data-theme="dark"] [style*="background:#f8fafc"],
+html[data-theme="dark"] [style*="background:#ecfdf5"],
+html[data-theme="dark"] [style*="background:#f0fdf4"],
+html[data-theme="dark"] [style*="background:#f8fffb"],
+html[data-theme="dark"] [style*="background: rgba(250,253,249"],
+html[data-theme="dark"] [style*="background: rgba(255,255,255"] {
+  background: #14241c !important;
+  color: #eef6f1 !important;
+}
+
+html[data-theme="dark"] [style*="color:#064e3b"],
+html[data-theme="dark"] [style*="color:#065f46"],
+html[data-theme="dark"] [style*="color:#052e16"],
+html[data-theme="dark"] [style*="color:#14532d"],
+html[data-theme="dark"] [style*="color:#1d1d1f"],
+html[data-theme="dark"] [style*="color:#1f2937"] {
+  color: #d1fae5 !important;
+}
+
+html[data-theme="dark"] [style*="color:#475569"],
+html[data-theme="dark"] [style*="color:#64748b"] {
+  color: #9db8aa !important;
+}
+
+/* Scrollbar polish */
+html[data-theme="dark"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+html[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: #0b1410;
+}
+html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #284537;
+  border-radius: 999px;
+}
+html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: #34d399;
+}
+
+/* Mobile spacing */
+@media (max-width: 600px) {
+  #duelThemeToggleBtn {
+    left: 10px;
+    bottom: 12px;
+    padding: 8px 12px;
+    font-size: 0.74rem;
+  }
+}
