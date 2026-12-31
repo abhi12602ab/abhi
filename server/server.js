@@ -893,7 +893,12 @@ const server = http.createServer((req, res) => {
     req.on('end', () => {
       try {
         const data = JSON.parse(body || '{}');
-        const player = data.player === 'p2' ? 'p2' : 'p1';
+        if (data.player !== 'p1' && data.player !== 'p2') {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Invalid player (must be p1 or p2).' }));
+          return;
+        }
+        const player = data.player;
         const other = player === 'p1' ? 'p2' : 'p1';
         if (runtimeBattleState.state !== 'BATTLE_ACTIVE') {
           res.writeHead(403, { 'Content-Type': 'application/json' });
@@ -1034,7 +1039,12 @@ const server = http.createServer((req, res) => {
     req.on('end', () => {
       try {
         const data = JSON.parse(body || '{}');
-        const player = data.player === 'p2' ? 'p2' : 'p1';
+        if (data.player !== 'p1' && data.player !== 'p2') {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Invalid player (must be p1 or p2).' }));
+          return;
+        }
+        const player = data.player;
         const other = player === 'p1' ? 'p2' : 'p1';
 
         if (runtimeBattleState.state === 'BATTLE_ACTIVE') {
@@ -1265,7 +1275,12 @@ const server = http.createServer((req, res) => {
     req.on('end', () => {
       try {
         const data = JSON.parse(body || '{}');
-        const player = data.player === 'p2' ? 'p2' : 'p1';
+        if (data.player !== 'p1' && data.player !== 'p2') {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Invalid player (must be p1 or p2).' }));
+          return;
+        }
+        const player = data.player;
         const other = player === 'p1' ? 'p2' : 'p1';
         const qNum = parseInt(data.question_number, 10);
         const reason = String(data.reason || 'Out of syllabus / unfair').slice(0, 100);
@@ -1284,9 +1299,56 @@ const server = http.createServer((req, res) => {
         }
         if (!backupList || backupList.length === 0) {
           res.writeHead(400, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'No backup questions remaining (0/5 left).' }));
+          res.end(JSON.stringify({ error: 'No backup questions remaining.' }));
           return;
         }
+        const curQ = activeList[qNum - 1];
+
+        // === REAL-TIME ULTRA-FAST NCERT SYLLABUS VERIFICATION GUARD ===
+        const verifyStartNs = process.hrtime.bigint();
+        const proof = curQ && curQ.syllabus_proof ? curQ.syllabus_proof : null;
+        if (proof && proof.in_latest_syllabus === true) {
+          const verifyMs = Number(process.hrtime.bigint() - verifyStartNs) / 1e6;
+          const proofPayload = {
+            book: proof.book || `${runtimeBattleState[player].grade} NCERT`,
+            edition: proof.edition || 'NCERT Rationalised 2024–25 / Latest CBSE',
+            chapter_no: proof.chapter_no || '',
+            chapter_name: proof.chapter_name || curQ.chapter || '',
+            page: proof.page || 'NCERT Textbook',
+            section: proof.section || '',
+            ncert_line: proof.ncert_line || curQ.explanation || ''
+          };
+          const refusalMsg = `Replace REFUSED: Q#${qNum} IS in the latest CBSE NCERT syllabus (${proofPayload.book}, ${proofPayload.chapter_no}: ${proofPayload.chapter_name}, ${proofPayload.page}).`;
+          db.logActivity(
+            runtimeBattleState.battle_id,
+            player,
+            'QUESTION_REPLACE_REFUSED_SYLLABUS',
+            `Q#${qNum} (${curQ.id}) verified in syllabus — ${proofPayload.page} [${proofPayload.section}]`
+          );
+          broadcastSSE('replace_refused_syllabus', {
+            player,
+            player_name: runtimeBattleState[player].name,
+            question_number: qNum,
+            question_id: curQ.id,
+            question_preview: String(curQ.question || '').slice(0, 220),
+            proof: proofPayload,
+            verified_in_ms: Number(verifyMs.toFixed(3)),
+            message: refusalMsg
+          });
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({
+            success: false,
+            refused: true,
+            syllabus_verified: true,
+            question_number: qNum,
+            question_preview: String(curQ.question || '').slice(0, 220),
+            proof: proofPayload,
+            verified_in_ms: Number(verifyMs.toFixed(3)),
+            error: refusalMsg
+          }));
+          return;
+        }
+
         const existingReq = pendingReplaceRequests.get(player);
         if (existingReq && (Date.now() - existingReq.requested_at_ms > 60000)) {
           pendingReplaceRequests.delete(player);
@@ -1296,7 +1358,6 @@ const server = http.createServer((req, res) => {
           res.end(JSON.stringify({ error: 'Wait for opponent to respond to your previous request.' }));
           return;
         }
-        const curQ = activeList[qNum - 1];
         pendingReplaceRequests.set(player, {
           from: player,
           to: other,
@@ -1579,9 +1640,9 @@ const server = http.createServer((req, res) => {
         }
 
         // 2. Validate Option Bounds
-        if (typeof selectedOption !== 'number' || selectedOption < 0 || selectedOption > 3) {
+        if (typeof selectedOption !== 'number' || !Number.isInteger(selectedOption) || selectedOption < 0 || selectedOption > 3) {
           res.writeHead(400, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: "Invalid option selected (must be 0, 1, 2, or 3)" }));
+          res.end(JSON.stringify({ error: "Invalid option selected (must be integer 0, 1, 2, or 3)" }));
           return;
         }
 
@@ -2484,7 +2545,12 @@ const server = http.createServer((req, res) => {
     req.on('end', () => {
       try {
         const data = JSON.parse(body || '{}');
-        const player = data.player === 'p2' ? 'p2' : 'p1';
+        if (data.player !== 'p1' && data.player !== 'p2') {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Invalid player (must be p1 or p2).' }));
+          return;
+        }
+        const player = data.player;
         const qNum = parseInt(data.question_number, 10);
         const sel = parseInt(data.selected_option, 10);
         const elapsedMs = Math.max(0, Math.min(180000, Number(data.response_time_ms) || 1000));

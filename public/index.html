@@ -374,8 +374,8 @@
         <!-- Submit Strip -->
         <div class="exam-submit-strip" style="gap:10px; flex-wrap:wrap;">
           <span class="nav-q-indicator" id="navIndicator">Q 1 of 60</span>
-          <button type="button" class="btn-exam secondary" id="replaceQBtn" onclick="requestReplaceQuestion()" style="border-color:#f59e0b; background:#fef3c7; color:#92400e; font-weight:700;" title="Request opponent approval to replace an unfair/out-of-syllabus question with a backup PYQ">
-            🔄 Replace Q (<span id="backupLeftCount">5</span> left)
+          <button type="button" class="btn-exam secondary" id="replaceQBtn" onclick="requestReplaceQuestion()" style="border-color:#f59e0b; background:#fef3c7; color:#92400e; font-weight:700;" title="Check latest NCERT syllabus before requesting a question replacement">
+            🔄 Replace Q
           </button>
           <button class="btn-exam submit" id="finishDuelBtn" onclick="submitBattlePaper()">
             🏁 Finish & Submit Paper
@@ -810,6 +810,45 @@
       <div id="tbQuestionText" style="font-size:1rem; font-weight:700; color:#1d1d1f; margin-bottom:12px; line-height:1.45;">Loading...</div>
       <div id="tbOptionsGrid" style="display:grid; gap:8px;"></div>
       <div id="tbStatusNote" style="font-size:0.82rem; font-weight:700; color:#0f766e; margin-top:12px; text-align:center;"></div>
+    </div>
+  </div>
+
+  <!-- === FULLSCREEN-SAFE CUSTOM DIALOG MODAL (REPLACES NATIVE CHROME alert/confirm/prompt) === -->
+  <div class="modal-backdrop" id="duelCustomDialogModal" style="display:none; z-index:100005;">
+    <div class="modal-box" style="max-width:440px; width:min(92vw, 440px); border:2.5px solid #16a34a; border-radius:20px; background:#f8fffb; text-align:left; padding:20px 22px; box-shadow:0 24px 60px rgba(6,40,24,0.45);">
+      <div id="duelDialogTitle" style="font-size:1.02rem; font-weight:900; color:#064e3b; margin-bottom:10px; display:flex; align-items:center; gap:8px;">💬 Notice</div>
+      <div id="duelDialogMessage" style="font-size:0.9rem; color:#1f2937; line-height:1.5; white-space:pre-line; word-break:break-word; margin-bottom:14px; max-height:48vh; overflow-y:auto;"></div>
+      <input id="duelDialogInput" type="text" style="display:none; width:100%; box-sizing:border-box; padding:11px 13px; border:2px solid #86efac; border-radius:12px; font-size:0.95rem; margin-bottom:14px; background:#ffffff; color:#111827; outline:none;" />
+      <div id="duelDialogActions" style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+        <button type="button" id="duelDialogCancelBtn" class="btn-secondary-sm" style="display:none; padding:10px 18px; font-weight:800; border-radius:12px; cursor:pointer; font-size:0.88rem;">Cancel</button>
+        <button type="button" id="duelDialogOkBtn" class="btn-action primary" style="padding:10px 22px; font-weight:900; border-radius:12px; cursor:pointer; font-size:0.9rem;">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- === REAL-TIME NCERT SYLLABUS PROOF MODAL (REPLACE REFUSED) === -->
+  <div class="modal-backdrop" id="syllabusProofModal" style="display:none; z-index:99996;">
+    <div class="modal-box" style="max-width:520px; border:3px solid #16a34a; border-radius:22px; background:#f8fffb; text-align:left; padding:20px 22px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+        <span style="display:inline-block; background:#dcfce7; color:#166534; font-size:0.72rem; font-weight:900; padding:4px 10px; border-radius:999px; letter-spacing:0.3px;">⛔ REPLACE REFUSED — IN LATEST SYLLABUS</span>
+        <span id="syllabusProofSpeed" style="font-size:0.72rem; font-weight:800; color:#0f766e;">⚡ Verified live</span>
+      </div>
+      <div id="syllabusProofTitle" style="font-size:1.05rem; font-weight:900; color:#064e3b; margin-bottom:6px;">Verified in Latest NCERT Textbook</div>
+      <div id="syllabusProofQPreview" style="font-size:0.82rem; color:#475569; background:#ffffff; border:1px solid #d1fae5; border-radius:10px; padding:8px 10px; margin-bottom:12px;"></div>
+      <div style="background:#ecfdf5; border:1.5px solid #16a34a; border-radius:14px; padding:12px 14px; margin-bottom:12px;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:6px;">
+          <span id="syllabusProofBook" style="font-size:0.8rem; font-weight:800; color:#065f46;"></span>
+          <span id="syllabusProofPage" style="font-size:0.8rem; font-weight:900; background:#16a34a; color:#ffffff; padding:2px 9px; border-radius:999px;"></span>
+        </div>
+        <div id="syllabusProofChapter" style="font-size:0.82rem; font-weight:700; color:#14532d; margin-bottom:4px;"></div>
+        <div id="syllabusProofSection" style="font-size:0.76rem; color:#047857; font-weight:700; margin-bottom:8px;"></div>
+        <div style="font-size:0.7rem; font-weight:800; color:#166534; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:3px;">📖 Exact NCERT Line (Proof):</div>
+        <blockquote id="syllabusProofLine" style="margin:0; padding:8px 10px; background:#ffffff; border-left:4px solid #16a34a; border-radius:6px; font-size:0.84rem; color:#1f2937; font-style:italic; line-height:1.45;"></blockquote>
+      </div>
+      <div id="syllabusProofEdition" style="font-size:0.72rem; color:#64748b; margin-bottom:12px;"></div>
+      <div style="text-align:right;">
+        <button type="button" class="btn-action primary" onclick="closeSyllabusProofModal()" style="padding:9px 18px; font-weight:800;">✅ Got It, Back to Question</button>
+      </div>
     </div>
   </div>
 

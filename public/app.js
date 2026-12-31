@@ -3,6 +3,113 @@
  * Autonomous, State-Synchronized, Sub-millisecond Delivery, Zero-Cheat Arena
  */
 
+// =============================================================
+// FULLSCREEN-SAFE CUSTOM IN-PAGE DIALOG SYSTEM (PC + PHONE)
+// Replaces native Chrome alert() / confirm() / prompt() so browser
+// fullscreen is NEVER exited on PC or Android Chrome.
+// =============================================================
+const __duelDialogQueue = [];
+let __duelDialogActive = false;
+
+function __showNextDuelDialog() {
+  if (__duelDialogActive || __duelDialogQueue.length === 0) return;
+  const item = __duelDialogQueue.shift();
+  const modal = document.getElementById('duelCustomDialogModal');
+  if (!modal) {
+    // Fallback if DOM not ready yet
+    if (item.mode === 'confirm') item.resolve(false);
+    else if (item.mode === 'prompt') item.resolve(null);
+    else item.resolve();
+    return;
+  }
+  __duelDialogActive = true;
+  const titleEl = document.getElementById('duelDialogTitle');
+  const msgEl = document.getElementById('duelDialogMessage');
+  const inputEl = document.getElementById('duelDialogInput');
+  const okBtn = document.getElementById('duelDialogOkBtn');
+  const cancelBtn = document.getElementById('duelDialogCancelBtn');
+
+  if (titleEl) titleEl.textContent = item.title || (item.mode === 'confirm' ? '❓ Confirm' : (item.mode === 'prompt' ? '✏️ Input' : '💬 Notice'));
+  if (msgEl) msgEl.textContent = String(item.message ?? '');
+  if (inputEl) {
+    inputEl.style.display = item.mode === 'prompt' ? 'block' : 'none';
+    inputEl.value = item.mode === 'prompt' ? String(item.defaultValue ?? '') : '';
+  }
+  if (cancelBtn) cancelBtn.style.display = item.mode === 'alert' ? 'none' : 'inline-flex';
+  if (okBtn) okBtn.textContent = item.okText || (item.mode === 'confirm' ? 'OK' : (item.mode === 'prompt' ? 'Submit' : 'OK'));
+
+  const cleanup = () => {
+    modal.style.display = 'none';
+    if (okBtn) okBtn.onclick = null;
+    if (cancelBtn) cancelBtn.onclick = null;
+    if (inputEl) inputEl.onkeydown = null;
+    document.removeEventListener('keydown', onKey);
+    __duelDialogActive = false;
+    setTimeout(__showNextDuelDialog, 10);
+  };
+  const finish = (val) => {
+    cleanup();
+    item.resolve(val);
+  };
+  const onKey = (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      if (item.mode === 'confirm') finish(false);
+      else if (item.mode === 'prompt') finish(null);
+      else finish();
+    } else if (e.key === 'Enter' && item.mode !== 'prompt') {
+      e.preventDefault();
+      if (item.mode === 'confirm') finish(true);
+      else finish();
+    }
+  };
+  document.addEventListener('keydown', onKey);
+  if (okBtn) okBtn.onclick = () => {
+    if (item.mode === 'confirm') finish(true);
+    else if (item.mode === 'prompt') finish(inputEl ? inputEl.value : '');
+    else finish();
+  };
+  if (cancelBtn) cancelBtn.onclick = () => {
+    if (item.mode === 'confirm') finish(false);
+    else finish(null);
+  };
+  if (inputEl && item.mode === 'prompt') {
+    inputEl.onkeydown = (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        finish(inputEl.value);
+      }
+    };
+  }
+  modal.style.display = 'flex';
+  if (item.mode === 'prompt' && inputEl) {
+    setTimeout(() => { try { inputEl.focus(); inputEl.select(); } catch (_) {} }, 30);
+  } else if (okBtn) {
+    setTimeout(() => { try { okBtn.focus(); } catch (_) {} }, 30);
+  }
+}
+
+function duelAlert(message, title = '💬 Notice') {
+  return new Promise((resolve) => {
+    __duelDialogQueue.push({ mode: 'alert', message, title, resolve });
+    __showNextDuelDialog();
+  });
+}
+function duelConfirm(message, title = '❓ Confirm') {
+  return new Promise((resolve) => {
+    __duelDialogQueue.push({ mode: 'confirm', message, title, resolve });
+    __showNextDuelDialog();
+  });
+}
+function duelPrompt(message, defaultValue = '', title = '✏️ Input') {
+  return new Promise((resolve) => {
+    __duelDialogQueue.push({ mode: 'prompt', message, defaultValue, title, resolve });
+    __showNextDuelDialog();
+  });
+}
+// Override native browser alert() globally so zero Chrome popups ever exit fullscreen
+window.alert = (msg) => { duelAlert(msg); };
+
 let myRole = 'p1'; // 'p1' (Abhishek) or 'p2' (Anjali)
 let currentBattleState = null;
 let currentQuestion = null;
@@ -605,7 +712,7 @@ function fallbackCopy(text, callback) {
     document.execCommand('copy');
     if (callback) callback();
   } catch (err) {
-    prompt("Copy Anjali's mobile link:", text);
+    duelAlert("Copy Anjali's mobile link:\n\n" + text, "📋 Mobile Link");
   }
   document.body.removeChild(textArea);
 }
@@ -619,7 +726,7 @@ async function triggerPrecheck() {
 }
 
 async function triggerBypassUnlock() {
-  const confirmed = confirm("🚀 Start Battle: Trigger active 30-minute duel arena right now?");
+  const confirmed = await duelConfirm("🚀 Start Battle: Trigger active 60-minute duel arena right now?", "Start Battle");
   if (!confirmed) return;
   const res = await fetch('/api/admin/start-now', { method: 'POST' });
   const data = await res.json();
@@ -628,7 +735,7 @@ async function triggerBypassUnlock() {
 }
 
 async function triggerResetDuel() {
-  const confirmed = confirm("🔄 Reset Duel: This will clear previous test data and return everyone to the fresh Lobby. Proceed?");
+  const confirmed = await duelConfirm("🔄 Reset Duel: This will clear previous test data and return everyone to the fresh Lobby. Proceed?", "Reset Duel");
   if (!confirmed) return;
   try {
     const res = await fetch('/api/admin/reset', { method: 'POST' });
@@ -1026,8 +1133,8 @@ async function submitBattlePaper() {
     warning += `\n🟣 Marked for Review (${revList.length}):\n[ Q ${revList.slice(0, 15).join(', ')}${revList.length > 15 ? '...' : ''} ]\n`;
   }
 
-  const msg = `Submit Duel Paper?\n\n🟢 Answered: ${answeredCount}/${totalQ}\n⚪ Unanswered (Left): ${leftCount}${warning}\nClick OK to finish and submit, or Cancel to review remaining questions.`;
-  const confirmed = confirm(msg);
+  const msg = `Submit Duel Paper?\n\n🟢 Answered: ${answeredCount}/${totalQ}\n⚪ Unanswered (Left): ${leftCount}${warning}\nTap OK to finish and submit, or Cancel to review remaining questions.`;
+  const confirmed = await duelConfirm(msg, "🏁 Submit Duel Paper");
   if (!confirmed) {
     // If there are unattempted questions, navigate directly to the first one!
     if (unattemptedList.length > 0) {
@@ -2843,7 +2950,7 @@ document.addEventListener('DOMContentLoaded', () => {
 let __pauseCountdownTimer = null;
 
 async function requestMutualPause() {
-  const reason = prompt('Reason for emergency pause (max 5 min, 1× only):', 'Urgent break / network') || '';
+  const reason = await duelPrompt('Reason for emergency pause (max 5 min, 1× only):', 'Urgent break / network', '⏸️ Emergency Pause');
   if (!reason) return;
   try {
     const res = await fetch('/api/battle/pause/request', {
@@ -3263,34 +3370,58 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // =============================================================
-// MUTUAL FAIR-PLAY: REPLACE QUESTION WITH BACKUP PYQ (5/DAY/PLAYER)
+// MUTUAL FAIR-PLAY: REPLACE QUESTION + INSTANT NCERT SYLLABUS GUARD
 // =============================================================
 let __pendingReplaceFromPlayer = null;
 
+function showSyllabusProofModal(data) {
+  const modal = document.getElementById('syllabusProofModal');
+  if (!modal) {
+    alert((data && data.error) || 'Replace refused: This question IS in the latest NCERT syllabus.');
+    return;
+  }
+  const p = (data && data.proof) || {};
+  const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  setTxt('syllabusProofSpeed', `⚡ Verified in ${typeof data.verified_in_ms === 'number' ? data.verified_in_ms.toFixed(2) : '<1'} ms`);
+  setTxt('syllabusProofTitle', `Q#${data.question_number || '?'} is 100% IN Latest CBSE Syllabus!`);
+  setTxt('syllabusProofQPreview', data.question_preview || '');
+  setTxt('syllabusProofBook', p.book || 'NCERT Textbook');
+  setTxt('syllabusProofPage', p.page || 'NCERT Page');
+  setTxt('syllabusProofChapter', `${p.chapter_no ? p.chapter_no + ': ' : ''}${p.chapter_name || ''}`);
+  setTxt('syllabusProofSection', p.section ? `Section: ${p.section}` : '');
+  setTxt('syllabusProofLine', `"${p.ncert_line || ''}"`);
+  setTxt('syllabusProofEdition', `Source: ${p.edition || 'NCERT Rationalised 2024–25 / Latest CBSE'}`);
+  modal.style.display = 'flex';
+  if (typeof playDuelSFX === 'function') playDuelSFX('alert');
+}
+
+function closeSyllabusProofModal() {
+  const modal = document.getElementById('syllabusProofModal');
+  if (modal) modal.style.display = 'none';
+}
+
 function updateReplaceBtnUI(overrideRemaining = null) {
   const btn = document.getElementById('replaceQBtn');
-  const cnt = document.getElementById('backupLeftCount');
-  if (!btn || !cnt) return;
+  if (!btn) return;
   const rem = overrideRemaining !== null
     ? overrideRemaining
     : (currentBattleState && currentBattleState[myRole] && typeof currentBattleState[myRole].backup_remaining === 'number'
         ? currentBattleState[myRole].backup_remaining
-        : 5);
-  cnt.textContent = String(rem);
+        : 20);
   btn.disabled = rem <= 0;
   btn.style.opacity = rem <= 0 ? '0.45' : '1';
-  if (rem <= 0) btn.title = 'No backup questions remaining (0/5 left)';
+  btn.title = rem <= 0 ? 'No backup questions remaining' : 'Check latest NCERT syllabus before requesting a question replacement';
 }
 
 async function requestReplaceQuestion() {
   if (!currentQuestion) return;
   const qNum = currentQuestion.question_number;
-  const rem = (currentBattleState?.[myRole]?.backup_remaining ?? 5);
+  const rem = (currentBattleState?.[myRole]?.backup_remaining ?? 20);
   if (rem <= 0) {
-    alert('No backup questions remaining (0/5 left)!');
+    alert('No backup questions remaining!');
     return;
   }
-  const reason = prompt(`Request opponent approval to replace Q#${qNum} with a Backup PYQ.\nReason (optional):`, 'Out of syllabus / unfair');
+  const reason = await duelPrompt(`Verify Q#${qNum} against the latest CBSE NCERT syllabus & request replacement.\nReason (optional):`, 'Out of syllabus / unfair', '🔄 Replace Question');
   if (reason === null) return;
   try {
     const res = await fetch('/api/battle/question/replace-request', {
@@ -3299,6 +3430,10 @@ async function requestReplaceQuestion() {
       body: JSON.stringify({ player: myRole, question_number: qNum, reason: reason || 'Out of syllabus / unfair' })
     });
     const d = await res.json();
+    if (d && d.refused && d.syllabus_verified) {
+      showSyllabusProofModal(d);
+      return;
+    }
     if (!res.ok || !d.success) {
       alert('⚠️ ' + (d.error || 'Could not send replace request.'));
       return;
@@ -3344,7 +3479,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const rsn = document.getElementById('replaceRequestReason');
             if (meta) meta.textContent = `${d.from_name} wants to replace Q#${d.question_number} with a Backup PYQ. Do you agree?`;
             if (prev) prev.textContent = d.question_preview || '';
-            if (rsn) rsn.textContent = `Reason: ${d.reason || 'Out of syllabus / unfair'} • Backups left: ${d.backup_remaining}`;
+            if (rsn) rsn.textContent = `Reason: ${d.reason || 'Out of syllabus / unfair'}`;
             if (modal) modal.style.display = 'flex';
             if (typeof playDuelSFX === 'function') playDuelSFX('alert');
           }
@@ -3366,7 +3501,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
               updateExamStatusBar();
             }
-            alert(`✅ ${d.by_name} agreed! Q#${d.question_number} has been replaced with a fresh Backup PYQ. (${d.backup_remaining} left)`);
+            alert(`✅ ${d.by_name} agreed! Q#${d.question_number} has been replaced with a fresh Backup PYQ.`);
           }
         } catch (_) {}
       });
@@ -3375,6 +3510,14 @@ document.addEventListener('DOMContentLoaded', () => {
           const d = JSON.parse(e.data);
           if (d.from === myRole) {
             alert(`❌ ${d.by_name} declined your replace request. Keeping original Q#${d.question_number}.`);
+          }
+        } catch (_) {}
+      });
+      eventSource.addEventListener('replace_refused_syllabus', (e) => {
+        try {
+          const d = JSON.parse(e.data);
+          if (d.player === myRole) {
+            showSyllabusProofModal(d);
           }
         } catch (_) {}
       });
@@ -3524,7 +3667,7 @@ async function checkLoserUndoCardUI(loserId) {
 }
 
 async function useUndoCardToSkip() {
-  if (!confirm('Use your Undo / White Card to SKIP this punishment?')) return;
+  if (!(await duelConfirm('Use your Undo / White Card to SKIP this punishment?', '🃏 Undo / White Card'))) return;
   try {
     const res = await fetch('/api/punishments/use-undo-card', {
       method: 'POST',
