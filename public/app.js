@@ -3354,12 +3354,13 @@ async function updateSmartPunishmentVisibility() {
     if (qTile) qTile.style.display = show ? '' : 'none';
     if (iTile) iTile.style.display = (pState && pState.punishment_code === 'IRON_CAGE' && hasExistingActive) ? '' : 'none';
 
-    // Auto-spin/assign punishment once a battle COMPLETES with a clear winner (no tie!)
+    // Manual Wheel Spin ONLY — never auto-spin so siblings get to spin it themselves!
     if (curBattleDone && (currentBattleState.winner === 'p1' || currentBattleState.winner === 'p2') &&
-        !currentBattleState.punishment_selected && __autoSpinTriggeredForBattle !== currentBattleState.battle_id) {
-      __autoSpinTriggeredForBattle = currentBattleState.battle_id;
-      if (typeof requestWheelSpin === 'function') {
-        setTimeout(() => requestWheelSpin(), 1200);
+        !currentBattleState.punishment_selected) {
+      const spinBtn = document.getElementById('spinWheelBtn');
+      if (spinBtn && spinBtn.disabled && !isWheelSpinning) {
+        spinBtn.disabled = false;
+        spinBtn.textContent = '🎲 Spin the Punishment Wheel';
       }
     }
   } catch (_) {}
@@ -3618,13 +3619,13 @@ function runCinematicRevealSequence(payload) {
       if (p2El) p2El.textContent = `${payload.p2_score}/${payload.total_questions || 60}`;
       if (sBox) sBox.style.display = 'flex';
 
-      // Step 3: After 10s, close overlay -> reveal Result + Auto-Spin Punishment -> Auto Report!
+      // Step 3: After 10s, close overlay -> reveal Result + scroll to MANUAL Punishment Wheel!
       let s2Left = 10;
-      if (pill) pill.textContent = `Punishment wheel in ${s2Left}s...`;
+      if (pill) pill.textContent = `Official result in ${s2Left}s...`;
       const t2 = setInterval(() => {
         s2Left--;
         if (s2Left > 0) {
-          if (pill) pill.textContent = `Punishment wheel in ${s2Left}s...`;
+          if (pill) pill.textContent = `Official result in ${s2Left}s...`;
         } else {
           clearInterval(t2);
           if (ov) ov.style.display = 'none';
@@ -3633,19 +3634,15 @@ function runCinematicRevealSequence(payload) {
             applyState(payload.runtimeBattleState);
             showResultsView({ runtimeBattleState: payload.runtimeBattleState });
           }
-          // Scroll to punishment wheel & auto-report
+          // Scroll to punishment wheel and let the siblings spin it MANUALLY!
           if (payload.winner === 'p1' || payload.winner === 'p2') {
             document.getElementById('wheelBox')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            setTimeout(() => {
-              if (!currentBattleState?.punishment_selected && typeof requestWheelSpin === 'function') {
-                requestWheelSpin();
-              }
-              checkLoserUndoCardUI(payload.loser);
-              // Auto-scroll to Full Report & Analysis 6s after spin starts
-              setTimeout(() => {
-                document.getElementById('diagnosticsCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }, 7000);
-            }, 600);
+            const spinBtn = document.getElementById('spinWheelBtn');
+            if (spinBtn && !currentBattleState?.punishment_selected) {
+              spinBtn.disabled = false;
+              spinBtn.textContent = '🎲 Tap to Spin the Punishment Wheel!';
+            }
+            checkLoserUndoCardUI(payload.loser);
           }
         }
       }, 1000);

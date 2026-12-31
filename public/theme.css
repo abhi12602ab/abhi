@@ -1,14 +1,53 @@
 /* =====================================================================
- * DAILY SIBLING DUEL — GLOBAL DARK / LIGHT THEME ENGINE (FULL APP)
- * Light mode preserves the signature Apple-clean Emerald palette.
- * Dark mode activates via html[data-theme="dark"] across all 5 pages.
+ * DAILY SIBLING DUEL — GLOBAL DARK / LIGHT THEME ENGINE v2 (FULL APP)
+ * Covers ALL 5 pages, ALL tabs, ALL inline light backgrounds/dark text,
+ * AND high-contrast Live Tug-of-War numbers in both Light & Dark modes.
  * ===================================================================== */
 
 :root {
-  --dt-toggle-bg: rgba(255, 255, 255, 0.92);
+  --dt-toggle-bg: rgba(255, 255, 255, 0.94);
   --dt-toggle-fg: #064e3b;
-  --dt-toggle-border: rgba(22, 163, 74, 0.38);
+  --dt-toggle-border: rgba(22, 163, 74, 0.42);
   --dt-toggle-shadow: 0 8px 24px rgba(6, 40, 24, 0.16);
+}
+
+/* =====================================================================
+ * LIVE TUG-OF-WAR — ALWAYS CRISP, BOLD & VISIBLE (LIGHT + DARK)
+ * ===================================================================== */
+.tug-meta-row {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tug-player-info {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-weight: 900 !important;
+  font-size: 0.92rem !important;
+  letter-spacing: 0.2px;
+}
+.tug-player-info.p1-info {
+  background: #e0f2fe;
+  color: #0369a1 !important;
+  border: 1.5px solid #38bdf8;
+}
+.tug-player-info.p2-info {
+  background: #ffe4e6;
+  color: #be123c !important;
+  border: 1.5px solid #fb7185;
+}
+#tugP1Score, #tugP2Score, #tugP1Total, #tugP2Total {
+  font-size: 1.05rem !important;
+  font-weight: 900 !important;
+  color: inherit !important;
+}
+.tug-center-tag {
+  font-weight: 900 !important;
+  font-size: 0.78rem !important;
+  color: #065f46 !important;
+  letter-spacing: 0.4px;
+}
+.tug-track {
+  height: 22px !important;
 }
 
 /* Floating Theme Toggle Pill (bottom-left so right side stays free for Q-Palette) */
@@ -36,125 +75,177 @@
   user-select: none;
   transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
+#duelThemeToggleBtn:hover { transform: translateY(-1px); }
+#duelThemeToggleBtn:active { transform: scale(0.96); }
 
-#duelThemeToggleBtn:hover {
-  transform: translateY(-1px);
-}
-
-#duelThemeToggleBtn:active {
-  transform: scale(0.96);
-}
-
-/* Smooth transitions when switching theme */
 html.duel-theme-anim,
 html.duel-theme-anim body,
 html.duel-theme-anim .card,
 html.duel-theme-anim .modal-box,
-html.duel-theme-anim .arena-card,
-html.duel-theme-anim .option-btn,
-html.duel-theme-anim .option-card {
-  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+html.duel-theme-anim .option-btn {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 /* =====================================================================
- * DARK MODE PALETTE — Deep Emerald Night (Eye-friendly for 9:30 PM duel!)
+ * DARK MODE PALETTE — Deep Emerald Night (Universal High-Contrast)
  * ===================================================================== */
 html[data-theme="dark"] {
   color-scheme: dark;
   --bg: #0b1410;
   --bg-page: #0b1410;
+  --bg-card: #13211a;
+  --bg-surface: #13211a;
+  --bg-subtle: #182921;
   --surface: #13211a;
   --surface-2: #192b22;
   --card-bg: #13211a;
-  --text: #eef6f1;
-  --text-primary: #eef6f1;
-  --text-secondary: #b7ccc0;
-  --muted: #93afa0;
-  --border: rgba(52, 211, 153, 0.2);
+  --text: #f0faf4;
+  --text-main: #f0faf4;
+  --text-primary: #f0faf4;
+  --text-secondary: #c4d8cd;
+  --text-muted: #9eb8aa;
+  --text-faint: #8fab9c;
+  --muted: #9eb8aa;
+  --border: rgba(52, 211, 153, 0.22);
+  --border-card: rgba(52, 211, 153, 0.24);
   --accent: #34d399;
-  --dt-toggle-bg: rgba(19, 33, 26, 0.94);
+  --pastel-sky-dark: #38bdf8;
+  --pastel-rose-dark: #fb7185;
+  --dt-toggle-bg: rgba(19, 33, 26, 0.96);
   --dt-toggle-fg: #ecfdf5;
-  --dt-toggle-border: rgba(52, 211, 153, 0.45);
-  --dt-toggle-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+  --dt-toggle-border: rgba(52, 211, 153, 0.5);
+  --dt-toggle-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
 }
 
+html[data-theme="dark"],
 html[data-theme="dark"] body {
   background: radial-gradient(circle at 18% 0%, #11241c 0%, #0b1410 55%, #070d0a 100%) !important;
-  color: #eef6f1 !important;
+  color: #f0faf4 !important;
 }
 
-/* Top bars, headers, nav pills */
+/* Tug-of-War Dark Mode Neon Readability */
+html[data-theme="dark"] .tug-container {
+  background: #13211a !important;
+  border-color: rgba(52, 211, 153, 0.3) !important;
+}
+html[data-theme="dark"] .tug-player-info.p1-info {
+  background: rgba(14, 165, 233, 0.22) !important;
+  color: #7dd3fc !important;
+  border-color: #38bdf8 !important;
+}
+html[data-theme="dark"] .tug-player-info.p2-info {
+  background: rgba(244, 63, 94, 0.22) !important;
+  color: #fda4af !important;
+  border-color: #fb7185 !important;
+}
+html[data-theme="dark"] .tug-center-tag {
+  color: #6ee7b7 !important;
+}
+html[data-theme="dark"] .tug-track {
+  background: #0b1410 !important;
+  border-color: rgba(52, 211, 153, 0.3) !important;
+}
+
+/* All Structural Containers, Headers, Tabs, Navbars */
 html[data-theme="dark"] header,
+html[data-theme="dark"] nav,
+html[data-theme="dark"] footer,
 html[data-theme="dark"] .top-bar,
 html[data-theme="dark"] .navbar,
 html[data-theme="dark"] .unified-nav,
 html[data-theme="dark"] .subpage-nav,
 html[data-theme="dark"] .arena-header,
 html[data-theme="dark"] .exam-status-bar,
-html[data-theme="dark"] .timer-bar {
-  background: rgba(15, 27, 21, 0.92) !important;
+html[data-theme="dark"] .timer-bar,
+html[data-theme="dark"] .tab-bar,
+html[data-theme="dark"] .tabs-row,
+html[data-theme="dark"] .quick-nav,
+html[data-theme="dark"] .arena-footer,
+html[data-theme="dark"] .exam-submit-strip {
+  background: rgba(15, 27, 21, 0.94) !important;
   border-color: rgba(52, 211, 153, 0.22) !important;
-  color: #eef6f1 !important;
+  color: #f0faf4 !important;
 }
 
 html[data-theme="dark"] .nav-pill,
 html[data-theme="dark"] .tab-btn,
 html[data-theme="dark"] .btn-secondary-sm,
-html[data-theme="dark"] .btn-exam.secondary {
-  background: #1a2d24 !important;
-  color: #d9efe3 !important;
-  border-color: rgba(52, 211, 153, 0.26) !important;
+html[data-theme="dark"] .btn-exam.secondary,
+html[data-theme="dark"] .filter-btn,
+html[data-theme="dark"] .chip,
+html[data-theme="dark"] .pill {
+  background: #1a2e25 !important;
+  color: #e6f6ed !important;
+  border-color: rgba(52, 211, 153, 0.3) !important;
 }
 
 html[data-theme="dark"] .nav-pill.active,
-html[data-theme="dark"] .tab-btn.active {
+html[data-theme="dark"] .tab-btn.active,
+html[data-theme="dark"] .filter-btn.active {
   background: linear-gradient(135deg, #059669, #10b981) !important;
   color: #ffffff !important;
   border-color: transparent !important;
 }
 
-/* Cards, panels, boxes, drawers */
+/* Every Card, Panel, Tile, Result Section & Tab Content */
+html[data-theme="dark"] section,
+html[data-theme="dark"] article,
 html[data-theme="dark"] .card,
 html[data-theme="dark"] .glass-card,
 html[data-theme="dark"] .panel,
+html[data-theme="dark"] .tab-panel,
+html[data-theme="dark"] .tab-content,
 html[data-theme="dark"] .arena-card,
 html[data-theme="dark"] .question-card,
+html[data-theme="dark"] .question-box,
 html[data-theme="dark"] .lobby-card,
 html[data-theme="dark"] .player-card,
 html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .stat-box,
+html[data-theme="dark"] .kpi-card,
 html[data-theme="dark"] .p-card,
 html[data-theme="dark"] .profile-card,
+html[data-theme="dark"] .profile-header,
 html[data-theme="dark"] .result-card,
 html[data-theme="dark"] .audit-card,
 html[data-theme="dark"] .diagnostics-card,
 html[data-theme="dark"] .solution-item,
 html[data-theme="dark"] .mistake-card,
+html[data-theme="dark"] .mistake-item,
+html[data-theme="dark"] .topic-row,
+html[data-theme="dark"] .history-item,
+html[data-theme="dark"] .history-card,
 html[data-theme="dark"] .cage-card,
 html[data-theme="dark"] .report-box,
+html[data-theme="dark"] .wheel-wrap,
+html[data-theme="dark"] #wheelBox,
 html[data-theme="dark"] #smartPaletteDrawer,
-html[data-theme="dark"] #diagnosticsCard {
+html[data-theme="dark"] #diagnosticsCard,
+html[data-theme="dark"] #solutionsList > div {
   background: #13211a !important;
-  color: #eef6f1 !important;
+  color: #f0faf4 !important;
   border-color: rgba(52, 211, 153, 0.22) !important;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36) !important;
 }
 
-html[data-theme="dark"] .card h1,
-html[data-theme="dark"] .card h2,
-html[data-theme="dark"] .card h3,
+/* Headings & Primary Text */
 html[data-theme="dark"] h1,
 html[data-theme="dark"] h2,
 html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
 html[data-theme="dark"] .question-text,
 html[data-theme="dark"] #questionText,
 html[data-theme="dark"] .p-title,
 html[data-theme="dark"] .stat-value,
 html[data-theme="dark"] .player-name,
-html[data-theme="dark"] strong {
-  color: #f0faf4 !important;
+html[data-theme="dark"] strong,
+html[data-theme="dark"] b,
+html[data-theme="dark"] label {
+  color: #f3fbf6 !important;
 }
 
 html[data-theme="dark"] p,
+html[data-theme="dark"] span,
+html[data-theme="dark"] li,
 html[data-theme="dark"] .subtitle,
 html[data-theme="dark"] .muted,
 html[data-theme="dark"] .p-desc,
@@ -162,7 +253,11 @@ html[data-theme="dark"] .stat-label,
 html[data-theme="dark"] .meta-text,
 html[data-theme="dark"] .surrender-tip,
 html[data-theme="dark"] .nav-q-indicator {
-  color: #b4cbbe !important;
+  color: #d7ebe0;
+}
+
+html[data-theme="dark"] a {
+  color: #6ee7b7;
 }
 
 /* MCQ Options */
@@ -171,170 +266,170 @@ html[data-theme="dark"] .option-card,
 html[data-theme="dark"] .option-item,
 html[data-theme="dark"] .options-grid button {
   background: #192b22 !important;
-  color: #eef6f1 !important;
-  border-color: rgba(148, 197, 170, 0.24) !important;
+  color: #f0faf4 !important;
+  border-color: rgba(148, 197, 170, 0.28) !important;
 }
-
 html[data-theme="dark"] .option-btn:hover,
 html[data-theme="dark"] .option-card:hover,
 html[data-theme="dark"] .option-item:hover {
-  background: #20372c !important;
+  background: #213a2e !important;
   border-color: #34d399 !important;
 }
-
 html[data-theme="dark"] .option-btn.selected,
 html[data-theme="dark"] .option-card.selected,
 html[data-theme="dark"] .option-item.selected {
-  background: rgba(16, 185, 129, 0.24) !important;
+  background: rgba(16, 185, 129, 0.28) !important;
   border-color: #34d399 !important;
   color: #ffffff !important;
   box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.35) !important;
 }
-
 html[data-theme="dark"] .option-letter,
 html[data-theme="dark"] .opt-label {
-  background: #0e1a14 !important;
+  background: #0d1712 !important;
   color: #6ee7b7 !important;
-  border-color: rgba(52, 211, 153, 0.35) !important;
+  border-color: rgba(52, 211, 153, 0.4) !important;
 }
 
-/* Replace button in dark mode (warm amber readable) */
+/* Replace button in dark mode */
 html[data-theme="dark"] #replaceQBtn {
-  background: rgba(245, 158, 11, 0.18) !important;
-  color: #fcd34d !important;
-  border-color: rgba(245, 158, 11, 0.55) !important;
+  background: rgba(245, 158, 11, 0.2) !important;
+  color: #fde68a !important;
+  border-color: rgba(245, 158, 11, 0.6) !important;
 }
 
-/* Modals (Custom dialog + NCERT syllabus proof + Replace request) */
+/* Modals */
 html[data-theme="dark"] .modal-backdrop {
-  background: rgba(3, 8, 6, 0.78) !important;
+  background: rgba(3, 8, 6, 0.8) !important;
 }
-
 html[data-theme="dark"] .modal-box,
 html[data-theme="dark"] #duelCustomDialogModal .modal-box,
-html[data-theme="dark"] #syllabusProofModal .modal-box {
+html[data-theme="dark"] #syllabusProofModal .modal-box,
+html[data-theme="dark"] #replaceRequestModal .modal-box {
   background: #122019 !important;
-  color: #eef6f1 !important;
+  color: #f0faf4 !important;
   border-color: #34d399 !important;
 }
-
-html[data-theme="dark"] #duelDialogTitle,
-html[data-theme="dark"] #syllabusProofTitle {
-  color: #6ee7b7 !important;
-}
-
-html[data-theme="dark"] #duelDialogMessage,
-html[data-theme="dark"] #syllabusProofQPreview,
-html[data-theme="dark"] #replaceRequestPreview {
-  color: #d6ebe0 !important;
-}
-
-html[data-theme="dark"] #syllabusProofQPreview,
-html[data-theme="dark"] #replaceRequestPreview {
-  background: #0d1712 !important;
-  border-color: rgba(52, 211, 153, 0.28) !important;
-}
-
 html[data-theme="dark"] #syllabusProofLine {
-  background: #0d1712 !important;
+  background: #0b1410 !important;
   color: #f0faf4 !important;
   border-left-color: #34d399 !important;
 }
 
-html[data-theme="dark"] #syllabusProofEdition,
-html[data-theme="dark"] #syllabusProofSection {
-  color: #93c5ab !important;
-}
-
-html[data-theme="dark"] #syllabusProofChapter,
-html[data-theme="dark"] #syllabusProofBook {
-  color: #a7f3d0 !important;
-}
-
-/* Inputs, textareas, selects */
+/* Inputs, Selects, Textareas */
 html[data-theme="dark"] input,
 html[data-theme="dark"] textarea,
 html[data-theme="dark"] select,
 html[data-theme="dark"] #duelDialogInput {
   background: #0d1712 !important;
-  color: #f0faf4 !important;
-  border-color: rgba(52, 211, 153, 0.35) !important;
+  color: #f3fbf6 !important;
+  border-color: rgba(52, 211, 153, 0.38) !important;
 }
-
 html[data-theme="dark"] input::placeholder,
 html[data-theme="dark"] textarea::placeholder {
-  color: #6f8f7e !important;
+  color: #7c9c8b !important;
 }
 
 /* Tables */
-html[data-theme="dark"] table {
-  color: #e6f4ec !important;
-}
-
+html[data-theme="dark"] table { color: #eaf7f0 !important; }
 html[data-theme="dark"] th {
-  background: #1a2d24 !important;
+  background: #1a2e25 !important;
   color: #a7f3d0 !important;
-  border-color: rgba(52, 211, 153, 0.22) !important;
+  border-color: rgba(52, 211, 153, 0.24) !important;
 }
-
 html[data-theme="dark"] td {
   border-color: rgba(52, 211, 153, 0.14) !important;
+  color: #eaf7f0 !important;
 }
 
-html[data-theme="dark"] tr:nth-child(even) td {
-  background: rgba(255, 255, 255, 0.025) !important;
-}
-
-/* Wheel page status banner */
-html[data-theme="dark"] #wheelResultBanner,
-html[data-theme="dark"] #liveModifiersBox {
-  color: #d1fae5 !important;
-}
-
-/* Inline light-bg overrides commonly used across subpages */
+/* =====================================================================
+ * INLINE LIGHT BACKGROUND OVERRIDES (from full-repo scan!)
+ * ===================================================================== */
 html[data-theme="dark"] [style*="background:#fff"],
 html[data-theme="dark"] [style*="background: #fff"],
+html[data-theme="dark"] [style*="background:#ffffff"],
+html[data-theme="dark"] [style*="background:#f5f5f7"],
 html[data-theme="dark"] [style*="background:#f8fafc"],
-html[data-theme="dark"] [style*="background:#ecfdf5"],
-html[data-theme="dark"] [style*="background:#f0fdf4"],
+html[data-theme="dark"] [style*="background:#f1f5f9"],
+html[data-theme="dark"] [style*="background:#f3f4f6"],
+html[data-theme="dark"] [style*="background:#f9fafb"],
 html[data-theme="dark"] [style*="background:#f8fffb"],
+html[data-theme="dark"] [style*="background:#f0fdf4"],
+html[data-theme="dark"] [style*="background:#ecfdf5"],
+html[data-theme="dark"] [style*="background:#e2e8f0"],
 html[data-theme="dark"] [style*="background: rgba(250,253,249"],
-html[data-theme="dark"] [style*="background: rgba(255,255,255"] {
-  background: #14241c !important;
-  color: #eef6f1 !important;
+html[data-theme="dark"] [style*="background: rgba(255,255,255"],
+html[data-theme="dark"] [style*="background:rgba(255,255,255"] {
+  background: #16271f !important;
+  color: #eef8f2 !important;
+  border-color: rgba(52, 211, 153, 0.25) !important;
+}
+html[data-theme="dark"] [style*="background:#dcfce7"] {
+  background: rgba(22, 163, 74, 0.24) !important;
+  color: #bbf7d0 !important;
+}
+html[data-theme="dark"] [style*="background:#fee2e2"] {
+  background: rgba(220, 38, 38, 0.24) !important;
+  color: #fecaca !important;
+}
+html[data-theme="dark"] [style*="background:#fef9c3"],
+html[data-theme="dark"] [style*="background:#fef3c7"],
+html[data-theme="dark"] [style*="background:#fff7ed"] {
+  background: rgba(217, 119, 6, 0.22) !important;
+  color: #fde68a !important;
+}
+html[data-theme="dark"] [style*="background:#e0f2fe"] {
+  background: rgba(14, 165, 233, 0.22) !important;
+  color: #bae6fd !important;
 }
 
+/* =====================================================================
+ * INLINE DARK TEXT OVERRIDES (NO black text on dark cards!)
+ * ===================================================================== */
+html[data-theme="dark"] [style*="color:#000"],
+html[data-theme="dark"] [style*="color:#111"],
+html[data-theme="dark"] [style*="color:#222"],
+html[data-theme="dark"] [style*="color:#333"],
+html[data-theme="dark"] [style*="color:#0f172a"],
+html[data-theme="dark"] [style*="color:#0f291c"],
+html[data-theme="dark"] [style*="color:#1d1d1f"],
+html[data-theme="dark"] [style*="color:#1e293b"],
+html[data-theme="dark"] [style*="color:#1f2937"],
+html[data-theme="dark"] [style*="color:#334155"],
+html[data-theme="dark"] [style*="color:#374151"],
+html[data-theme="dark"] [style*="color:#475569"],
+html[data-theme="dark"] [style*="color:#64748b"],
+html[data-theme="dark"] [style*="color:#6e6e73"] {
+  color: #e6f4ec !important;
+}
 html[data-theme="dark"] [style*="color:#064e3b"],
 html[data-theme="dark"] [style*="color:#065f46"],
 html[data-theme="dark"] [style*="color:#052e16"],
 html[data-theme="dark"] [style*="color:#14532d"],
-html[data-theme="dark"] [style*="color:#1d1d1f"],
-html[data-theme="dark"] [style*="color:#1f2937"] {
-  color: #d1fae5 !important;
+html[data-theme="dark"] [style*="color:#166534"],
+html[data-theme="dark"] [style*="color:#15803d"],
+html[data-theme="dark"] [style*="color:#0f766e"] {
+  color: #86efac !important;
+}
+html[data-theme="dark"] [style*="color:#b91c1c"],
+html[data-theme="dark"] [style*="color:#6e1b35"] {
+  color: #fda4af !important;
+}
+html[data-theme="dark"] [style*="color:#92400e"],
+html[data-theme="dark"] [style*="color:#854d0e"],
+html[data-theme="dark"] [style*="color:#b45309"],
+html[data-theme="dark"] [style*="color:#c2410c"] {
+  color: #fcd34d !important;
+}
+html[data-theme="dark"] [style*="color:#0369a1"] {
+  color: #7dd3fc !important;
 }
 
-html[data-theme="dark"] [style*="color:#475569"],
-html[data-theme="dark"] [style*="color:#64748b"] {
-  color: #9db8aa !important;
-}
+/* Scrollbar */
+html[data-theme="dark"] ::-webkit-scrollbar { width: 8px; height: 8px; }
+html[data-theme="dark"] ::-webkit-scrollbar-track { background: #0b1410; }
+html[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #284537; border-radius: 999px; }
+html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover { background: #34d399; }
 
-/* Scrollbar polish */
-html[data-theme="dark"] ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-html[data-theme="dark"] ::-webkit-scrollbar-track {
-  background: #0b1410;
-}
-html[data-theme="dark"] ::-webkit-scrollbar-thumb {
-  background: #284537;
-  border-radius: 999px;
-}
-html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
-  background: #34d399;
-}
-
-/* Mobile spacing */
 @media (max-width: 600px) {
   #duelThemeToggleBtn {
     left: 10px;
