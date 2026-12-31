@@ -1874,22 +1874,36 @@ const server = http.createServer((req, res) => {
     }
 
     if (!runtimeBattleState.punishment_selected) {
-      // High-Entropy CSPRNG Punishment Selection:
-      // Exclude only the immediately preceding punishment from the persistent ring buffer
-      // to ensure zero consecutive back-to-back repeats while keeping 5 out of 6 options (83.3%)
-      // accessible on every spin for top-level randomness and diversity!
+      // High-Entropy CSPRNG Punishment Selection (DB-backed anti-repeat across restarts!)
       let pool = PUNISHMENTS_LIST.map((p, i) => ({ text: p, idx: i }));
-      if (recentPunishmentRingBuffer.length > 0) {
-        const lastPunishment = recentPunishmentRingBuffer[recentPunishmentRingBuffer.length - 1];
-        pool = pool.filter(c => c.text !== lastPunishment);
+      let lastPunishment = recentPunishmentRingBuffer.length > 0
+        ? recentPunishmentRingBuffer[recentPunishmentRingBuffer.length - 1]
+        : null;
+      if (!lastPunishment) {
+        try {
+          const prevRow = db.db.prepare("SELECT punishment_selected FROM battles WHERE id != ? AND punishment_selected IS NOT NULL AND punishment_selected != '' ORDER BY date DESC, rowid DESC LIMIT 1").get(runtimeBattleState.battle_id);
+          if (prevRow && prevRow.punishment_selected) lastPunishment = prevRow.punishment_selected;
+        } catch (_) {}
+      }
+      if (lastPunishment && pool.length > 1) {
+        const filtered = pool.filter(c => c.text !== lastPunishment);
+        if (filtered.length > 0) pool = filtered;
       }
 
-      // Cryptographic hardware random selection
-      const chosenPos = crypto.randomInt(0, pool.length); // 0.00000% exact zero modulo bias!
+      // Multi-round Fisher-Yates CSPRNG pool shuffle before final hardware draw
+      for (let round = 0; round < 3; round++) {
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = crypto.randomInt(0, i + 1);
+          const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+        }
+      }
+
+      // Cryptographic hardware random selection (zero modulo bias)
+      const chosenPos = crypto.randomInt(0, pool.length);
       const chosen = pool[chosenPos];
       runtimeBattleState.punishment_selected = chosen.text;
       runtimeBattleState.spin_proof_hash = crypto.createHash('sha256')
-        .update(`${runtimeBattleState.battle_id}|${chosen.text}|${Date.now()}|${crypto.randomBytes(16).toString('hex')}`)
+        .update(`${runtimeBattleState.battle_id}|${chosen.text}|${Date.now()}|${crypto.randomBytes(32).toString('hex')}`)
         .digest('hex');
 
       // Track last selected in ring buffer (max 3 entries)
@@ -1899,7 +1913,7 @@ const server = http.createServer((req, res) => {
       }
 
       db.updateBattlePunishment(runtimeBattleState.battle_id, runtimeBattleState.punishment_selected);
-      console.log(`[WHEEL] TOP-LEVEL CSPRNG Selected: "${runtimeBattleState.punishment_selected}" (available pool: ${pool.length}, ring: [${recentPunishmentRingBuffer.join(' | ')}])`);
+      console.log(`[WHEEL] ULTRA-CSPRNG Selected: "${runtimeBattleState.punishment_selected}" (pool: ${pool.length}, excluded_prev: "${lastPunishment || 'none'}")`);
     }
 
     const loserId = (runtimeBattleState.loser === 'p1' || runtimeBattleState.loser === 'p2') ? runtimeBattleState.loser : 'p2';
@@ -1917,15 +1931,15 @@ const server = http.createServer((req, res) => {
     const rawIndex = PUNISHMENTS_LIST.indexOf(runtimeBattleState.punishment_selected);
     const winningIndex = (rawIndex >= 0 && rawIndex < PUNISHMENTS_LIST.length) ? rawIndex : 0;
 
-    // Top-level dynamic mechanical physics & animations
-    // High-variance rotations: 8 to 14 full rotations
-    const fullSpins = 8 + crypto.randomInt(0, 7);
-    // Sub-slice landing jitter offset (-0.38 to +0.38 of slice, safe from borders with 77 discrete micro-positions)
-    const jitterFactor = Number(((crypto.randomInt(-38, 39)) / 100).toFixed(2));
-    // Dynamic spin duration in milliseconds: 5000ms to 6500ms
-    const durationMs = 5000 + crypto.randomInt(0, 1500);
-    // Dynamic physics deceleration easing exponent: 3.2 to 3.8
-    const easeExponent = Number((3.2 + (crypto.randomInt(0, 7) / 10)).toFixed(2));
+    // TURBO-SUSPENSE dynamic mechanical physics & animations
+    // High-variance rotations: 18 to 28 full rotations (2x+ wilder spin!)
+    const fullSpins = 18 + crypto.randomInt(0, 11);
+    // Wider safe sub-slice landing jitter (-0.42 to +0.42 of slice, 85 micro-positions)
+    const jitterFactor = Number(((crypto.randomInt(-42, 43)) / 100).toFixed(2));
+    // Longer nail-biting spin duration: 7500ms to 10500ms (7.5s - 10.5s)
+    const durationMs = 7500 + crypto.randomInt(0, 3001);
+    // Sharper realistic deceleration curve: 3.8 to 4.9
+    const easeExponent = Number((3.8 + (crypto.randomInt(0, 12) / 10)).toFixed(2));
 
     const payload = {
       winningIndex,

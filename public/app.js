@@ -1926,12 +1926,12 @@ function playWheelTickSound() {
   } catch (e) {}
 }
 
-function animateWheelSpin(winningIndex, punishmentText, halved, fullSpins = 8, jitterFactor = 0, durationMs = 5400, easeExponent = 3.4) {
+function animateWheelSpin(winningIndex, punishmentText, halved, fullSpins = 22, jitterFactor = 0, durationMs = 8800, easeExponent = 4.2) {
   if (isWheelSpinning) return;
   isWheelSpinning = true;
 
   const canvas = document.getElementById('wheelCanvas');
-  const numSlices = PUNISHMENTS.length; // 6 Slices
+  const numSlices = PUNISHMENTS.length;
   const sliceAngle = (2 * Math.PI) / numSlices;
 
   const validIndex = (typeof winningIndex === 'number' && !isNaN(winningIndex) && winningIndex >= 0 && winningIndex < numSlices)
@@ -1939,16 +1939,16 @@ function animateWheelSpin(winningIndex, punishmentText, halved, fullSpins = 8, j
     : 0;
 
   // Dynamic mechanical parameters from server or fallback
-  const safeJitter = (typeof jitterFactor === 'number' ? jitterFactor : (Math.random() - 0.5) * 0.7) * sliceAngle;
-  const safeSpins = (typeof fullSpins === 'number' && fullSpins >= 4) ? fullSpins : (8 + Math.floor(Math.random() * 5));
+  const safeJitter = (typeof jitterFactor === 'number' ? jitterFactor : (Math.random() - 0.5) * 0.84) * sliceAngle;
+  const safeSpins = (typeof fullSpins === 'number' && fullSpins >= 10) ? fullSpins : (18 + Math.floor(Math.random() * 11));
 
   // The pointer is at the top (angle 3*PI/2)
   const targetAngleOnCircle = (validIndex * sliceAngle) + (sliceAngle / 2) + safeJitter;
   const targetRotation = (2 * Math.PI * safeSpins) + ((3 * Math.PI / 2) - targetAngleOnCircle);
 
   let start = null;
-  const duration = (typeof durationMs === 'number' && durationMs >= 3000) ? durationMs : (5000 + Math.floor(Math.random() * 1200));
-  const exponent = (typeof easeExponent === 'number' && easeExponent >= 2) ? easeExponent : 3.4;
+  const duration = (typeof durationMs === 'number' && durationMs >= 4000) ? durationMs : (7500 + Math.floor(Math.random() * 3000));
+  const exponent = (typeof easeExponent === 'number' && easeExponent >= 2) ? easeExponent : 4.2;
   let lastSliceTick = -1;
 
   function step(timestamp) {
