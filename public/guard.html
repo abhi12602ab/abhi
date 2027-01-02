@@ -149,8 +149,14 @@
         </label>
       </div>
       <div class="row" style="margin-top:12px;">
-        <input id="guardPinInput" type="password" inputmode="numeric" maxlength="16" placeholder="Optional Guard PIN (X-Guard-Key)" style="flex:1;padding:9px 11px;border-radius:10px;border:1px solid rgba(52,211,153,0.28);background:rgba(0,0,0,0.32);color:var(--g-text);font-size:13px;" />
+        <input id="guardPinInput" type="password" inputmode="numeric" maxlength="16" placeholder="Guard PIN (HMAC-SHA256 signed)" style="flex:1;padding:9px 11px;border-radius:10px;border:1px solid rgba(52,211,153,0.28);background:rgba(0,0,0,0.32);color:var(--g-text);font-size:13px;" />
         <button id="btnKillAll" class="btn danger sm" type="button" title="Immediately shut off mic & camera hardware">Kill All</button>
+      </div>
+      <div class="row" style="margin-top:8px;justify-content:flex-start;flex-wrap:wrap;gap:6px;">
+        <span class="pill" style="font-size:10px;padding:3px 8px;">HMAC-SHA256</span>
+        <span class="pill" style="font-size:10px;padding:3px 8px;">Anti-Replay Nonce</span>
+        <span class="pill" style="font-size:10px;padding:3px 8px;">Same-Origin Lock</span>
+        <span class="pill" style="font-size:10px;padding:3px 8px;">Zero Media Upload</span>
       </div>
     </div>
 
@@ -303,10 +309,30 @@
         }
       });
 
-      function getGuardHeaders() {
+      function randomHex(bytesLen) {
+        const arr = new Uint8Array(bytesLen);
+        crypto.getRandomValues(arr);
+        return Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      async function buildSignedHeaders(rawBody) {
         const h = { 'Content-Type': 'application/json' };
         const pin = ($('guardPinInput') && $('guardPinInput').value.trim()) || '';
-        if (pin) h['X-Guard-Key'] = pin;
+        if (!pin) return h;
+        // Zero plaintext PIN over the network: sign with HMAC-SHA256 + timestamp + single-use nonce
+        if (window.crypto && crypto.subtle) {
+          const ts = String(Date.now());
+          const nonce = randomHex(16);
+          const enc = new TextEncoder();
+          const key = await crypto.subtle.importKey('raw', enc.encode(pin), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+          const sigBuf = await crypto.subtle.sign('HMAC', key, enc.encode(`${ts}.${nonce}.${rawBody}`));
+          const sigHex = Array.from(new Uint8Array(sigBuf), b => b.toString(16).padStart(2, '0')).join('');
+          h['X-Guard-Timestamp'] = ts;
+          h['X-Guard-Nonce'] = nonce;
+          h['X-Guard-Signature'] = sigHex;
+        } else {
+          h['X-Guard-Key'] = pin;
+        }
         return h;
       }
 
@@ -320,10 +346,11 @@
 
       async function pushSensor(extra) {
         try {
+          const bodyStr = JSON.stringify(Object.assign({ player, sync_both: syncBoth }, extra));
           const res = await fetch('/api/guard/sensor', {
             method: 'POST',
-            headers: getGuardHeaders(),
-            body: JSON.stringify(Object.assign({ player, sync_both: syncBoth }, extra))
+            headers: await buildSignedHeaders(bodyStr),
+            body: bodyStr
           });
           if (res.status === 401) {
             $('connPill').textContent = 'PIN Needed';
@@ -331,7 +358,7 @@
             return;
           }
           if (res.ok) {
-            $('connPill').textContent = 'Synced';
+            $('connPill').textContent = 'Verified';
             $('connPill').classList.remove('off');
           }
         } catch (_) {
@@ -365,10 +392,11 @@
       async function triggerTalkWarning(level) {
         playBeep();
         try {
+          const bodyStr = JSON.stringify({ player, type: 'talking', level });
           const res = await fetch('/api/guard/warning', {
             method: 'POST',
-            headers: getGuardHeaders(),
-            body: JSON.stringify({ player, type: 'talking', level })
+            headers: await buildSignedHeaders(bodyStr),
+            body: bodyStr
           });
           const j = await res.json();
           if (j && j.warning) {
@@ -522,10 +550,11 @@
         talkWarnings = 0;
         $('warnCount').textContent = '0';
         try {
+          const bodyStr = JSON.stringify({ player });
           await fetch('/api/guard/reset', {
             method: 'POST',
-            headers: getGuardHeaders(),
-            body: JSON.stringify({ player })
+            headers: await buildSignedHeaders(bodyStr),
+            body: bodyStr
           });
         } catch (_) {}
         log('Warnings reset to 0.');

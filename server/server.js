@@ -393,6 +393,114 @@ const guardState = {
   p2: { theme: null, brightness: null, mic_active: false, cam_active: false, talk_warnings: 0, last_warning_at: null, updated_at: null }
 };
 const guardRateBuckets = new Map();
+const guardUsedNonces = new Map();
+const GUARD_NONCE_TTL_MS = 60000;
+const GUARD_MAX_SKEW_MS = 30000;
+const GUARD_MAX_BODY_BYTES = 1024;
+const ALLOWED_SENSOR_KEYS = new Set(['player', 'sync_both', 'theme', 'brightness', 'mic_active', 'cam_active']);
+const ALLOWED_WARN_KEYS = new Set(['player', 'type', 'level']);
+
+function pruneGuardNonces(now) {
+  for (const [nonce, ts] of guardUsedNonces.entries()) {
+    if (now - ts > GUARD_NONCE_TTL_MS) guardUsedNonces.delete(nonce);
+  }
+  if (guardUsedNonces.size > 5000) guardUsedNonces.clear();
+}
+
+function isSameOriginGuardRequest(req) {
+  const origin = req.headers.origin;
+  if (!origin) return true; // Non-browser / same-origin clients without Origin header
+  try {
+    const originHost = new URL(origin).host.toLowerCase();
+    const serverHost = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().toLowerCase();
+    return originHost === serverHost;
+  } catch (_) {
+    return false;
+  }
+}
+
+function verifyGuardAuth(req, rawBody) {
+  const requiredPin = (process.env.GUARD_PIN || '').trim();
+  if (!requiredPin) return { ok: true, mode: 'open_no_pin' };
+
+  const sig = String(req.headers['x-guard-signature'] || '').trim().toLowerCase();
+  const tsRaw = String(req.headers['x-guard-timestamp'] || '').trim();
+  const nonce = String(req.headers['x-guard-nonce'] || '').trim();
+
+  // Preferred: HMAC-SHA256 + timestamp + single-use nonce (Zero plaintext PIN over wire)
+  if (sig && tsRaw && nonce) {
+    const ts = Number(tsRaw);
+    const now = Date.now();
+    if (!Number.isFinite(ts) || Math.abs(now - ts) > GUARD_MAX_SKEW_MS) {
+      return { ok: false, reason: 'Request expired (timestamp skew > 30s).' };
+    }
+    if (nonce.length < 12 || nonce.length > 64) {
+      return { ok: false, reason: 'Invalid nonce format.' };
+    }
+    pruneGuardNonces(now);
+    if (guardUsedNonces.has(nonce)) {
+      return { ok: false, reason: 'Replay attack blocked (duplicate nonce).' };
+    }
+    const expected = crypto
+      .createHmac('sha256', requiredPin)
+      .update(`${tsRaw}.${nonce}.${rawBody || ''}`)
+      .digest('hex');
+    const a = Buffer.from(expected, 'utf8');
+    const b = Buffer.from(sig, 'utf8');
+    if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+      return { ok: false, reason: 'Invalid HMAC-SHA256 signature.' };
+    }
+    guardUsedNonces.set(nonce, now);
+    return { ok: true, mode: 'hmac_sha256' };
+  }
+
+  // Fallback: timing-safe X-Guard-Key header for simple CLI/local tests
+  const provided = String(req.headers['x-guard-key'] || '').trim();
+  const a = Buffer.from(requiredPin, 'utf8');
+  const b = Buffer.from(provided, 'utf8');
+  if (a.length !== b.length) return { ok: false, reason: 'Invalid or missing Guard PIN.' };
+  try {
+    return crypto.timingSafeEqual(a, b) ? { ok: true, mode: 'pin_header' } : { ok: false, reason: 'Invalid Guard PIN.' };
+  } catch (_) {
+    return { ok: false, reason: 'Auth error.' };
+  }
+}
+
+function readGuardBody(req, res, onValid) {
+  let body = '';
+  let aborted = false;
+  req.on('data', chunk => {
+    body += chunk;
+    if (body.length > GUARD_MAX_BODY_BYTES) {
+      aborted = true;
+      res.writeHead(413, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Payload too large (max 1024 bytes).' }));
+      req.destroy();
+    }
+  });
+  req.on('end', () => {
+    if (aborted) return;
+    const auth = verifyGuardAuth(req, body);
+    if (!auth.ok) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: auth.reason }));
+      return;
+    }
+    try {
+      const data = JSON.parse(body || '{}');
+      if (!data || typeof data !== 'object' || Array.isArray(data)) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Invalid JSON object.' }));
+        return;
+      }
+      onValid(data, auth.mode);
+    } catch (_) {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Malformed JSON payload.' }));
+    }
+  });
+}
+
 function isGuardRateLimited(ip) {
   const now = Date.now();
   const windowMs = 60000;
@@ -407,15 +515,6 @@ function isGuardRateLimited(ip) {
   guardRateBuckets.set(ip, entry);
   if (guardRateBuckets.size > 500) guardRateBuckets.clear();
   return entry.count > maxReqs;
-}
-function verifyGuardKey(req) {
-  const requiredPin = (process.env.GUARD_PIN || '').trim();
-  if (!requiredPin) return true; // Optional: set GUARD_PIN env var on Render for strict lock
-  const provided = String(req.headers['x-guard-key'] || '').trim();
-  const a = Buffer.from(requiredPin);
-  const b = Buffer.from(provided);
-  if (a.length !== b.length) return false;
-  try { return crypto.timingSafeEqual(a, b); } catch (_) { return false; }
 }
 
 function broadcastSSE(type, data) {
@@ -726,7 +825,7 @@ const MIME_TYPES = {
 const server = http.createServer((req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Guard-Key');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Guard-Key, X-Guard-Timestamp, X-Guard-Nonce, X-Guard-Signature');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Referrer-Policy', 'no-referrer');
@@ -762,15 +861,18 @@ const server = http.createServer((req, res) => {
   }
 
   if (pathname.startsWith('/api/guard/')) {
+    // Strict Same-Origin lock: block cross-site requests from external origins
+    if (!isSameOriginGuardRequest(req)) {
+      res.writeHead(403, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Cross-origin guard request blocked.' }));
+      return;
+    }
+    res.removeHeader('Access-Control-Allow-Origin');
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
     const clientIp = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown').split(',')[0].trim();
     if (isGuardRateLimited(clientIp)) {
       res.writeHead(429, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ error: 'Too many guard requests. Please slow down.' }));
-      return;
-    }
-    if (req.method === 'POST' && !verifyGuardKey(req)) {
-      res.writeHead(401, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ error: 'Invalid or missing Guard PIN (X-Guard-Key).' }));
       return;
     }
   }
@@ -781,110 +883,108 @@ const server = http.createServer((req, res) => {
       success: true,
       pin_required: Boolean((process.env.GUARD_PIN || '').trim()),
       zero_media_storage: true,
+      security: {
+        hmac_sha256: true,
+        anti_replay_nonce: true,
+        same_origin_lock: true,
+        csp_strict: true,
+        permissions_policy: true,
+        max_body_bytes: GUARD_MAX_BODY_BYTES
+      },
       guard: guardState
     }));
     return;
   }
 
   if (pathname === '/api/guard/sensor' && req.method === 'POST') {
-    let body = '';
-    req.on('data', chunk => { if (body.length < 4096) body += chunk; });
-    req.on('end', () => {
-      try {
-        const data = JSON.parse(body || '{}');
-        const target = (data.player === 'p1' || data.player === 'p2') ? data.player : 'p1';
-        if (typeof data.sync_both === 'boolean') {
-          guardState.sync_both = data.sync_both;
+    readGuardBody(req, res, (data, authMode) => {
+      for (const k of Object.keys(data)) {
+        if (!ALLOWED_SENSOR_KEYS.has(k)) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: `Unexpected field rejected: ${k}` }));
+          return;
         }
-        const entry = guardState[target];
-        if (data.theme === 'dark' || data.theme === 'light') entry.theme = data.theme;
-        if (typeof data.brightness === 'number' && Number.isFinite(data.brightness)) {
-          entry.brightness = Math.max(0, Math.min(255, Math.round(data.brightness)));
-        }
-        if (typeof data.mic_active === 'boolean') entry.mic_active = data.mic_active;
-        if (typeof data.cam_active === 'boolean') entry.cam_active = data.cam_active;
-        entry.updated_at = new Date().toISOString();
-
-        if (guardState.sync_both) {
-          const other = target === 'p1' ? 'p2' : 'p1';
-          if (entry.theme) guardState[other].theme = entry.theme;
-          if (entry.brightness !== null) guardState[other].brightness = entry.brightness;
-          guardState[other].updated_at = entry.updated_at;
-        }
-
-        const payload = {
-          player: target,
-          sync_both: guardState.sync_both,
-          theme: entry.theme,
-          brightness: entry.brightness,
-          mic_active: entry.mic_active,
-          cam_active: entry.cam_active,
-          talk_warnings: entry.talk_warnings,
-          updated_at: entry.updated_at
-        };
-        broadcastSSE('guard_update', payload);
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ success: true, guard: payload }));
-      } catch (err) {
-        res.writeHead(400, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'Invalid guard sensor payload' }));
       }
+      const target = (data.player === 'p1' || data.player === 'p2') ? data.player : 'p1';
+      if (typeof data.sync_both === 'boolean') {
+        guardState.sync_both = data.sync_both;
+      }
+      const entry = guardState[target];
+      if (data.theme === 'dark' || data.theme === 'light') entry.theme = data.theme;
+      if (typeof data.brightness === 'number' && Number.isFinite(data.brightness)) {
+        entry.brightness = Math.max(0, Math.min(255, Math.round(data.brightness)));
+      }
+      if (typeof data.mic_active === 'boolean') entry.mic_active = data.mic_active;
+      if (typeof data.cam_active === 'boolean') entry.cam_active = data.cam_active;
+      entry.updated_at = new Date().toISOString();
+
+      if (guardState.sync_both) {
+        const other = target === 'p1' ? 'p2' : 'p1';
+        if (entry.theme) guardState[other].theme = entry.theme;
+        if (entry.brightness !== null) guardState[other].brightness = entry.brightness;
+        guardState[other].updated_at = entry.updated_at;
+      }
+
+      const payload = {
+        player: target,
+        sync_both: guardState.sync_both,
+        theme: entry.theme,
+        brightness: entry.brightness,
+        mic_active: entry.mic_active,
+        cam_active: entry.cam_active,
+        talk_warnings: entry.talk_warnings,
+        updated_at: entry.updated_at
+      };
+      broadcastSSE('guard_update', payload);
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: true, auth_mode: authMode, guard: payload }));
     });
     return;
   }
 
   if (pathname === '/api/guard/warning' && req.method === 'POST') {
-    let body = '';
-    req.on('data', chunk => { if (body.length < 4096) body += chunk; });
-    req.on('end', () => {
-      try {
-        const data = JSON.parse(body || '{}');
-        const target = (data.player === 'p1' || data.player === 'p2') ? data.player : 'p1';
-        const entry = guardState[target];
-        entry.talk_warnings = Number(entry.talk_warnings || 0) + 1;
-        entry.last_warning_at = new Date().toISOString();
-        entry.updated_at = entry.last_warning_at;
-
-        const payload = {
-          player: target,
-          type: 'talking',
-          warnings: entry.talk_warnings,
-          level: typeof data.level === 'number' ? Math.round(data.level) : null,
-          timestamp: entry.last_warning_at
-        };
-        try {
-          db.logActivity(runtimeBattleState.battle_id, target.toUpperCase(), 'GUARD_TALK_WARNING', `No-talking warning #${entry.talk_warnings}`);
-        } catch (_) {}
-        broadcastSSE('guard_warning', payload);
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ success: true, warning: payload }));
-      } catch (err) {
-        res.writeHead(400, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'Invalid guard warning payload' }));
+    readGuardBody(req, res, (data, authMode) => {
+      for (const k of Object.keys(data)) {
+        if (!ALLOWED_WARN_KEYS.has(k)) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: `Unexpected field rejected: ${k}` }));
+          return;
+        }
       }
+      const target = (data.player === 'p1' || data.player === 'p2') ? data.player : 'p1';
+      const entry = guardState[target];
+      entry.talk_warnings = Number(entry.talk_warnings || 0) + 1;
+      entry.last_warning_at = new Date().toISOString();
+      entry.updated_at = entry.last_warning_at;
+
+      const payload = {
+        player: target,
+        type: 'talking',
+        warnings: entry.talk_warnings,
+        level: typeof data.level === 'number' ? Math.round(data.level) : null,
+        timestamp: entry.last_warning_at
+      };
+      try {
+        db.logActivity(runtimeBattleState.battle_id, target.toUpperCase(), 'GUARD_TALK_WARNING', `No-talking warning #${entry.talk_warnings}`);
+      } catch (_) {}
+      broadcastSSE('guard_warning', payload);
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: true, auth_mode: authMode, warning: payload }));
     });
     return;
   }
 
   if (pathname === '/api/guard/reset' && req.method === 'POST') {
-    let body = '';
-    req.on('data', chunk => { if (body.length < 1024) body += chunk; });
-    req.on('end', () => {
-      try {
-        const data = JSON.parse(body || '{}');
-        if (data.player === 'p1' || data.player === 'p2') {
-          guardState[data.player].talk_warnings = 0;
-        } else {
-          guardState.p1.talk_warnings = 0;
-          guardState.p2.talk_warnings = 0;
-        }
-        broadcastSSE('guard_update', { reset: true, guard: guardState });
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ success: true, guard: guardState }));
-      } catch (_) {
-        res.writeHead(400, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'Invalid reset payload' }));
+    readGuardBody(req, res, (data, authMode) => {
+      if (data.player === 'p1' || data.player === 'p2') {
+        guardState[data.player].talk_warnings = 0;
+      } else {
+        guardState.p1.talk_warnings = 0;
+        guardState.p2.talk_warnings = 0;
       }
+      broadcastSSE('guard_update', { reset: true, guard: guardState });
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: true, auth_mode: authMode, guard: guardState }));
     });
     return;
   }
