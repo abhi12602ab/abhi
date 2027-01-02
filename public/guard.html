@@ -144,7 +144,7 @@
       </div>
       <div class="row">
         <label class="toggle">
-          <input type="checkbox" id="syncBothChk" />
+          <input type="checkbox" id="syncBothChk" checked />
           <span>Sync theme to <b>both PCs</b> (same room)</span>
         </label>
       </div>
@@ -246,7 +246,7 @@
     (function () {
       const qs = new URLSearchParams(location.search);
       let player = (qs.get('player') === 'p2') ? 'p2' : 'p1';
-      let syncBoth = false;
+      let syncBoth = true;
       let wakeLock = null;
 
       // Mic state
@@ -602,15 +602,8 @@
 
         if (themeMode === 'auto') {
           let desired = lastSentTheme;
-          if (lum < DARK_THRESH) {
-            darkStreak++; lightStreak = 0;
-            if (darkStreak >= 2) desired = 'dark';
-          } else if (lum > LIGHT_THRESH) {
-            lightStreak++; darkStreak = 0;
-            if (lightStreak >= 2) desired = 'light';
-          } else {
-            darkStreak = 0; lightStreak = 0;
-          }
+          if (lum < DARK_THRESH) desired = 'dark';
+          else if (lum > LIGHT_THRESH) desired = 'light';
           if (desired && desired !== lastSentTheme) {
             lastSentTheme = desired;
             $('pcThemeLabel').textContent = desired.toUpperCase();
@@ -642,7 +635,7 @@
           pushSensor({ cam_active: true });
           log('Auto Brightness sensor started (hidden 32×24 frame).');
           sampleBrightness();
-          camTimer = setInterval(sampleBrightness, 2500);
+          camTimer = setInterval(sampleBrightness, 700);
         } catch (err) {
           log(`Camera permission error: ${err.message}. Use HTTPS link.`);
         }

@@ -177,11 +177,33 @@
       const prevActive = autoGuard.active;
       autoGuard.active = true;
       sampleAutoBrightnessLoop();
-      autoGuard.camTimer = setInterval(sampleAutoBrightnessLoop, 2500);
+      autoGuard.camTimer = setInterval(sampleAutoBrightnessLoop, 700);
       if (!prevActive) setGuardPill('🛡️ Auto-Lux 📷 ON', '#10b981');
     } catch (_) {
       // Camera unavailable or permission not yet granted (phone SSE still works!)
     }
+  }
+
+  function pushThemeToRoom(theme, lum) {
+    // Only broadcast if theme changed OR every ~4s for brightness dim updates
+    const now = Date.now();
+    if (theme && theme === autoGuard.lastBroadcastTheme && (now - (autoGuard.lastBroadcastAt || 0)) < 4000) {
+      return;
+    }
+    autoGuard.lastBroadcastTheme = theme || autoGuard.lastBroadcastTheme;
+    autoGuard.lastBroadcastAt = now;
+    const me = getActivePlayer() || 'p1';
+    fetch('/api/guard/sensor', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        player: me,
+        sync_both: true, // Same-room sync: phone camera drives BOTH phone & PC instantly!
+        theme: theme || document.documentElement.getAttribute('data-theme') || 'light',
+        brightness: lum,
+        cam_active: true
+      })
+    }).catch(() => {});
   }
 
   function sampleAutoBrightnessLoop() {
@@ -192,22 +214,23 @@
     let sum = 0;
     for (let i = 0; i < data.length; i += 4) sum += 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
     const lum = Math.round(sum / (data.length / 4));
+    const current = document.documentElement.getAttribute('data-theme') || 'light';
+
     if (Date.now() > (window.__duelManualThemeUntil || 0)) {
-      if (lum < 65) {
-        autoGuard.darkStreak++; autoGuard.lightStreak = 0;
-        if (autoGuard.darkStreak >= 2 && document.documentElement.getAttribute('data-theme') !== 'dark') {
-          applyTheme('dark', true);
-        }
-      } else if (lum > 125) {
-        autoGuard.lightStreak++; autoGuard.darkStreak = 0;
-        if (autoGuard.lightStreak >= 2 && document.documentElement.getAttribute('data-theme') !== 'light') {
-          applyTheme('light', true);
-        }
-      } else {
-        autoGuard.darkStreak = 0; autoGuard.lightStreak = 0;
+      let desired = null;
+      if (lum < 68) {
+        desired = 'dark';
+      } else if (lum > 118) {
+        desired = 'light';
+      }
+      if (desired && desired !== current) {
+        applyTheme(desired, true);
+        pushThemeToRoom(desired, lum);
+      } else if (desired) {
+        pushThemeToRoom(desired, lum);
       }
     }
-    document.documentElement.style.filter = lum < 45 ? 'brightness(0.90)' : (lum < 65 ? 'brightness(0.95)' : '');
+    document.documentElement.style.filter = lum < 45 ? 'brightness(0.90)' : (lum < 68 ? 'brightness(0.95)' : '');
   }
 
   function stopMicOnly() {
