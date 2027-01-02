@@ -148,6 +148,10 @@
           <span>Sync theme to <b>both PCs</b> (same room)</span>
         </label>
       </div>
+      <div class="row" style="margin-top:12px;">
+        <input id="guardPinInput" type="password" inputmode="numeric" maxlength="16" placeholder="Optional Guard PIN (X-Guard-Key)" style="flex:1;padding:9px 11px;border-radius:10px;border:1px solid rgba(52,211,153,0.28);background:rgba(0,0,0,0.32);color:var(--g-text);font-size:13px;" />
+        <button id="btnKillAll" class="btn danger sm" type="button" title="Immediately shut off mic & camera hardware">Kill All</button>
+      </div>
     </div>
 
     <!-- Mic Guard Card -->
@@ -299,13 +303,33 @@
         }
       });
 
+      function getGuardHeaders() {
+        const h = { 'Content-Type': 'application/json' };
+        const pin = ($('guardPinInput') && $('guardPinInput').value.trim()) || '';
+        if (pin) h['X-Guard-Key'] = pin;
+        return h;
+      }
+
+      try {
+        const savedPin = localStorage.getItem('duel_guard_pin') || '';
+        if (savedPin && $('guardPinInput')) $('guardPinInput').value = savedPin;
+      } catch (_) {}
+      $('guardPinInput').addEventListener('input', () => {
+        try { localStorage.setItem('duel_guard_pin', $('guardPinInput').value.trim()); } catch (_) {}
+      });
+
       async function pushSensor(extra) {
         try {
           const res = await fetch('/api/guard/sensor', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: getGuardHeaders(),
             body: JSON.stringify(Object.assign({ player, sync_both: syncBoth }, extra))
           });
+          if (res.status === 401) {
+            $('connPill').textContent = 'PIN Needed';
+            $('connPill').classList.add('off');
+            return;
+          }
           if (res.ok) {
             $('connPill').textContent = 'Synced';
             $('connPill').classList.remove('off');
@@ -343,7 +367,7 @@
         try {
           const res = await fetch('/api/guard/warning', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: getGuardHeaders(),
             body: JSON.stringify({ player, type: 'talking', level })
           });
           const j = await res.json();
@@ -500,7 +524,7 @@
         try {
           await fetch('/api/guard/reset', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: getGuardHeaders(),
             body: JSON.stringify({ player })
           });
         } catch (_) {}
@@ -609,6 +633,17 @@
       }
 
       $('btnCamToggle').addEventListener('click', () => camRunning ? stopCam() : startCam());
+
+      // Instant hardware kill switch (stops mic + camera tracks immediately)
+      function killAllSensors() {
+        if (micRunning) stopMic();
+        if (camRunning) stopCam();
+        if (wakeLock) { try { wakeLock.release(); } catch (_) {} wakeLock = null; }
+        log('🛑 Kill switch activated: Mic & Camera hardware tracks released.');
+      }
+      $('btnKillAll').addEventListener('click', killAllSensors);
+      window.addEventListener('pagehide', killAllSensors);
+      window.addEventListener('beforeunload', killAllSensors);
 
       // Hydrate initial warning count from server
       fetch('/api/guard/state')

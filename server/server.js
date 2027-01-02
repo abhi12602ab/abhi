@@ -385,11 +385,38 @@ function runPreFlightAudit() {
 // Connected SSE clients
 const sseClients = new Set();
 // In-memory Phone Companion Guard state (mic + ambient brightness sync)
+// PRIVACY: Only numeric telemetry (brightness 0-255, warning count, dark/light flag) is stored.
+// Zero audio or camera frames are ever sent to or stored on the server.
 const guardState = {
   sync_both: false,
   p1: { theme: null, brightness: null, mic_active: false, cam_active: false, talk_warnings: 0, last_warning_at: null, updated_at: null },
   p2: { theme: null, brightness: null, mic_active: false, cam_active: false, talk_warnings: 0, last_warning_at: null, updated_at: null }
 };
+const guardRateBuckets = new Map();
+function isGuardRateLimited(ip) {
+  const now = Date.now();
+  const windowMs = 60000;
+  const maxReqs = 90;
+  const entry = guardRateBuckets.get(ip) || { count: 0, start: now };
+  if (now - entry.start > windowMs) {
+    entry.count = 1;
+    entry.start = now;
+  } else {
+    entry.count++;
+  }
+  guardRateBuckets.set(ip, entry);
+  if (guardRateBuckets.size > 500) guardRateBuckets.clear();
+  return entry.count > maxReqs;
+}
+function verifyGuardKey(req) {
+  const requiredPin = (process.env.GUARD_PIN || '').trim();
+  if (!requiredPin) return true; // Optional: set GUARD_PIN env var on Render for strict lock
+  const provided = String(req.headers['x-guard-key'] || '').trim();
+  const a = Buffer.from(requiredPin);
+  const b = Buffer.from(provided);
+  if (a.length !== b.length) return false;
+  try { return crypto.timingSafeEqual(a, b); } catch (_) { return false; }
+}
 
 function broadcastSSE(type, data) {
   const payload = `event: ${type}\ndata: ${JSON.stringify(data)}\n\n`;
@@ -699,9 +726,13 @@ const MIME_TYPES = {
 const server = http.createServer((req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Guard-Key');
   res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+  res.setHeader('Permissions-Policy', 'microphone=(self), camera=(self), geolocation=(), payment=(), usb=()');
+  res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
 
   if (req.method === 'OPTIONS') {
     res.writeHead(200);
@@ -726,9 +757,32 @@ const server = http.createServer((req, res) => {
   }
 
   // === PHONE COMPANION GUARD (MIC NO-TALKING + CAMERA AUTO DARK/LIGHT SYNC) ===
+  if (pathname === '/guard.html') {
+    res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; media-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self';");
+  }
+
+  if (pathname.startsWith('/api/guard/')) {
+    const clientIp = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown').split(',')[0].trim();
+    if (isGuardRateLimited(clientIp)) {
+      res.writeHead(429, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Too many guard requests. Please slow down.' }));
+      return;
+    }
+    if (req.method === 'POST' && !verifyGuardKey(req)) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Invalid or missing Guard PIN (X-Guard-Key).' }));
+      return;
+    }
+  }
+
   if (pathname === '/api/guard/state' && req.method === 'GET') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ success: true, guard: guardState }));
+    res.end(JSON.stringify({
+      success: true,
+      pin_required: Boolean((process.env.GUARD_PIN || '').trim()),
+      zero_media_storage: true,
+      guard: guardState
+    }));
     return;
   }
 
