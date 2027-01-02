@@ -438,3 +438,94 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover { background: #34d399; }
     font-size: 0.74rem;
   }
 }
+
+/* =====================================================================
+   DARK MODE v3 — WIDGETS, EMOJIS, ICONS, RESULTS & PUNISHMENT WHEEL
+   ===================================================================== */
+html[data-theme="dark"] img[src$=".svg"],
+html[data-theme="dark"] .tile-icon,
+html[data-theme="dark"] .arena-icon,
+html[data-theme="dark"] .emoji-badge {
+  filter: brightness(1.08) drop-shadow(0 2px 8px rgba(52, 211, 153, 0.28));
+}
+
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .widget,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .result-card,
+html[data-theme="dark"] .player-card,
+html[data-theme="dark"] .lobby-card,
+html[data-theme="dark"] .comparison-card,
+html[data-theme="dark"] .punishment-card,
+html[data-theme="dark"] .modal-content {
+  background: rgba(13, 25, 20, 0.92) !important;
+  border-color: rgba(52, 211, 153, 0.24) !important;
+  color: #ecfdf5 !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Badges, pills & status chips */
+html[data-theme="dark"] .badge,
+html[data-theme="dark"] .pill,
+html[data-theme="dark"] .status-pill,
+html[data-theme="dark"] .chip {
+  background: rgba(16, 185, 129, 0.14) !important;
+  border-color: rgba(52, 211, 153, 0.34) !important;
+  color: #a7f3d0 !important;
+}
+
+/* Punishment Wheel — crisp emerald-gold rim & glowing center hub in Dark Mode */
+html[data-theme="dark"] canvas#wheelCanvas,
+html[data-theme="dark"] canvas#previewWheelCanvas,
+html[data-theme="dark"] .wheel-canvas,
+html[data-theme="dark"] .wheel-ring {
+  filter: brightness(0.95) contrast(1.06) drop-shadow(0 0 28px rgba(16, 185, 129, 0.32));
+  border-color: rgba(52, 211, 153, 0.55) !important;
+}
+html[data-theme="dark"] .wheel-container,
+html[data-theme="dark"] .wheel-wrapper,
+html[data-theme="dark"] .spinner-container {
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, rgba(7, 18, 14, 0.85) 70%) !important;
+  border-color: rgba(52, 211, 153, 0.28) !important;
+  box-shadow: 0 0 42px rgba(16, 185, 129, 0.18), inset 0 0 24px rgba(0, 0, 0, 0.5) !important;
+}
+html[data-theme="dark"] .wheel-pointer,
+html[data-theme="dark"] .pointer {
+  filter: drop-shadow(0 4px 10px rgba(244, 63, 94, 0.65));
+}
+html[data-theme="dark"] .wheel-center,
+html[data-theme="dark"] .wheel-hub {
+  background: linear-gradient(135deg, #064e3b, #022c22) !important;
+  color: #6ee7b7 !important;
+  border: 2px solid #34d399 !important;
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.45) !important;
+}
+
+/* Inputs, selects & tables in Dark Mode */
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background: rgba(8, 18, 14, 0.92) !important;
+  color: #ecfdf5 !important;
+  border-color: rgba(52, 211, 153, 0.28) !important;
+}
+html[data-theme="dark"] table,
+html[data-theme="dark"] th,
+html[data-theme="dark"] td {
+  border-color: rgba(52, 211, 153, 0.16) !important;
+  color: #e2f5ec !important;
+}
+html[data-theme="dark"] th {
+  background: rgba(16, 185, 129, 0.12) !important;
+  color: #6ee7b7 !important;
+}
+
+/* Mobile spacing for Guard pill so it never overlaps Theme button */
+@media (max-width: 600px) {
+  #duelGuardPillBtn {
+    right: 10px !important;
+    bottom: 12px !important;
+    font-size: 10px !important;
+    padding: 6px 9px !important;
+  }
+}
