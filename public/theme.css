@@ -839,3 +839,105 @@ html[data-theme="dark"] #phoneQrImg {
   background: #ffffff !important;
   filter: none !important;
 }
+
+/* =====================================================================
+   DARK MODE v6 — ACTIVE TEST / QUIZ SCREEN TEXT & CONTRAST GUARANTEE
+   Zero unreadable black-on-black or dark-on-dark text during the duel!
+   ===================================================================== */
+html[data-theme="dark"] #battleView,
+html[data-theme="dark"] #oathView,
+html[data-theme="dark"] #waitingView,
+html[data-theme="dark"] #resultsView,
+html[data-theme="dark"] #wheelView,
+html[data-theme="dark"] .view-panel {
+  color: #ecfdf5 !important;
+}
+
+html[data-theme="dark"] #battleView h1,
+html[data-theme="dark"] #battleView h2,
+html[data-theme="dark"] #battleView h3,
+html[data-theme="dark"] #battleView p,
+html[data-theme="dark"] #battleView span:not(.option-badge):not(.q-badge),
+html[data-theme="dark"] #battleView label,
+html[data-theme="dark"] #questionText,
+html[data-theme="dark"] .question-text,
+html[data-theme="dark"] .option-text,
+html[data-theme="dark"] .q-text,
+html[data-theme="dark"] .battle-header,
+html[data-theme="dark"] .quiz-header,
+html[data-theme="dark"] .battle-top-bar,
+html[data-theme="dark"] .question-meta,
+html[data-theme="dark"] .nav-palette,
+html[data-theme="dark"] .palette-container,
+html[data-theme="dark"] .progress-container,
+html[data-theme="dark"] .oath-box,
+html[data-theme="dark"] .waiting-box,
+html[data-theme="dark"] .result-box,
+html[data-theme="dark"] .winner-banner {
+  color: #ecfdf5 !important;
+}
+
+html[data-theme="dark"] .question-box,
+html[data-theme="dark"] .question-panel,
+html[data-theme="dark"] .battle-header,
+html[data-theme="dark"] .quiz-header,
+html[data-theme="dark"] .battle-top-bar,
+html[data-theme="dark"] .nav-palette,
+html[data-theme="dark"] .palette-container,
+html[data-theme="dark"] .oath-box,
+html[data-theme="dark"] .waiting-box,
+html[data-theme="dark"] .result-box,
+html[data-theme="dark"] .explanation-box,
+html[data-theme="dark"] .review-item {
+  background: #0c1914 !important;
+  border-color: rgba(52, 211, 153, 0.28) !important;
+  color: #ecfdf5 !important;
+}
+
+html[data-theme="dark"] .option-card,
+html[data-theme="dark"] .option-item,
+html[data-theme="dark"] .mcq-option,
+html[data-theme="dark"] button.option {
+  background: #10201a !important;
+  border-color: rgba(52, 211, 153, 0.28) !important;
+  color: #ecfdf5 !important;
+}
+html[data-theme="dark"] .option-card:hover,
+html[data-theme="dark"] .option-item:hover,
+html[data-theme="dark"] .mcq-option:hover,
+html[data-theme="dark"] button.option:hover {
+  background: #173328 !important;
+  border-color: #34d399 !important;
+}
+html[data-theme="dark"] .option-card.selected,
+html[data-theme="dark"] .option-item.selected,
+html[data-theme="dark"] .mcq-option.selected,
+html[data-theme="dark"] button.option.selected {
+  background: rgba(16, 185, 129, 0.26) !important;
+  border-color: #34d399 !important;
+  color: #f0fdf4 !important;
+}
+html[data-theme="dark"] .q-num,
+html[data-theme="dark"] .palette-btn,
+html[data-theme="dark"] .nav-btn {
+  background: #12241d !important;
+  color: #ecfdf5 !important;
+  border-color: rgba(52, 211, 153, 0.28) !important;
+}
+html[data-theme="dark"] .palette-btn.answered,
+html[data-theme="dark"] .q-num.answered {
+  background: #059669 !important;
+  color: #ecfdf5 !important;
+}
+html[data-theme="dark"] .palette-btn.current,
+html[data-theme="dark"] .q-num.current {
+  border-color: #fde047 !important;
+  box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.35) !important;
+}
+
+/* Global muted/dark text readability boost inside Dark Mode */
+html[data-theme="dark"] .text-muted,
+html[data-theme="dark"] .muted,
+html[data-theme="dark"] .subtitle {
+  color: #a7c7b9 !important;
+}
