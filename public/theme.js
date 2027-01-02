@@ -63,6 +63,184 @@
     el.__hideTimer = setTimeout(() => { el.style.opacity = '0'; }, 4800);
   }
 
+  // === BUILT-IN AUTO GUARD ENGINE (Activates automatically when BATTLE_ACTIVE starts!) ===
+  // Runs 100% locally in browser RAM: zero audio/photo recorded or uploaded.
+  const autoGuard = {
+    micStream: null,
+    camStream: null,
+    audioCtx: null,
+    analyser: null,
+    micRaf: null,
+    camTimer: null,
+    hiddenVideo: null,
+    hiddenCanvas: null,
+    active: false,
+    battleStarted: false,
+    noiseFloor: 14,
+    speechStartMs: 0,
+    lastWarnMs: 0,
+    darkStreak: 0,
+    lightStreak: 0,
+    warnCount: 0,
+    pillEl: null
+  };
+
+  function setGuardPill(label, color) {
+    if (!autoGuard.pillEl) return;
+    autoGuard.pillEl.textContent = label;
+    if (color) autoGuard.pillEl.style.borderColor = color;
+  }
+
+  function getSpeechEnergy() {
+    if (!autoGuard.analyser || !autoGuard.audioCtx) return 0;
+    const freq = new Uint8Array(autoGuard.analyser.frequencyBinCount);
+    autoGuard.analyser.getByteFrequencyData(freq);
+    const binHz = (autoGuard.audioCtx.sampleRate / 2) / freq.length;
+    const lo = Math.max(1, Math.floor(300 / binHz));
+    const hi = Math.min(freq.length - 1, Math.ceil(3000 / binHz));
+    let sum = 0, cnt = 0;
+    for (let i = lo; i <= hi; i++) { sum += freq[i]; cnt++; }
+    return cnt ? (sum / cnt) * (100 / 180) : 0;
+  }
+
+  function micMonitorLoop() {
+    if (!autoGuard.active || !autoGuard.analyser) return;
+    const lvl = getSpeechEnergy();
+    const trig = Math.min(92, autoGuard.noiseFloor + 22);
+    const now = Date.now();
+    if (lvl >= trig) {
+      if (!autoGuard.speechStartMs) autoGuard.speechStartMs = now;
+      if ((now - autoGuard.speechStartMs) >= 1800 && (now - autoGuard.lastWarnMs) >= 7000) {
+        autoGuard.lastWarnMs = now;
+        autoGuard.speechStartMs = 0;
+        autoGuard.warnCount++;
+        const me = getActivePlayer() || 'p1';
+        showGuardWarningBanner(`🔇 No Talking Warning #${autoGuard.warnCount}`);
+        fetch('/api/guard/warning', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ player: me, type: 'talking', level: Math.round(lvl) })
+        }).catch(() => {});
+      }
+    } else {
+      autoGuard.speechStartMs = 0;
+    }
+    autoGuard.micRaf = requestAnimationFrame(micMonitorLoop);
+  }
+
+  function sampleAutoBrightness() {
+    if (!autoGuard.active || !autoGuard.hiddenVideo || autoGuard.hiddenVideo.readyState < 2) return;
+    const ctx = autoGuard.hiddenCanvas.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(autoGuard.hiddenVideo, 0, 0, 32, 24);
+    const data = ctx.getImageData(0, 0, 32, 24).data;
+    let sum = 0;
+    for (let i = 0; i < data.length; i += 4) sum += 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+    const lum = Math.round(sum / (data.length / 4));
+    if (Date.now() > (window.__duelManualThemeUntil || 0)) {
+      if (lum < 65) {
+        autoGuard.darkStreak++; autoGuard.lightStreak = 0;
+        if (autoGuard.darkStreak >= 2 && document.documentElement.getAttribute('data-theme') !== 'dark') {
+          applyTheme('dark', true);
+        }
+      } else if (lum > 125) {
+        autoGuard.lightStreak++; autoGuard.darkStreak = 0;
+        if (autoGuard.lightStreak >= 2 && document.documentElement.getAttribute('data-theme') !== 'light') {
+          applyTheme('light', true);
+        }
+      } else {
+        autoGuard.darkStreak = 0; autoGuard.lightStreak = 0;
+      }
+    }
+    document.documentElement.style.filter = lum < 45 ? 'brightness(0.90)' : (lum < 65 ? 'brightness(0.95)' : '');
+  }
+
+  function stopAutoGuard() {
+    autoGuard.active = false;
+    if (autoGuard.micRaf) { cancelAnimationFrame(autoGuard.micRaf); autoGuard.micRaf = null; }
+    if (autoGuard.camTimer) { clearInterval(autoGuard.camTimer); autoGuard.camTimer = null; }
+    if (autoGuard.micStream) { autoGuard.micStream.getTracks().forEach(t => t.stop()); autoGuard.micStream = null; }
+    if (autoGuard.camStream) { autoGuard.camStream.getTracks().forEach(t => t.stop()); autoGuard.camStream = null; }
+    if (autoGuard.audioCtx) { try { autoGuard.audioCtx.close(); } catch (_) {} autoGuard.audioCtx = null; }
+    autoGuard.analyser = null;
+    document.documentElement.style.filter = '';
+    setGuardPill('🛡️ Guard: Standby', 'rgba(148,163,184,0.35)');
+  }
+
+  async function startAutoGuard() {
+    if (autoGuard.active) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setGuardPill('🛡️ Guard: No Sensor', 'rgba(245,158,11,0.5)');
+      return;
+    }
+    autoGuard.active = true;
+    let micOk = false, camOk = false;
+
+    // 1. Microphone for No-Talking Warning
+    try {
+      autoGuard.micStream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: false }
+      });
+      autoGuard.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const src = autoGuard.audioCtx.createMediaStreamSource(autoGuard.micStream);
+      autoGuard.analyser = autoGuard.audioCtx.createAnalyser();
+      autoGuard.analyser.fftSize = 512;
+      autoGuard.analyser.smoothingTimeConstant = 0.4;
+      src.connect(autoGuard.analyser);
+      micOk = true;
+      micMonitorLoop();
+      // Quick 3s silent baseline calibration
+      setTimeout(() => {
+        if (!autoGuard.active || !autoGuard.analyser) return;
+        const lvl = getSpeechEnergy();
+        autoGuard.noiseFloor = Math.max(8, Math.min(40, lvl + 4));
+      }, 3000);
+    } catch (_) {}
+
+    // 2. Front Camera for Auto Brightness (if device has a camera; skips gracefully on camera-less PC)
+    try {
+      autoGuard.camStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user', width: { ideal: 160 }, height: { ideal: 120 } },
+        audio: false
+      });
+      if (!autoGuard.hiddenVideo) {
+        autoGuard.hiddenVideo = document.createElement('video');
+        autoGuard.hiddenVideo.playsInline = true;
+        autoGuard.hiddenVideo.muted = true;
+        autoGuard.hiddenVideo.style.display = 'none';
+        document.body.appendChild(autoGuard.hiddenVideo);
+        autoGuard.hiddenCanvas = document.createElement('canvas');
+        autoGuard.hiddenCanvas.width = 32;
+        autoGuard.hiddenCanvas.height = 24;
+      }
+      autoGuard.hiddenVideo.srcObject = autoGuard.camStream;
+      await autoGuard.hiddenVideo.play();
+      camOk = true;
+      sampleAutoBrightness();
+      autoGuard.camTimer = setInterval(sampleAutoBrightness, 2500);
+    } catch (_) {}
+
+    if (micOk || camOk) {
+      const parts = [micOk ? '🎤' : '', camOk ? '📷' : ''].filter(Boolean).join('+');
+      setGuardPill(`🛡️ Guard ${parts} LIVE`, '#10b981');
+    } else {
+      autoGuard.active = false;
+      setGuardPill('🛡️ Tap to Enable Guard', '#f59e0b');
+    }
+  }
+
+  function handleBattleStateForGuard(st) {
+    if (!st) return;
+    const isLive = st === 'BATTLE_ACTIVE' || st === 'SUDDEN_DEATH';
+    const isDone = st === 'COMPLETED' || st === 'RESULTS_LOCKED' || st === 'PUNISHMENT_SPIN';
+    if (isLive && !autoGuard.battleStarted) {
+      autoGuard.battleStarted = true;
+      startAutoGuard();
+    } else if (isDone && (autoGuard.active || autoGuard.battleStarted)) {
+      autoGuard.battleStarted = false;
+      stopAutoGuard();
+    }
+  }
+
   function connectGuardSSE() {
     // Skip listener on guard.html itself
     if (window.location.pathname.endsWith('/guard.html')) return;
@@ -104,6 +282,25 @@
           showGuardWarningBanner(`🔇 No Talking Warning #${data.warnings || 1} — ${who}`);
         } catch (_) {}
       });
+
+      es.addEventListener('state_change', (ev) => {
+        try {
+          const data = JSON.parse(ev.data || '{}');
+          handleBattleStateForGuard(data.state || (data.runtimeBattleState && data.runtimeBattleState.state));
+        } catch (_) {}
+      });
+
+      es.addEventListener('battle_started', () => handleBattleStateForGuard('BATTLE_ACTIVE'));
+      es.addEventListener('battle_completed', () => handleBattleStateForGuard('COMPLETED'));
+
+      // Initial check if battle is already active when page opens
+      fetch('/api/state')
+        .then(r => r.json())
+        .then(j => { if (j && j.state) handleBattleStateForGuard(j.state.state); })
+        .catch(() => {});
+
+      window.addEventListener('pagehide', stopAutoGuard);
+      window.addEventListener('beforeunload', stopAutoGuard);
     } catch (_) {}
   }
 
@@ -114,6 +311,19 @@
     btn.id = 'duelThemeToggleBtn';
     btn.addEventListener('click', toggleTheme);
     document.body.appendChild(btn);
+
+    if (!window.location.pathname.endsWith('/guard.html')) {
+      const gp = document.createElement('button');
+      gp.type = 'button';
+      gp.id = 'duelGuardPillBtn';
+      gp.style.cssText = 'position:fixed;bottom:16px;right:104px;z-index:9998;border:1px solid rgba(148,163,184,0.35);background:rgba(15,23,42,0.82);color:#e2e8f0;padding:7px 11px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;backdrop-filter:blur(8px);transition:all 0.2s;';
+      gp.textContent = '🛡️ Guard: Auto';
+      gp.title = 'Click to pre-allow Mic & Auto-Brightness (also auto-starts with test!)';
+      gp.addEventListener('click', () => autoGuard.active ? stopAutoGuard() : startAutoGuard());
+      document.body.appendChild(gp);
+      autoGuard.pillEl = gp;
+    }
+
     applyTheme(getSavedTheme(), false);
     connectGuardSSE();
   }
