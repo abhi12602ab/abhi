@@ -408,15 +408,29 @@ function pruneGuardNonces(now) {
 }
 
 function isSameOriginGuardRequest(req) {
-  const origin = req.headers.origin;
-  if (!origin) return true; // Non-browser / same-origin clients without Origin header
-  try {
-    const originHost = new URL(origin).host.toLowerCase();
-    const serverHost = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().toLowerCase();
-    return originHost === serverHost;
-  } catch (_) {
+  const serverHost = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().toLowerCase();
+  // Block cross-site browser requests even when Origin header is omitted
+  const sfs = String(req.headers['sec-fetch-site'] || '').trim().toLowerCase();
+  if (sfs && sfs !== 'same-origin' && sfs !== 'none') {
     return false;
   }
+  const origin = req.headers.origin;
+  if (origin) {
+    try {
+      if (new URL(origin).host.toLowerCase() !== serverHost) return false;
+    } catch (_) {
+      return false;
+    }
+  }
+  const referer = req.headers.referer;
+  if (referer) {
+    try {
+      if (new URL(referer).host.toLowerCase() !== serverHost) return false;
+    } catch (_) {
+      return false;
+    }
+  }
+  return true;
 }
 
 function verifyGuardAuth(req, rawBody) {
@@ -516,6 +530,7 @@ function isGuardRateLimited(ip) {
   if (guardRateBuckets.size > 500) guardRateBuckets.clear();
   return entry.count > maxReqs;
 }
+
 
 function broadcastSSE(type, data) {
   const payload = `event: ${type}\ndata: ${JSON.stringify(data)}\n\n`;
@@ -823,7 +838,6 @@ const MIME_TYPES = {
 };
 
 const server = http.createServer((req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Guard-Key, X-Guard-Timestamp, X-Guard-Nonce, X-Guard-Signature');
   res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -833,20 +847,37 @@ const server = http.createServer((req, res) => {
   res.setHeader('Permissions-Policy', 'microphone=(self), camera=(self), geolocation=(), payment=(), usb=()');
   res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
 
+  if (!isSameOriginGuardRequest(req) && String(req.url || '').startsWith('/api/')) {
+    res.writeHead(403, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ error: 'Cross-origin request blocked by security policy.' }));
+    return;
+  }
+
   if (req.method === 'OPTIONS') {
-    res.writeHead(200);
+    res.writeHead(isSameOriginGuardRequest(req) ? 204 : 403);
     res.end();
     return;
   }
 
-  const url = new URL(req.url, `http://${req.headers.host}`);
-  const pathname = url.pathname;
+  let rawUrl = String(req.url || '/');
+  if (rawUrl.includes('\0') || rawUrl.includes('%00')) {
+    res.writeHead(400, { 'Content-Type': 'text/plain' });
+    res.end('400 Bad Request');
+    return;
+  }
+  const url = new URL(rawUrl, `http://${req.headers.host || 'localhost'}`);
+  let pathname = url.pathname;
+  try { pathname = decodeURIComponent(pathname); } catch (_) {
+    res.writeHead(400, { 'Content-Type': 'text/plain' });
+    res.end('400 Bad Request');
+    return;
+  }
 
-  // SSE Stream
+  // SSE Stream (same-origin protected above)
   if (pathname === '/api/events') {
     res.writeHead(200, {
       'Content-Type': 'text/event-stream',
-      'Cache-Control': 'no-cache',
+      'Cache-Control': 'no-cache, no-store',
       'Connection': 'keep-alive'
     });
     res.write('\n');
@@ -861,13 +892,6 @@ const server = http.createServer((req, res) => {
   }
 
   if (pathname.startsWith('/api/guard/')) {
-    // Strict Same-Origin lock: block cross-site requests from external origins
-    if (!isSameOriginGuardRequest(req)) {
-      res.writeHead(403, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ error: 'Cross-origin guard request blocked.' }));
-      return;
-    }
-    res.removeHeader('Access-Control-Allow-Origin');
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
     const clientIp = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown').split(',')[0].trim();
     if (isGuardRateLimited(clientIp)) {
@@ -887,6 +911,8 @@ const server = http.createServer((req, res) => {
         hmac_sha256: true,
         anti_replay_nonce: true,
         same_origin_lock: true,
+        sec_fetch_site_block: true,
+        referer_check: true,
         csp_strict: true,
         permissions_policy: true,
         max_body_bytes: GUARD_MAX_BODY_BYTES
@@ -2945,7 +2971,9 @@ const server = http.createServer((req, res) => {
   const filePath = path.join(PUBLIC_DIR, sanitizedPath);
 
   // Security: Block traversal & block access to private/, server/, data/
-  if (!filePath.startsWith(PUBLIC_DIR)) {
+  const resolvedPublic = path.resolve(PUBLIC_DIR);
+  const resolvedFile = path.resolve(filePath);
+  if (resolvedFile !== resolvedPublic && !resolvedFile.startsWith(resolvedPublic + path.sep)) {
     res.writeHead(403, { 'Content-Type': 'text/plain' });
     res.end("403 Forbidden: Access denied.");
     return;
