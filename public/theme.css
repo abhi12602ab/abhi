@@ -529,3 +529,171 @@ html[data-theme="dark"] th {
     padding: 6px 9px !important;
   }
 }
+
+/* =====================================================================
+   DARK MODE v4 — TRUE SMART BLACK EVERYWHERE (ZERO WHITE BOXES!)
+   Covers: Lobby, Vault, Pre-Flight, Player Cards, QR, Quiz Arena, Results, Wheel
+   ===================================================================== */
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background: radial-gradient(circle at top center, #0e1e17 0%, #050a08 65%) !important;
+  color: #ecfdf5 !important;
+}
+
+/* Hero Lobby / Vault Box */
+html[data-theme="dark"] .vault-box,
+html[data-theme="dark"] .lobby-hero,
+html[data-theme="dark"] .hero-card {
+  background: linear-gradient(160deg, #0d1c16 0%, #07100c 100%) !important;
+  border: 1px solid rgba(52, 211, 153, 0.28) !important;
+  color: #ecfdf5 !important;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55) !important;
+}
+html[data-theme="dark"] .vault-header-tag {
+  background: rgba(16, 185, 129, 0.16) !important;
+  color: #6ee7b7 !important;
+  border: 1px solid rgba(52, 211, 153, 0.32) !important;
+}
+html[data-theme="dark"] .vault-title,
+html[data-theme="dark"] .vault-subtext {
+  color: #a7c7b9 !important;
+}
+html[data-theme="dark"] .vault-timer {
+  color: #f0fdf4 !important;
+  text-shadow: 0 0 28px rgba(52, 211, 153, 0.22);
+}
+html[data-theme="dark"] .btn-flex {
+  background: #12241d !important;
+  color: #ecfdf5 !important;
+  border: 1px solid rgba(52, 211, 153, 0.28) !important;
+}
+html[data-theme="dark"] .btn-flex:hover {
+  background: #19362b !important;
+  border-color: #34d399 !important;
+}
+
+/* Pre-Flight Audit & Hash Row */
+html[data-theme="dark"] .audit-card,
+html[data-theme="dark"] .audit-grid .audit-item,
+html[data-theme="dark"] .audit-check-item {
+  background: #0c1914 !important;
+  border: 1px solid rgba(52, 211, 153, 0.24) !important;
+  color: #e2f5ec !important;
+}
+html[data-theme="dark"] .audit-badge {
+  background: rgba(16, 185, 129, 0.18) !important;
+  color: #6ee7b7 !important;
+  border: 1px solid rgba(52, 211, 153, 0.38) !important;
+}
+html[data-theme="dark"] .audit-hash-row {
+  background: #060d0a !important;
+  border: 1px solid rgba(52, 211, 153, 0.2) !important;
+}
+html[data-theme="dark"] .hash-label {
+  color: #6ee7b7 !important;
+}
+html[data-theme="dark"] .hash-val {
+  color: #cbd5e1 !important;
+}
+
+/* Player Cards, Pills & Badges */
+html[data-theme="dark"] .player-card {
+  background: linear-gradient(165deg, #0d1d17 0%, #08120e 100%) !important;
+  border: 1px solid rgba(52, 211, 153, 0.25) !important;
+}
+html[data-theme="dark"] .player-card-badge {
+  background: rgba(16, 185, 129, 0.18) !important;
+  color: #6ee7b7 !important;
+  border: 1px solid rgba(52, 211, 153, 0.32) !important;
+}
+html[data-theme="dark"] .player-card-meta,
+html[data-theme="dark"] .player-card-subject em {
+  color: #9ec0b2 !important;
+}
+html[data-theme="dark"] .online-pill {
+  background: rgba(16, 185, 129, 0.2) !important;
+  color: #6ee7b7 !important;
+  border: 1px solid rgba(52, 211, 153, 0.35) !important;
+}
+html[data-theme="dark"] .ready-badge {
+  background: rgba(245, 158, 11, 0.16) !important;
+  color: #fcd34d !important;
+  border: 1px solid rgba(245, 158, 11, 0.38) !important;
+}
+html[data-theme="dark"] .ready-badge.signed,
+html[data-theme="dark"] .ready-badge.ready {
+  background: rgba(16, 185, 129, 0.2) !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(52, 211, 153, 0.45) !important;
+}
+
+/* Top Nav Active Punishment Tab */
+html[data-theme="dark"] #smartPunishmentTab {
+  background: rgba(244, 63, 94, 0.22) !important;
+  color: #fda4af !important;
+  border: 1px solid rgba(244, 63, 94, 0.45) !important;
+}
+
+/* Phone Connection QR Card (Keep QR image itself white for scanning!) */
+html[data-theme="dark"] .phone-link-card {
+  background: #0c1914 !important;
+  border: 1px solid rgba(52, 211, 153, 0.25) !important;
+  color: #ecfdf5 !important;
+}
+html[data-theme="dark"] #phoneLinkUrl {
+  background: #060d0a !important;
+  color: #6ee7b7 !important;
+  border: 1px solid rgba(52, 211, 153, 0.25) !important;
+}
+html[data-theme="dark"] .qr-image {
+  background: #ffffff !important;
+  border-color: #34d399 !important;
+}
+
+/* Embedded Hub & Punishment Sub-switch */
+html[data-theme="dark"] #embeddedHubPanel,
+html[data-theme="dark"] #punishmentSubSwitch,
+html[data-theme="dark"] #embeddedHubFrame {
+  background: #07100c !important;
+  border-color: rgba(52, 211, 153, 0.22) !important;
+}
+
+/* Test / Quiz Arena, Options, Question Card, Oath & Result Panels */
+html[data-theme="dark"] .quiz-card,
+html[data-theme="dark"] .question-card,
+html[data-theme="dark"] .battle-card,
+html[data-theme="dark"] .oath-card,
+html[data-theme="dark"] .arena-card,
+html[data-theme="dark"] .results-card,
+html[data-theme="dark"] .winner-card,
+html[data-theme="dark"] .compare-card,
+html[data-theme="dark"] .summary-card,
+html[data-theme="dark"] .review-card,
+html[data-theme="dark"] .option-btn,
+html[data-theme="dark"] .opt-btn,
+html[data-theme="dark"] .q-nav-btn,
+html[data-theme="dark"] .timer-box,
+html[data-theme="dark"] .score-box,
+html[data-theme="dark"] .view-panel > div[style*="background:#fff"],
+html[data-theme="dark"] .view-panel > div[style*="background: #fff"],
+html[data-theme="dark"] div[style*="background:#ffffff"],
+html[data-theme="dark"] div[style*="background: #ffffff"],
+html[data-theme="dark"] div[style*="background:#f5f5f7"],
+html[data-theme="dark"] div[style*="background: #f5f5f7"],
+html[data-theme="dark"] div[style*="background:#f8fafc"],
+html[data-theme="dark"] div[style*="background: #f8fafc"] {
+  background: #0c1914 !important;
+  color: #ecfdf5 !important;
+  border-color: rgba(52, 211, 153, 0.22) !important;
+}
+html[data-theme="dark"] .option-btn:hover,
+html[data-theme="dark"] .opt-btn:hover {
+  background: #143025 !important;
+  border-color: #34d399 !important;
+}
+html[data-theme="dark"] .option-btn.selected,
+html[data-theme="dark"] .opt-btn.selected {
+  background: rgba(16, 185, 129, 0.24) !important;
+  border-color: #34d399 !important;
+  color: #f0fdf4 !important;
+}
