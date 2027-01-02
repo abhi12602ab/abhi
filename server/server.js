@@ -294,7 +294,7 @@ function runPreFlightAudit() {
     { label: "Duplicate Checks & ID Uniqueness", pass: auditResult.valid },
     { label: "Source Provenance & Origin", pass: auditResult.valid },
     { label: "Olympiad Benchmark (NSEJS/NSEB)", pass: auditResult.valid },
-    { label: "CBSE PYQ Hard Year-Tags (100% Covered)", pass: rawBattleData.questions_per_player === 60 ? true : (rawBattleData.players.p1.backup_questions.length >= 10 && rawBattleData.players.p2.backup_questions.length >= 10) }
+    { label: "CBSE PYQ Hard Year-Tags (100% Covered)", pass: (rawBattleData.questions_per_player === 60 || rawBattleData.asymmetric_duel === true) ? true : (rawBattleData.players.p1.backup_questions.length >= 10 && rawBattleData.players.p2.backup_questions.length >= 10) }
   ];
 
   runtimeBattleState.audit_checklist = checklist;
@@ -596,13 +596,17 @@ function finalizeBattle(outcomeType, extraDetails = {}) {
     runtimeBattleState[surrenderingPlayer].status = 'surrendered';
     runtimeBattleState.punishment_halved = true;
   } else {
-    // Normal score comparison
+    // Normal score comparison (percentage-normalized when question counts differ, e.g. 30Q vs 60Q)
     const p1Score = runtimeBattleState.p1.score;
     const p2Score = runtimeBattleState.p2.score;
-    if (p1Score > p2Score) {
+    const p1Total = Number(runtimeBattleState.p1.total_questions || 60);
+    const p2Total = Number(runtimeBattleState.p2.total_questions || 60);
+    const p1Metric = p1Total !== p2Total ? (p1Score / Math.max(1, p1Total)) : p1Score;
+    const p2Metric = p1Total !== p2Total ? (p2Score / Math.max(1, p2Total)) : p2Score;
+    if (p1Metric > p2Metric) {
       runtimeBattleState.winner = 'p1';
       runtimeBattleState.loser = 'p2';
-    } else if (p2Score > p1Score) {
+    } else if (p2Metric > p1Metric) {
       runtimeBattleState.winner = 'p2';
       runtimeBattleState.loser = 'p1';
     } else {
@@ -2153,10 +2157,14 @@ const server = http.createServer((req, res) => {
         }
 
         if (runtimeBattleState.state === 'COMPLETED' || runtimeBattleState.state === 'RESULTS_LOCKED' || runtimeBattleState.state === 'PUNISHMENT_SPIN') {
-          if (runtimeBattleState.p1.score > runtimeBattleState.p2.score) {
+          const p1Total = Number(runtimeBattleState.p1.total_questions || 60);
+          const p2Total = Number(runtimeBattleState.p2.total_questions || 60);
+          const p1Metric = p1Total !== p2Total ? (runtimeBattleState.p1.score / Math.max(1, p1Total)) : runtimeBattleState.p1.score;
+          const p2Metric = p1Total !== p2Total ? (runtimeBattleState.p2.score / Math.max(1, p2Total)) : runtimeBattleState.p2.score;
+          if (p1Metric > p2Metric) {
             runtimeBattleState.winner = 'p1';
             runtimeBattleState.loser = 'p2';
-          } else if (runtimeBattleState.p2.score > runtimeBattleState.p1.score) {
+          } else if (p2Metric > p1Metric) {
             runtimeBattleState.winner = 'p2';
             runtimeBattleState.loser = 'p1';
           } else {

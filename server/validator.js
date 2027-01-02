@@ -109,14 +109,22 @@ function calculateQuestionHash(q) {
  * Comprehensive Validation Function
  */
 function validateQuestionBank(data) {
-  // === FLEXIBLE DYNAMIC 60-Q DUAL-CHAPTER CBSE PYQ VALIDATOR ===
-  if (data && data.questions_per_player === 60 && data.players && data.players.p1 && data.players.p2) {
+  // === FLEXIBLE DYNAMIC DUAL-CHAPTER / ASYMMETRIC CBSE PYQ VALIDATOR ===
+  if (
+    data &&
+    data.players &&
+    data.players.p1 &&
+    data.players.p2 &&
+    (data.questions_per_player === 60 || data.asymmetric_duel === true)
+  ) {
     const errors = [];
     const questionHashes = { p1: [], p2: [] };
     ['p1', 'p2'].forEach(pid => {
-      const qs = data.players[pid].active_questions || [];
-      if (qs.length !== 60) {
-        errors.push(`${pid.toUpperCase()}: Expected 60 active questions, found ${qs.length}`);
+      const pObj = data.players[pid];
+      const expectedCount = Number(pObj.total_questions || data.questions_per_player || 60);
+      const qs = pObj.active_questions || [];
+      if (qs.length !== expectedCount) {
+        errors.push(`${pid.toUpperCase()}: Expected ${expectedCount} active questions, found ${qs.length}`);
       }
       const seen = new Set();
       const ansDist = { 0: 0, 1: 0, 2: 0, 3: 0 };
@@ -136,20 +144,42 @@ function validateQuestionBank(data) {
         } else {
           ansDist[ans]++;
         }
+        if (typeof q.answer === 'number' && typeof q.correct === 'number' && q.answer !== q.correct) {
+          errors.push(`[${pid}:Q${i+1}] answer (${q.answer}) !== correct (${q.correct})`);
+        }
         if (!q.cbse_year && !q.source_reference && !q.source_year) missingYear++;
+        if (pid === 'p2' || pObj.class === 12) {
+          const textToCheck = `${q.question} ${(q.options || []).join(' ')}`.toLowerCase();
+          const numericalPatterns = [
+            /\bcalculate\b/i,
+            /\bcompute\b/i,
+            /\bnumerical value\b/i,
+            /\bhow many joules\b/i,
+            /\bsolve for\b/i,
+            /\bfind the value\b/i,
+            /\b\d+\s*[\+\-\*\/]\s*\d+\s*=/
+          ];
+          for (const pat of numericalPatterns) {
+            if (pat.test(textToCheck)) {
+              errors.push(`[${pid}:Q${i+1}] STRICT POLICY VIOLATION: Numerical question forbidden in Class 12 (${pat})`);
+            }
+          }
+        }
         questionHashes[pid].push({ id: q.id, hash: calculateQuestionHash(q) });
       });
       if (missingYear > 0) errors.push(`${pid.toUpperCase()}: ${missingYear} questions missing CBSE year/source tag`);
+      const minOpt = Math.max(2, Math.floor(expectedCount * 0.13));
+      const maxOpt = Math.ceil(expectedCount * 0.40);
       [0, 1, 2, 3].forEach(k => {
-        if (ansDist[k] < 8 || ansDist[k] > 24) {
-          errors.push(`${pid.toUpperCase()}: Answer key bias on option ${k}: ${ansDist[k]}/60`);
+        if (ansDist[k] < minOpt || ansDist[k] > maxOpt) {
+          errors.push(`${pid.toUpperCase()}: Answer key bias on option ${k}: ${ansDist[k]}/${expectedCount} (expected ${minOpt}-${maxOpt})`);
         }
       });
     });
     return {
       valid: errors.length === 0,
       errors,
-      mode: 'DYNAMIC_60Q_CBSE_PYQ',
+      mode: data.asymmetric_duel ? 'ASYMMETRIC_CBSE_PYQ' : 'DYNAMIC_60Q_CBSE_PYQ',
       questionHashes
     };
   }
