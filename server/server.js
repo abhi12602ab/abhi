@@ -393,6 +393,49 @@ const guardState = {
   p2: { theme: null, brightness: null, mic_active: false, cam_active: false, talk_warnings: 0, last_warning_at: null, updated_at: null }
 };
 const guardRateBuckets = new Map();
+const globalApiRateBuckets = new Map();
+const guardAuthFailures = new Map();
+const GUARD_MAX_FAILS = 5;
+const GUARD_BAN_MS = 15 * 60 * 1000;
+
+function getClientIp(req) {
+  return String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown').split(',')[0].trim();
+}
+function isGuardIpBanned(ip) {
+  const rec = guardAuthFailures.get(ip);
+  if (!rec || !rec.bannedUntil) return false;
+  if (Date.now() > rec.bannedUntil) {
+    guardAuthFailures.delete(ip);
+    return false;
+  }
+  return true;
+}
+function recordGuardAuthFailure(ip) {
+  const now = Date.now();
+  const rec = guardAuthFailures.get(ip) || { count: 0, bannedUntil: 0, lastAt: now };
+  if (now - rec.lastAt > GUARD_BAN_MS) rec.count = 0;
+  rec.count++;
+  rec.lastAt = now;
+  if (rec.count >= GUARD_MAX_FAILS) {
+    rec.bannedUntil = now + GUARD_BAN_MS;
+  }
+  guardAuthFailures.set(ip, rec);
+  if (guardAuthFailures.size > 1000) guardAuthFailures.clear();
+}
+function clearGuardAuthFailures(ip) {
+  guardAuthFailures.delete(ip);
+}
+function isGlobalApiRateLimited(ip) {
+  const now = Date.now();
+  const windowMs = 60000;
+  const maxReqs = 300;
+  const entry = globalApiRateBuckets.get(ip) || { count: 0, start: now };
+  if (now - entry.start > windowMs) { entry.count = 1; entry.start = now; }
+  else entry.count++;
+  globalApiRateBuckets.set(ip, entry);
+  if (globalApiRateBuckets.size > 1000) globalApiRateBuckets.clear();
+  return entry.count > maxReqs;
+}
 const guardUsedNonces = new Map();
 const GUARD_NONCE_TTL_MS = 60000;
 const GUARD_MAX_SKEW_MS = 30000;
@@ -494,12 +537,20 @@ function readGuardBody(req, res, onValid) {
   });
   req.on('end', () => {
     if (aborted) return;
+    const clientIp = getClientIp(req);
+    if (isGuardIpBanned(clientIp)) {
+      res.writeHead(429, { 'Content-Type': 'application/json', 'Retry-After': '900' });
+      res.end(JSON.stringify({ error: 'IP temporarily locked for 15 min due to repeated auth failures.' }));
+      return;
+    }
     const auth = verifyGuardAuth(req, body);
     if (!auth.ok) {
+      recordGuardAuthFailure(clientIp);
       res.writeHead(401, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ error: auth.reason }));
       return;
     }
+    clearGuardAuthFailures(clientIp);
     try {
       const data = JSON.parse(body || '{}');
       if (!data || typeof data !== 'object' || Array.isArray(data)) {
@@ -844,13 +895,22 @@ const server = http.createServer((req, res) => {
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Referrer-Policy', 'no-referrer');
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+  res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+  res.setHeader('X-Permitted-Cross-Domain-Policies', 'none');
   res.setHeader('Permissions-Policy', 'microphone=(self), camera=(self), geolocation=(), payment=(), usb=()');
   res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
 
-  if (!isSameOriginGuardRequest(req) && String(req.url || '').startsWith('/api/')) {
-    res.writeHead(403, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ error: 'Cross-origin request blocked by security policy.' }));
-    return;
+  if (String(req.url || '').startsWith('/api/')) {
+    if (!isSameOriginGuardRequest(req)) {
+      res.writeHead(403, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Cross-origin request blocked by security policy.' }));
+      return;
+    }
+    if (!String(req.url || '').startsWith('/api/events') && isGlobalApiRateLimited(getClientIp(req))) {
+      res.writeHead(429, { 'Content-Type': 'application/json', 'Retry-After': '60' });
+      res.end(JSON.stringify({ error: 'Global API rate limit exceeded.' }));
+      return;
+    }
   }
 
   if (req.method === 'OPTIONS') {
@@ -2957,7 +3017,9 @@ const server = http.createServer((req, res) => {
   // STATIC FILE SERVING (Strictly from public/ directory)
   // -------------------------------------------------------------
   // Explicit security block: Private resources, SQLite DB, server scripts
-  if (pathname.includes('private') || pathname.includes('data') || pathname.includes('server')) {
+  const lowerPath = pathname.toLowerCase();
+  if (lowerPath.includes('private') || lowerPath.includes('data') || lowerPath.includes('server') ||
+      /(^|\/)\./.test(lowerPath) || /\.(sqlite|db|wal|shm|bak|py|ps1|bat|yaml|yml|md|log|env)$/i.test(lowerPath)) {
     res.writeHead(403, { 'Content-Type': 'text/plain' });
     res.end("403 Forbidden: Access to private system resources is forbidden.");
     return;
@@ -3019,7 +3081,9 @@ const server = http.createServer((req, res) => {
 });
 
 server.keepAliveTimeout = 65000;
-server.headersTimeout = 66000;
+server.headersTimeout = 10000;
+server.requestTimeout = 15000;
+server.maxHeadersCount = 40;
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`====================================================`);
   console.log(`⚔️  DAILY SIBLING DUEL ARENA (AUTONOMOUS SERVER)`);
